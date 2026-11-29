@@ -2,8 +2,10 @@
   'use strict';
   function start() {
     const payload = document.getElementById('glossary-data');
+    const context=document.getElementById('gl-review-context');
+    const review=context && JSON.parse(context.textContent);
     const switcher = document.querySelector('.subject-switch');
-    const course = document.body.dataset.activeCourse || document.body.dataset.course || switcher?.dataset.course;
+    const course = review?.course || document.body.dataset.activeCourse || document.body.dataset.course || switcher?.dataset.course;
     if (!payload || !['ml','dl'].includes(course)) return;
     const combined = Boolean(document.body.dataset.activeCourse);
     const notes = Boolean(document.querySelector('#reading .leaf'));
@@ -51,7 +53,16 @@
       const f=familyOf(e);
       if(f)parent.append(el('span','gl-family','계열 명칭 · '+f.abbr+' ('+f.full+')'));
     }
+    const bank=review && document.getElementById('bankData');
+    const bankLessons=bank ? JSON.parse(bank.textContent).bank.map(q=>Number(q.l)) : [];
     function currentLesson(node) {
+      if(review) {
+        const card=node?.closest('article.item,article.question,.xq[data-b]');
+        if(card){
+          if(card.matches('.xq[data-b]'))return bankLessons[Number(card.dataset.b)]||0;
+          return Number(review.lessons?.[card.dataset.id||card.id] || card.dataset.lesson)||0;
+        }
+      }
       const found = node?.closest('.leaf')?.id.match(/^lesson-(\d+)/);
       if (found) return Number(found[1]);
       const local = node?.closest('[data-gl-lesson]');
@@ -118,7 +129,7 @@
       b.setAttribute('aria-haspopup','dialog');
       return b;
     }
-    const ignore='a,button,label,input,textarea,select,pre,code,kbd,svg,math,script,style,summary,nav,h1,h2,.gl-row dt,.mobile-col,.bridge-source,.place,.eyebrow,.source,.caption,[aria-hidden="true"]';
+    const ignore='a,button,label,input,textarea,select,pre,code,kbd,svg,math,script,style,summary,nav,h1,h2,.gl-row dt,.cv-drawing,.cv-source,.mobile-col,.bridge-source,.place,.eyebrow,.source,.caption,[aria-hidden="true"]';
     const annotated=new WeakSet();
     function annotate(root,lesson) {
       if (!root || annotated.has(root)) return;
@@ -133,10 +144,11 @@
       const seen=new WeakMap();
       for (const node of chunks) {
         const parent=node.parentElement, paragraph=parent.closest('p,li,dd,dt,td,th,h3,h4,figcaption')||parent;
-        const used=seen.get(paragraph)||new Set();
+        const used=seen.get(paragraph)||new Set(Array.from(paragraph.querySelectorAll('button.gl-word'),b=>b.dataset.glKey));
         seen.set(paragraph,used);
         const ownKey=paragraph.closest('.gl-row')?.querySelector('.gl-name')?.dataset.glKey;
-        const s=node.textContent,hits=matches(s,lesson,course,paragraph.textContent);
+        const here=Number(paragraph.closest('[data-gl-lesson]')?.dataset.glLesson)||lesson;
+        const s=node.textContent,hits=matches(s,here,course,paragraph.textContent);
         const out=document.createDocumentFragment();
         let cursor=0;
         for (const hit of hits) {
@@ -158,18 +170,22 @@
         for (const p of pages) {observer.observe(p);if (!p.hidden && document.body.dataset.readingMode!=='stream') process(p);}
       } else {for (const p of pages) process(p);}
     } else {
-      const workspace=document.getElementById('workspace');
+      const workspace=review ? document.body : document.getElementById('workspace');
       if (workspace) {
-        const eligible='.gl-foundation,.exam-keys,.easy-work,.unit-detail,.concept-bridge,.review-concept,.reading-head,.exam-help,.solution,.explanation,.reasons,.feedback-body';
-        function annotateWorkbook(){
-          const lesson=currentLesson(workspace)||Number(location.hash.match(/question-L(\d+)Q/)?.[1] || 0);
-          for(const root of workspace.querySelectorAll(eligible))annotate(root,lesson);
+        const eligible=review
+          ? '.choice-reason,.choice-body,.study-choice-reason,.study-question-review,.solution-body,.formula-panel,.ground-part'
+          : '.gl-foundation,.exam-keys,.cv-insight,.easy-work,.unit-detail,.concept-bridge,.review-concept,.reading-head,.exam-help,.solution,.explanation,.reason-list li > p,.reason-list li > strong,.answer-option,.solution-steps,.feedback-body';
+        function decorate(container){
+          const roots=container.matches(eligible)?[container]:container.querySelectorAll(eligible);
+          for(const root of roots)annotate(root,currentLesson(root)||Number(location.hash.match(/question-L(\d+)Q/)?.[1] || 0));
         }
         const observer=new MutationObserver(records=>{
-          if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1 && !n.matches('.gl-word')))) annotateWorkbook();
+          for(const r of records)for(const n of r.addedNodes){
+            if(n.nodeType===1 && !n.matches('.gl-word') && !n.closest('.gl-index,.gl-pop'))decorate(n);
+          }
         });
         observer.observe(workspace,{childList:true,subtree:true});
-        annotateWorkbook();
+        decorate(workspace);
       }
     }
 
@@ -202,6 +218,7 @@
     }
     function noteUrl(e,n) {
       const id='lesson-'+n+'-gloss-'+e.id;
+      if(review)return review.notes+'#'+e.course+'/notes/'+id;
       const stream=document.body.dataset.readingMode==='stream';
       const scope=n<4 && e.course==='dl'?'all':(document.getElementById('reading-scope')?.value || 'all');
       const target=stream?'read-'+scope+'-'+id:id;
@@ -214,7 +231,9 @@
       return '../../머신러닝_딥러닝_통합학습.html#'+e.course+'/notes/'+target;
     }
     function reference(e,n) {
-      const a=el('a','gl-ref',subjects[e.course]+' '+n+'강');a.href=noteUrl(e,n);return a;
+      const a=el('a','gl-ref',subjects[e.course]+' '+n+'강');a.href=noteUrl(e,n);
+      if(review){a.target='_blank';a.rel='noopener';}
+      return a;
     }
     function nearby(e,lesson) {
       const result=new Map();

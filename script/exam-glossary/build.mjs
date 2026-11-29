@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
+import { illustrate, removeVisuals } from './visuals.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const site = path.resolve(here, '../..');
@@ -40,8 +41,10 @@ function removeBlock(source,name) {
 }
 const styles = fs.readFileSync(path.join(here,'glossary.css'),'utf8');
 const script = fs.readFileSync(path.join(here,'glossary.js'),'utf8');
+const figureStyle = fs.readFileSync(path.join(here,'visuals.css'),'utf8');
+const figureScript = fs.readFileSync(path.join(here,'visuals.js'),'utf8');
 const payload = JSON.stringify(Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,v.entries]))).replaceAll('<','\\u003c');
-const assets = mark('assets','\n<style id="glossary-style">'+styles+'</style>\n<script type="application/json" id="glossary-data">'+payload+'</script>\n<script>'+script+'</script>\n');
+const assets = mark('assets','\n<style id="glossary-style">'+styles+'</style>\n<style id="concept-visual-style">'+figureStyle+'</style>\n<script type="application/json" id="glossary-data">'+payload+'</script>\n<script>'+script+'</script>\n<script>'+figureScript+'</script>\n');
 const byCourse = Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,new Map(v.entries.map(e=>[e.id,e]))]));
 
 function foundations(course, n, notePrefix = null) {
@@ -70,7 +73,7 @@ function addNotes(html, course) {
     coverage[subject].add(n);
     const index=article.indexOf('</h2>');
     assert.ok(index>=0);
-    return article.slice(0,index+5)+foundations(subject,n,m[1]||'')+article.slice(index+5);
+    return illustrate(article.slice(0,index+5)+foundations(subject,n,m[1]||'')+article.slice(index+5),subject,n,m[1]||'');
   });
   for(const k of course?[course]:Object.keys(names))assert.equal(coverage[k].size,15,k+' note pages');
   const marker='entries.unshift(...quick);';
@@ -86,19 +89,22 @@ function addBook(html, course) {
     const subject=course||['ml','dl'][index];
     index++;
     let count=0;
-    const after=template.replace(/(<div data-sheet-no="(\d+)">)(?=<section class="exam-keys")/g,(all,open,num)=>{
-      if(num==='0')return open;
-      count++;return open+foundations(subject,Number(num));
+    const after=template.replace(/(<div data-sheet-no="(\d+)">)(<section class="exam-keys"[^>]*>[\s\S]*?<\/section>)/g,(all,open,num,section)=>{
+      if(num==='0')return all;
+      count++;return open+foundations(subject,Number(num))+illustrate(section,subject,Number(num),null);
     });
     assert.equal(count,15,subject+' workbook concepts');
     return after;
   });
   assert.equal(index,course?1:2);
-  return out;
+  const reasonTag='<ol class="reason-list" data-gl-lesson="${q.lecture || q.lesson}">';
+  const scoped=out.replaceAll('<ol class="reason-list">',reasonTag);
+  assert.equal(scoped.split(reasonTag).length-1,course?1:2,'선지별 해설의 강의 번호');
+  return scoped;
 }
 
 function build(source,course,view) {
-  let html=removeBlock(removeBlock(source,'assets'),'foundation');
+  let html=removeVisuals(removeBlock(removeBlock(source,'assets'),'foundation'));
   if(view!=='book')html=addNotes(html,course);
   if(view!=='notes')html=addBook(html,course);
   assert.equal(html.split('</head>').length,2);
