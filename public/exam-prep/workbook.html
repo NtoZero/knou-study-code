@@ -2169,7 +2169,8 @@ button.gl-name{font-weight:inherit}
     "머신러닝이 필요한 경우는 오히려 그 반대로, 명시적인 지식 표현이나 프로그램을 만드는 것이 어렵거나 불가능한 경우. 처리 절차가 이미 존재하면 기존 문제 풀이 방법으로 프로그램을 만들면 됨."
    ],
    "correct": 0,
-   "explanation": "지도학습에서는 입력 x와 목표 y의 쌍을 이용해 관계 y ≈ f(x)를 학습한다. 함수의 매개변수를 정해 두면 새 입력에서도 출력을 예측할 수 있다."
+   "explanation": "지도학습에서는 입력 x와 목표 y의 쌍을 이용해 관계 y ≈ f(x)를 학습한다. 함수의 매개변수를 정해 두면 새 입력에서도 출력을 예측할 수 있다.",
+   "campusSummary": "알파고는 특정 목적을 수행하는 약인공지능이고, 딥러닝은 심층 신경망 기반 머신러닝이다. 머신러닝은 명시적 규칙을 만들기 어려운 문제에 유용하다."
   },
   {
    "id": "L1Q2",
@@ -2191,7 +2192,8 @@ button.gl-name{font-weight:inherit}
     "이미 학습한 모델에 새 테스트 입력을 넣는다는 뜻이다. 학습 때 정한 전처리와 특징 변환도 그대로 적용한다."
    ],
    "correct": 3,
-   "explanation": "학습이 끝난 모델에 새 입력을 제공하는 단계가 추론이다. 이때도 학습 때 정한 전처리와 특징 변환을 거쳐 예측한다."
+   "explanation": "학습이 끝난 모델에 새 입력을 제공하는 단계가 추론이다. 이때도 학습 때 정한 전처리와 특징 변환을 거쳐 예측한다.",
+   "campusSummary": "학습 단계와 추론 단계 모두 입력 데이터의 전처리와 특징추출이 필요하다. 실제 시스템의 성능 평가는 테스트 데이터를 사용하는 추론 단계에서 이뤄진다."
   },
   {
    "id": "L1Q3",
@@ -2213,7 +2215,8 @@ button.gl-name{font-weight:inherit}
     "학습 오차는 학습에 이미 사용한 학습 데이터 집합을 대상으로 계산되므로, 앞으로 주어질 새로운 데이터에 대한 성능을 나타내지 못함."
    ],
    "correct": 2,
-   "explanation": "일반화 오차를 직접 알기 어려울 때 테스트 오차가 실용적인 추정 기준이 된다."
+   "explanation": "일반화 오차를 직접 알기 어려울 때 테스트 오차가 실용적인 추정 기준이 된다.",
+   "campusSummary": "일반화 오차는 직접 계산하기 어렵기 때문에 실제 시스템 성능 평가에는 테스트 오차가 현실적인 대안으로 사용된다."
   },
   {
    "id": "L1Q4",
@@ -2235,7 +2238,8 @@ button.gl-name{font-weight:inherit}
     "t-SNE는 PCA·LDA·MDS와 함께 특징추출 방법이며, 특히 데이터 시각화 용도로 사용. 값을 예측하는 기법이 아님."
    ],
    "correct": 1,
-   "explanation": "주가는 연속적인 실수값 예측이므로 회귀가 적합하다."
+   "explanation": "주가는 연속적인 실수값 예측이므로 회귀가 적합하다.",
+   "campusSummary": "주가 예측은 연속값을 예측하는 회귀 문제이며 대표적인 방법은 선형회귀다."
   },
   {
    "id": "L1Q5",
@@ -2257,7 +2261,8 @@ button.gl-name{font-weight:inherit}
     "자기지도학습은 클래스 레이블링 비용 문제를 완화하기 위해 레이블이 없는 데이터에 스스로 레이블을 붙이는 지도학습의 변형. 영상 분할을 설명하는 기본 유형으로는 비지도학습이 적절."
    ],
    "correct": 0,
-   "explanation": "영상 분할은 레이블 없이 유사한 화소·영역을 묶는 군집화 관점에서 비지도학습으로 다룰 수 있다."
+   "explanation": "영상 분할은 레이블 없이 유사한 화소·영역을 묶는 군집화 관점에서 비지도학습으로 다룰 수 있다.",
+   "campusSummary": "목표 출력값이 없는 군집화와 영상분할은 비지도학습에 해당한다."
   },
   {
    "id": "L2Q1",
@@ -2279,7 +2284,8 @@ button.gl-name{font-weight:inherit}
     "객체인식은 미리 정의된 클래스 레이블을 목표 출력값으로 사용하므로 비지도학습이 아니라 지도학습이다."
    ],
    "correct": 0,
-   "explanation": "분류는 목표 클래스 레이블을 이용하는 지도학습이다."
+   "explanation": "분류는 목표 클래스 레이블을 이용하는 지도학습이다.",
+   "campusSummary": "분류는 입력과 목표 출력값의 쌍으로 학습하며 출력은 이산적인 클래스 레이블이다. PCA와 LDA는 분류기가 아니라 특징추출 방법이다."
   },
   {
    "id": "L2Q2",
@@ -2301,7 +2307,8 @@ button.gl-name{font-weight:inherit}
     "선형 분류기는 결정경계가 직선·초평면이라는 형태를 가리키는 말이지, 확률을 추정하는 방법을 가리키지 않는다."
    ],
    "correct": 1,
-   "explanation": "클래스별 사후확률을 계산하는 확률 기반 분류기다."
+   "explanation": "클래스별 사후확률을 계산하는 확률 기반 분류기다.",
+   "campusSummary": "베이즈 분류기는 각 클래스에서 데이터가 생성되었을 조건부확률, 즉 사후확률을 계산해 가장 큰 클래스로 분류한다."
   },
   {
    "id": "L2Q3",
@@ -2337,7 +2344,8 @@ button.gl-name{font-weight:inherit}
      "조건으로 나누기",
      "결합확률을 P(B)로 나누면 P(A|B) = P(B|A)P(A)/P(B)이다. P(B)>0을 전제한다."
     ]
-   ]
+   ],
+   "campusSummary": "베이즈 정리는 P(A|B) = P(B|A)P(A) / P(B)이다."
   },
   {
    "id": "L2Q4",
@@ -2359,7 +2367,8 @@ button.gl-name{font-weight:inherit}
     "일반형이면 상수배 관계라도 Σ⁻¹에 의한 방향별 가중이 남아, 평균과의 유클리디안 거리 비교로 단순화되지 않는다."
    ],
    "correct": 2,
-   "explanation": "강의 예처럼 클래스의 사전확률이 같고 공분산이 모두 σ²I이면, 각 평균까지의 마할라노비스 거리 제곱은 유클리디안 거리 제곱의 1/σ²배다. 공통 배율이므로 가장 가까운 평균을 고르면 된다."
+   "explanation": "강의 예처럼 클래스의 사전확률이 같고 공분산이 모두 σ²I이면, 각 평균까지의 마할라노비스 거리 제곱은 유클리디안 거리 제곱의 1/σ²배다. 공통 배율이므로 가장 가까운 평균을 고르면 된다.",
+   "campusSummary": "모든 클래스의 공분산이 동일한 단위행렬의 상수배이면 최소거리 분류기가 되고 결정경계가 직선으로 단순화된다."
   },
   {
    "id": "L2Q5",
@@ -2381,7 +2390,8 @@ button.gl-name{font-weight:inherit}
     "K값과 클래스 개수는 별개이며, 두 방법 모두 같은 클래스 집합을 대상으로 한다."
    ],
    "correct": 1,
-   "explanation": "최근접이웃은 1개, K-NN은 가까운 K개가 결정에 참여한다."
+   "explanation": "최근접이웃은 1개, K-NN은 가까운 K개가 결정에 참여한다.",
+   "campusSummary": "최근접이웃은 K-NN에서 K=1인 경우다. 최근접이웃은 한 개, K-NN은 가까운 K개의 데이터가 클래스 결정에 참여한다."
   },
   {
    "id": "L2Q6",
@@ -2403,7 +2413,8 @@ button.gl-name{font-weight:inherit}
     "거리 함수는 K값과 함께 명시된 설계 고려사항이며, 어떤 거리를 쓰느냐에 따라 후보집합 자체가 달라진다."
    ],
    "correct": 0,
-   "explanation": "모든 학습 데이터와의 거리를 비교해 가까운 이웃을 찾는다."
+   "explanation": "모든 학습 데이터와의 거리를 비교해 가까운 이웃을 찾는다.",
+   "campusSummary": "K-NN은 분포 모델을 가정하지 않고 새 데이터마다 전체 학습 데이터와의 거리를 계산하므로 학습 데이터를 저장해야 한다."
   },
   {
    "id": "L3Q1",
@@ -2425,7 +2436,8 @@ button.gl-name{font-weight:inherit}
     "특정 부류, 즉 클래스로 나누는 것은 목표 출력값이 이산적인 클래스 레이블인 분류 문제다. 회귀의 출력은 연속적인 실수값이므로 이 선택지는 분류를 가리킨다."
    ],
    "correct": 2,
-   "explanation": "회귀는 연속적인 값을 예측한다."
+   "explanation": "회귀는 연속적인 값을 예측한다.",
+   "campusSummary": "회귀는 입력과 출력의 매핑 함수를 찾는 문제이며 주가·환율 예측 같은 시계열 예측이 대표적인 응용이다."
   },
   {
    "id": "L3Q2",
@@ -2447,7 +2459,8 @@ button.gl-name{font-weight:inherit}
     "t-SNE는 고차원 데이터를 저차원으로 사상해 시각화하는 특징추출·차원축소 방법이다. 입력으로부터 위험도라는 출력을 계산해 주는 함수를 만들어 내지 않는다."
    ],
    "correct": 0,
-   "explanation": "이 강의 문항은 위험도를 연속적인 점수로 둔다. 여러 입력의 선형식으로 점수를 예측하려면 선형회귀를 쓴다. 질병 발생 여부처럼 목표가 0·1이면 분류 문제가 된다."
+   "explanation": "이 강의 문항은 위험도를 연속적인 점수로 둔다. 여러 입력의 선형식으로 점수를 예측하려면 선형회귀를 쓴다. 질병 발생 여부처럼 목표가 0·1이면 분류 문제가 된다.",
+   "campusSummary": "기저질환·성별·나이에서 질병 위험도를 예측하는 것은 입력과 연속적인 위험도 출력 사이의 관계를 찾는 회귀 문제다. 선형회귀·비선형회귀·SVM·신경망 등을 적용할 수 있다."
   },
   {
    "id": "L3Q3",
@@ -2469,7 +2482,8 @@ button.gl-name{font-weight:inherit}
     "잡음이 없다고 가정한다면 모든 점을 정확히 지나는 보간법을 써야 하고 제곱 오차가 0이 되어야 한다. 선형회귀는 오차를 허용하는 대신 데이터의 전체적인 경향을 보여주는 직선을 찾는다."
    ],
    "correct": 1,
-   "explanation": "최소제곱법으로 학습 데이터의 잔차 제곱합을 최소화한다."
+   "explanation": "최소제곱법으로 학습 데이터의 잔차 제곱합을 최소화한다.",
+   "campusSummary": "선형회귀는 직선 형태의 함수를 찾고 잔차 제곱합을 최소화한다. 다변량 입력도 처리하며, 데이터에 어느 정도 잡음이 있다고 가정한다."
   },
   {
    "id": "L3Q4",
@@ -2491,7 +2505,8 @@ button.gl-name{font-weight:inherit}
     "출력이 실수값이 아니라 클래스 레이블이 되므로 분류 문제에 적용할 수 있고, 로지스틱 함수로 출력값을 0과 1 사이의 확률값으로 변환해 각 클래스에 속할 확률을 예측한다."
    ],
    "correct": 3,
-   "explanation": "로지스틱 함수로 출력값을 확률로 변환한다."
+   "explanation": "로지스틱 함수로 출력값을 확률로 변환한다.",
+   "campusSummary": "로지스틱 회귀는 선형회귀의 종속변수를 범주형으로 제한해 분류 문제에 적용하는 방법이다."
   },
   {
    "id": "L3Q5",
@@ -2513,7 +2528,8 @@ button.gl-name{font-weight:inherit}
     "로짓은 ln[p/(1−p)]이다. 로지스틱 회귀에서 이 로그 오즈를 입력의 선형식으로 둔다."
    ],
    "correct": 1,
-   "explanation": "로지스틱 회귀에서 p는 특정 입력이 주어졌을 때 한 클래스에 속할 확률이다. 그 오즈 p/(1−p)와 전체 학습 표본의 클래스 구성비를 구별한다."
+   "explanation": "로지스틱 회귀에서 p는 특정 입력이 주어졌을 때 한 클래스에 속할 확률이다. 그 오즈 p/(1−p)와 전체 학습 표본의 클래스 구성비를 구별한다.",
+   "campusSummary": "오즈비는 전체 데이터에서의 클래스 비율이 아니라 입력이 각 클래스에 속할 확률의 비율이다."
   },
   {
    "id": "L4Q1",
@@ -2535,7 +2551,8 @@ button.gl-name{font-weight:inherit}
     "목표 출력값이 있느냐 없느냐에 따라 사용할 수 있는 학습 방법이 갈린다. 군집화는 목표 출력값이 없으므로 지도학습이 아니라 비지도학습을 사용한다."
    ],
    "correct": 0,
-   "explanation": "군집화는 목표 레이블 없이 수행하는 비지도학습이다."
+   "explanation": "군집화는 목표 레이블 없이 수행하는 비지도학습이다.",
+   "campusSummary": "군집화는 목표 출력값 없이 서로 겹치지 않는 부분집합으로 나누는 비지도학습이다. 데이터 시각화에는 특징추출 방법인 t-SNE가 주로 사용된다."
   },
   {
    "id": "L4Q2",
@@ -2557,7 +2574,8 @@ button.gl-name{font-weight:inherit}
     "최솟값·최댓값은 군집화의 학습 결과로 제시된 세 가지 어디에도 해당하지 않는다. 최솟값·최댓값을 쓰는 것은 계층적 군집화의 최단·최장연결법에서 군집 간 거리를 계산할 때이며, K-평균의 학습 결과와는 무관하다."
    ],
    "correct": 1,
-   "explanation": "K-평균은 각 표본을 가까운 중심에 배정한 뒤 그 군집의 평균으로 중심을 갱신한다. 학습한 K개의 대표 벡터로 군집을 표현한다."
+   "explanation": "K-평균은 각 표본을 가까운 중심에 배정한 뒤 그 군집의 평균으로 중심을 갱신한다. 학습한 K개의 대표 벡터로 군집을 표현한다.",
+   "campusSummary": "K-평균의 학습 결과는 각 클러스터의 대표 벡터(평균) 집합으로 표현된다. 군집화 결과를 부분집합이나 확률분포로 표현하는 관점도 있지만, 해당 문항의 정답은 대표 벡터다."
   },
   {
    "id": "L4Q3",
@@ -2579,7 +2597,8 @@ button.gl-name{font-weight:inherit}
     "K-평균은 목표 출력값 없이 입력 데이터만으로 그룹을 나누므로 비지도학습에 해당한다. 적절한 설명이므로 정답이 아니다."
    ],
    "correct": 2,
-   "explanation": "K는 일반적으로 학습 전에 정하는 하이퍼파라미터다."
+   "explanation": "K는 일반적으로 학습 전에 정하는 하이퍼파라미터다.",
+   "campusSummary": "K는 학습과 무관하게 문제의 성격에 따라 정하는 값이며, 적절한 K 선택이 중요한 고려사항이다."
   },
   {
    "id": "L4Q4",
@@ -2601,7 +2620,8 @@ button.gl-name{font-weight:inherit}
     "K-평균은 ②데이터 그룹핑과 ③대표 벡터 수정을, 대표 벡터의 변화가 없거나 설정된 반복 횟수에 도달할 때까지 반복한다. 알고리즘의 핵심 구조를 그대로 서술한 선택지다."
    ],
    "correct": 3,
-   "explanation": "할당과 대표 벡터 갱신을 수렴할 때까지 반복한다."
+   "explanation": "할당과 대표 벡터 갱신을 수렴할 때까지 반복한다.",
+   "campusSummary": "K-평균은 데이터 그룹핑과 대표 벡터 수정 과정을 반복하면서 목적함수를 줄이고 지역 극소점을 찾는다."
   },
   {
    "id": "L4Q5",
@@ -2637,7 +2657,8 @@ button.gl-name{font-weight:inherit}
      "첫 병합과 구별",
      "첫 병합 전에는 4개, 한 번 합치고 나면 3개다."
     ]
-   ]
+   ],
+   "campusSummary": "병합적 계층 군집화는 데이터별 단일 군집에서 시작해 하나의 군집이 될 때까지 가까운 군집을 병합한다."
   },
   {
    "id": "L5Q1",
@@ -2659,7 +2680,8 @@ button.gl-name{font-weight:inherit}
     "선형변환은 n차원 열벡터 x에 n × m 변환행렬 W를 곱해 m차원 특징을 얻으므로 변환함수가 곧 행렬 W로 정의된다."
    ],
    "correct": 3,
-   "explanation": "선형변환은 변환행렬 W로 표현한다."
+   "explanation": "선형변환은 변환행렬 W로 표현한다.",
+   "campusSummary": "특징추출의 목적은 차원을 무조건 최대한 줄이는 것이 아니라 분석 목적에 맞는 핵심 정보를 얻는 것이다. 선형변환의 변환함수는 행렬로 표현한다."
   },
   {
    "id": "L5Q2",
@@ -2704,7 +2726,8 @@ button.gl-name{font-weight:inherit}
     "caption": "U-KNOU 5강 공식 2번 · 벡터 x를 w 방향으로 사영하는 그림",
     "displayWidth": 300,
     "description": "검은 화살표의 끝점이 x = [2, 2]ᵀ입니다. 파란 화살표는 사영할 축의 방향 w = [2/√5, 1/√5]ᵀ를 가리킵니다. x에서 이 축까지 내린 수선이 검은 점선입니다."
-   }
+   },
+   "campusSummary": "특징값은 입력 벡터를 단위 사영 벡터 w = [2,1]ᵀ/√5 방향으로 사영한 값이다. 따라서 wᵀx = 6/√5다."
   },
   {
    "id": "L5Q3",
@@ -2726,7 +2749,8 @@ button.gl-name{font-weight:inherit}
     "맞는 설명. 특별한 목적 없이 차원만 줄일 때 가장 합리적·일반적인 기준이다."
    ],
    "correct": 0,
-   "explanation": "PCA는 분산이 가장 큰 방향을 선택한다."
+   "explanation": "PCA는 분산이 가장 큰 방향을 선택한다.",
+   "campusSummary": "PCA는 데이터가 가장 넓게 퍼지는 방향, 즉 분산이 가장 큰 방향으로 사영한다."
   },
   {
    "id": "L5Q4",
@@ -2748,7 +2772,8 @@ button.gl-name{font-weight:inherit}
     "변환 전 데이터가 가진 정보를 차원 축소 후에도 최대한 유지하는 W, 즉 정보손실을 최소화하는 기저벡터를 찾는 것이 PCA의 목적이다."
    ],
    "correct": 3,
-   "explanation": "PCA는 레이블 없이 분산과 정보 보존을 기준으로 축소한다."
+   "explanation": "PCA는 레이블 없이 분산과 정보 보존을 기준으로 축소한다.",
+   "campusSummary": "PCA는 정보손실 최소화를 목표로 하는 비지도 특징추출이고, LDA는 클래스 정보를 사용하는 지도 특징추출이다."
   },
   {
    "id": "L5Q5",
@@ -2770,7 +2795,8 @@ button.gl-name{font-weight:inherit}
     "5강에서 다룬 특징추출 방법(PCA, LDA, MDS, t-SNE, Isomap)에 속하지 않는다."
    ],
    "correct": 2,
-   "explanation": "t-SNE는 주어진 데이터의 유사도 구조를 저차원으로 시각화하는 데 널리 사용된다."
+   "explanation": "t-SNE는 주어진 데이터의 유사도 구조를 저차원으로 시각화하는 데 널리 사용된다.",
+   "campusSummary": "거리 기반 차원 축소 중 t-SNE는 현재 데이터의 분포를 이해하고 시각화하는 용도로 주로 사용된다."
   },
   {
    "id": "L6Q1",
@@ -2792,7 +2818,8 @@ button.gl-name{font-weight:inherit}
     "메타 학습은 복잡도 같은 하이퍼파라미터까지 학습으로 최적화하는 방법으로, 간단한 학습기 여럿을 결합하는 방법이 아니다."
    ],
    "correct": 0,
-   "explanation": "여러 학습기의 결합이 앙상블의 정의다."
+   "explanation": "여러 학습기의 결합이 앙상블의 정의다.",
+   "campusSummary": "앙상블은 간단한 학습기를 여러 개 결합해 더 좋은 성능의 학습기를 만드는 방법이다."
   },
   {
    "id": "L6Q2",
@@ -2814,7 +2841,8 @@ button.gl-name{font-weight:inherit}
     "배깅은 전체 학습 데이터 X에서 Ñ개를 복원 추출해 Xᵢ를 만들고 이것으로 i번째 학습기를 학습한다. 전체에서 일부 집합을 추출한다는 서술과 정확히 맞는다."
    ],
    "correct": 3,
-   "explanation": "배깅은 원래 학습 집합에서 복원추출한 집합을 여러 개 만들고, 각각에 학습기를 맞춘 뒤 예측을 결합한다. 같은 표본이 한 집합에 두 번 이상 들어갈 수 있다."
+   "explanation": "배깅은 원래 학습 집합에서 복원추출한 집합을 여러 개 만들고, 각각에 학습기를 맞춘 뒤 예측을 결합한다. 같은 표본이 한 집합에 두 번 이상 들어갈 수 있다.",
+   "campusSummary": "배깅은 리샘플링으로 학습 데이터를 생성해 각 학습기를 학습한다. AdaBoost는 같은 데이터를 사용하되 데이터별 가중치를 조정한다."
   },
   {
    "id": "L6Q3",
@@ -2836,7 +2864,8 @@ button.gl-name{font-weight:inherit}
     "순차 학습과 결점 보완은 부스팅의 특징이다. 배깅은 확률적 리샘플링에만 의존해 학습기 간의 차이를 준다."
    ],
    "correct": 0,
-   "explanation": "배깅은 리샘플링, 보팅은 학습기 결합이다."
+   "explanation": "배깅은 리샘플링, 보팅은 학습기 결합이다.",
+   "campusSummary": "배깅은 리샘플링에 의한 학습기 선택 방법이고 보팅은 학습기의 결과를 결합한다. 데이터 변화에 민감한 학습기가 배깅에 유리하다."
   },
   {
    "id": "L6Q4",
@@ -2858,7 +2887,8 @@ button.gl-name{font-weight:inherit}
     "AdaBoost는 입출력 쌍과 목표 출력값으로 오분류율을 계산하는 지도학습 분류 방법이다. 비지도학습이라는 설명이 틀렸다."
    ],
    "correct": 3,
-   "explanation": "AdaBoost는 레이블을 사용하는 지도학습 분류 방법이다."
+   "explanation": "AdaBoost는 레이블을 사용하는 지도학습 분류 방법이다.",
+   "campusSummary": "AdaBoost는 목표 출력값을 사용하는 지도학습이며, 이진 분류에 적합하다. 학습된 분류기의 중요도는 최종 결합계수가 된다."
   },
   {
    "id": "L6Q5",
@@ -2880,7 +2910,8 @@ button.gl-name{font-weight:inherit}
     "학습기들을 가중합하는 결합 방법으로, 복잡도가 다른 학습기를 순차적으로 배치하는 방식이 아니다."
    ],
    "correct": 2,
-   "explanation": "캐스케이딩은 복잡도가 다른 학습기를 순차 배치한다."
+   "explanation": "캐스케이딩은 복잡도가 다른 학습기를 순차 배치한다.",
+   "campusSummary": "캐스케이딩은 낮은 단계의 단순한 학습기부터 높은 단계의 복잡한 학습기까지 순차적으로 결합한다."
   },
   {
    "id": "L7Q1",
@@ -2902,7 +2933,8 @@ button.gl-name{font-weight:inherit}
     "빠른 학습은 결정 트리의 장점으로 제시된다. 랜덤 포레스트가 이 장점을 이어받는다."
    ],
    "correct": 0,
-   "explanation": "트리가 깊어지면 학습 데이터에 과도하게 맞을 수 있다."
+   "explanation": "트리가 깊어지면 학습 데이터에 과도하게 맞을 수 있다.",
+   "campusSummary": "결정 트리는 깊어질수록 학습 데이터의 잡음에 민감해져 과다적합이 발생할 수 있다. 회귀에도 적용 가능하고 설명력과 학습 속도는 장점이다."
   },
   {
    "id": "L7Q2",
@@ -2985,7 +3017,8 @@ button.gl-name{font-weight:inherit}
     "caption": "U-KNOU 7강 공식 2번 · 두 속성으로 분할한 결정 트리",
     "displayWidth": 440,
     "beforeQuestion": true
-   }
+   },
+   "campusSummary": "그림의 B 리프는 레이블이 모두 OFF인 단일 클래스 노드이므로 지니 불순도가 0으로 가장 낮다."
   },
   {
    "id": "L7Q3",
@@ -3007,7 +3040,8 @@ button.gl-name{font-weight:inherit}
     "정보 이득은 부모 엔트로피에서 자식 엔트로피의 가중평균을 뺀 값이다. 같은 부모라면 분할 뒤의 혼잡도가 낮아져야 이득이 커진다."
    ],
    "correct": 1,
-   "explanation": "같은 부모에서 속성 후보를 비교할 때는 분할 뒤 자식들의 지니 불순도를 표본 수로 가중평균한다. 이 값이 가장 작아지는 속성을 선택한다."
+   "explanation": "같은 부모에서 속성 후보를 비교할 때는 분할 뒤 자식들의 지니 불순도를 표본 수로 가중평균한다. 이 값이 가장 작아지는 속성을 선택한다.",
+   "campusSummary": "지니 평가지수는 자식 노드들의 지니 불순도 가중합이며, 이를 최소화하는 속성을 선택한다. 엔트로피가 높으면 정보 이득은 낮다."
   },
   {
    "id": "L7Q4",
@@ -3029,7 +3063,8 @@ button.gl-name{font-weight:inherit}
     "적절하지 못한 설명이다. 랜덤 포레스트는 결정 트리의 과다적합 문제를 해결하기 위해 등장한 발전된 해결책이며, 트리 수가 늘수록 과다적합이 완화된다."
    ],
    "correct": 3,
-   "explanation": "랜덤 포레스트는 여러 트리를 결합해 과다적합을 완화한다."
+   "explanation": "랜덤 포레스트는 여러 트리를 결합해 과다적합을 완화한다.",
+   "campusSummary": "랜덤 포레스트는 결정 트리에 앙상블과 배깅을 적용해 결정 트리의 과다적합 문제를 완화한다."
   },
   {
    "id": "L8Q1",
@@ -3051,7 +3086,8 @@ button.gl-name{font-weight:inherit}
     "마진의 정의를 풀어 쓴 것이므로 '가까운 데이터의 거리 최대화'는 마진 최대화와 같은 말이다."
    ],
    "correct": 1,
-   "explanation": "SVM은 마진을 최소화하지 않고 최대화한다."
+   "explanation": "SVM은 마진을 최소화하지 않고 최대화한다.",
+   "campusSummary": "SVM은 일반화 오차를 줄이기 위해 두 클래스 간 간격인 마진을 최대화한다."
   },
   {
    "id": "L8Q2",
@@ -3073,7 +3109,8 @@ button.gl-name{font-weight:inherit}
     "교재와 강의록에 '커널 벡터'라는 용어는 없다. 커널은 두 벡터의 내적을 대신하는 함수를 가리킨다."
    ],
    "correct": 2,
-   "explanation": "서포트 벡터가 마진을 결정한다."
+   "explanation": "서포트 벡터가 마진을 결정한다.",
+   "campusSummary": "결정경계에 가장 가까운 학습 데이터가 서포트 벡터이며, 이 데이터가 마진을 결정한다."
   },
   {
    "id": "L8Q3",
@@ -3095,7 +3132,8 @@ button.gl-name{font-weight:inherit}
     "Q(α)를 최대화하는 추정치 α̂ᵢ를 찾는 방법이 이차계획법이다."
    ],
    "correct": 0,
-   "explanation": "오류 역전파는 신경망 학습에서 사용하는 방법이다."
+   "explanation": "오류 역전파는 신경망 학습에서 사용하는 방법이다.",
+   "campusSummary": "SVM 학습은 라그랑주 승수와 이차계획법을 사용하며, 오류 역전파는 신경망 학습 알고리즘이다."
   },
   {
    "id": "L8Q4",
@@ -3117,7 +3155,8 @@ button.gl-name{font-weight:inherit}
     "SVM은 이진 분류기이며, 다중 클래스 문제에는 여러 이진 SVM을 묶는 방법을 따로 적용한다."
    ],
    "correct": 2,
-   "explanation": "커널법이 비선형 분류를 고차원 공간의 선형 문제로 바꾼다."
+   "explanation": "커널법이 비선형 분류를 고차원 공간의 선형 문제로 바꾼다.",
+   "campusSummary": "SVM은 지도학습 기반 이진 선형 분류기이며, 커널법으로 선형 분리가 어려운 비선형 문제를 처리할 수 있다."
   },
   {
    "id": "L8Q5",
@@ -3139,7 +3178,8 @@ button.gl-name{font-weight:inherit}
     "특징 사상은 원래 입력을 더 높은 차원의 특징으로 나타낼 수 있다. 커널을 쓰면 그 좌표를 명시적으로 만들지 않고 내적을 구할 수 있다."
    ],
    "correct": 0,
-   "explanation": "슬랙 변수는 마진을 얼마나 위반했는지 나타낸다. 커널은 특징 공간에서 내적을 계산해 입력 공간에 비선형 경계를 만들 수 있게 한다."
+   "explanation": "슬랙 변수는 마진을 얼마나 위반했는지 나타낸다. 커널은 특징 공간에서 내적을 계산해 입력 공간에 비선형 경계를 만들 수 있게 한다.",
+   "campusSummary": "비선형 분류 문제를 해결하는 대표적 방법은 커널법이다. 슬랙변수는 오분류 허용 정도를 조절한다."
   },
   {
    "id": "L9Q1",
@@ -3161,7 +3201,8 @@ button.gl-name{font-weight:inherit}
     "최근의 딥러닝 모델에서 주로 사용되는 활성화 함수다."
    ],
    "correct": 0,
-   "explanation": "loss function은 학습 목표를 정의하는 함수이고 뉴런의 활성화 함수가 아니다."
+   "explanation": "loss function은 학습 목표를 정의하는 함수이고 뉴런의 활성화 함수가 아니다.",
+   "campusSummary": "활성화 함수가 뉴런의 출력을 결정한다. loss function은 목표 출력과 실제 출력의 차이를 나타내는 오차함수다."
   },
   {
    "id": "L9Q2",
@@ -3183,7 +3224,8 @@ button.gl-name{font-weight:inherit}
     "출력이 −1과 1 사이이기는 하나 두 값뿐인 이산 출력이고, u = 0에서 값이 뛰므로 미분 가능하지 않다."
    ],
    "correct": 0,
-   "explanation": "tanh 함수의 출력 범위는 (-1, 1)이다."
+   "explanation": "tanh 함수의 출력 범위는 (-1, 1)이다.",
+   "campusSummary": "하이퍼탄젠트는 -1과 1 사이의 실수를 출력하는 미분 가능한 S자 함수다."
   },
   {
    "id": "L9Q3",
@@ -3205,7 +3247,8 @@ button.gl-name{font-weight:inherit}
     "둘은 서로 다른 기준이다. 전방향이라는 말이 완전연결을 뜻하지는 않으며, 딥러닝에는 완전연결이 아닌 전방향 구조도 많다."
    ],
    "correct": 1,
-   "explanation": "학습은 주로 가중치·연결 강도를 조정하는 과정이다."
+   "explanation": "학습은 주로 가중치·연결 강도를 조정하는 과정이다.",
+   "campusSummary": "신경망 학습은 원하는 출력이 나오도록 가중치와 연결 강도를 조정하는 과정이다. 전방향이라는 말이 완전연결을 뜻하지는 않는다."
   },
   {
    "id": "L9Q4",
@@ -3227,7 +3270,8 @@ button.gl-name{font-weight:inherit}
     "퍼셉트론은 직선 하나로 나눌 수 있는 논리함수만 구현할 수 있다. XOR는 직선 하나로 나눌 수 없어 구현하지 못한다."
    ],
    "correct": 2,
-   "explanation": "기본 퍼셉트론은 입력과 출력 노드가 완전연결된 단층 구조다."
+   "explanation": "기본 퍼셉트론은 입력과 출력 노드가 완전연결된 단층 구조다.",
+   "campusSummary": "퍼셉트론은 단층·전방향·완전연결 구조이며 M-P 뉴런과 계단함수, 이진 입출력의 지도학습을 사용한다."
   },
   {
    "id": "L9Q5",
@@ -3249,7 +3293,8 @@ button.gl-name{font-weight:inherit}
     "선형함수만 반복하면 전체가 하나의 선형변환으로 합쳐진다. 계단함수는 비선형이지만 거의 모든 점에서 기울기가 0이므로 일반적인 역전파로 은닉 가중치를 학습시키기에 적합하지 않다."
    ],
    "correct": 3,
-   "explanation": "선형함수만 반복하면 전체가 하나의 선형변환으로 합쳐진다. 계단함수는 비선형이지만 거의 모든 점에서 기울기가 0이므로 일반적인 역전파로 은닉 가중치를 학습시키기에 적합하지 않다."
+   "explanation": "선형함수만 반복하면 전체가 하나의 선형변환으로 합쳐진다. 계단함수는 비선형이지만 거의 모든 점에서 기울기가 0이므로 일반적인 역전파로 은닉 가중치를 학습시키기에 적합하지 않다.",
+   "campusSummary": "다층 퍼셉트론 은닉층에는 비선형 매핑을 위해 시그모이드나 하이퍼탄젠트 같은 비선형 함수가 필요하다."
   },
   {
    "id": "L10Q1",
@@ -3271,7 +3316,8 @@ button.gl-name{font-weight:inherit}
     "기울기 ∇E는 현재 점에서 오차 E가 가장 가파르게 증가하는 방향을 가리킨다. 가중치를 −η∇E만큼 움직이면 충분히 작은 양의 학습률 η에서 오차가 줄어든다."
    ],
    "correct": 3,
-   "explanation": "기울기 ∇E는 현재 점에서 오차 E가 가장 가파르게 증가하는 방향을 가리킨다. 가중치를 −η∇E만큼 움직이면 충분히 작은 양의 학습률 η에서 오차가 줄어든다."
+   "explanation": "기울기 ∇E는 현재 점에서 오차 E가 가장 가파르게 증가하는 방향을 가리킨다. 가중치를 −η∇E만큼 움직이면 충분히 작은 양의 학습률 η에서 오차가 줄어든다.",
+   "campusSummary": "MLP의 복잡한 비선형 오차함수는 기울기 강하로 기울기가 감소하는 방향으로 최적화한다."
   },
   {
    "id": "L10Q2",
@@ -3293,7 +3339,8 @@ button.gl-name{font-weight:inherit}
     "학습률은 학습 시작 시 설정하고 진행에 따라 조정하는 값이다. 초기화 대상이 맞다."
    ],
    "correct": 2,
-   "explanation": "은닉 뉴런 수는 학습 전 모델 구조 설정 단계에서 결정하며, 가중치·학습률·오차함수 목표값과 구분된다."
+   "explanation": "은닉 뉴런 수는 학습 전 모델 구조 설정 단계에서 결정하며, 가중치·학습률·오차함수 목표값과 구분된다.",
+   "campusSummary": "가중치·학습률·오차함수 목표값은 학습 시작 시 설정 또는 초기화하지만, 은닉 뉴런 수는 학습 전 모델 구조를 설정할 때 결정한다."
   },
   {
    "id": "L10Q3",
@@ -3325,7 +3372,8 @@ button.gl-name{font-weight:inherit}
     "alt": "전체 데이터를 m개의 부분집합으로 나누어 m번의 가중치 수정 과정을 거친다. 데이터 규모가 큰 경우에 적합하다. 부분집합의 크기는 사용자가 결정한다.",
     "caption": "U-KNOU 10강 공식 3번 · 학습 모드에 관한 지문",
     "textFirst": true
-   }
+   },
+   "campusSummary": "미니 배치 모드는 전체 데이터를 작은 부분집합으로 나누고 부분집합 단위로 가중치를 갱신한다."
   },
   {
    "id": "L10Q4",
@@ -3347,7 +3395,8 @@ button.gl-name{font-weight:inherit}
     "맞는 설명이다. 비선형함수를 반드시 써야 하는 쪽은 출력 노드가 아니라 은닉 노드다."
    ],
    "correct": 0,
-   "explanation": "가중치는 대칭적 동일값이 아니라 작은 범위의 서로 다른 랜덤값으로 초기화해야 한다."
+   "explanation": "가중치는 대칭적 동일값이 아니라 작은 범위의 서로 다른 랜덤값으로 초기화해야 한다.",
+   "campusSummary": "초기 가중치는 동일한 값이 아니라 작은 범위의 서로 다른 랜덤값으로 설정해야 한다. 은닉층은 비선형 함수, 출력층은 문제에 맞는 함수를 사용한다."
   },
   {
    "id": "L10Q5",
@@ -3369,7 +3418,8 @@ button.gl-name{font-weight:inherit}
     "회귀 문제에 적합한 것은 제곱 오차함수다. 두 오차함수의 쓰임이 뒤바뀐 설명이다."
    ],
    "correct": 2,
-   "explanation": "다중 클래스 분류의 출력 확률 표현에 소프트맥스를 사용한다."
+   "explanation": "다중 클래스 분류의 출력 확률 표현에 소프트맥스를 사용한다.",
+   "campusSummary": "다중 클래스 분류에서는 출력층의 활성화 함수로 소프트맥스를 주로 사용하며 교차엔트로피와 함께 사용한다."
   },
   {
    "id": "L11Q1",
@@ -3391,7 +3441,8 @@ button.gl-name{font-weight:inherit}
     "느린 학습의 원인이며, 층이 많을 때 입력층 쪽 가중치가 잘 고쳐지지 않는 문제다."
    ],
    "correct": 1,
-   "explanation": "기울기 강하 학습이 원하는 극소점에 도달하지 못하는 지역 극소 문제다."
+   "explanation": "기울기 강하 학습이 원하는 극소점에 도달하지 못하는 지역 극소 문제다.",
+   "campusSummary": "지역 극소는 기울기 강하 학습의 근본 문제로, 원하는 극소점에 도달하지 못할 수 있다. 플라토와 기울기 소멸은 느린 학습, 조기 종료는 과다적합과 관련된다."
   },
   {
    "id": "L11Q2",
@@ -3413,7 +3464,8 @@ button.gl-name{font-weight:inherit}
     "층을 하나 지날 때마다 1보다 작은 값이 곱해지므로, 깊어질수록 입력층 쪽에 도달하는 기울기가 급격히 작아진다."
    ],
    "correct": 3,
-   "explanation": "역전파 기울기가 작아지는 기울기 소멸 문제다."
+   "explanation": "역전파 기울기가 작아지는 기울기 소멸 문제다.",
+   "campusSummary": "출력층에서 입력층으로 오차 신호가 약해지는 현상은 기울기 소멸이다. 셀 포화가 원인이 될 수 있고 기울기 폭발은 반대 현상이다."
   },
   {
    "id": "L11Q3",
@@ -3435,7 +3487,8 @@ button.gl-name{font-weight:inherit}
     "조기 종료는 과다적합에 대한 해결책이다. 학습을 일찍 끝내는 것이므로 느린 학습 자체를 개선하지는 않는다."
    ],
    "correct": 3,
-   "explanation": "검증 데이터 조기 종료는 과다적합 대응이지 느린 학습 자체의 해결책은 아니다."
+   "explanation": "검증 데이터 조기 종료는 과다적합 대응이지 느린 학습 자체의 해결책은 아니다.",
+   "campusSummary": "적응적 학습률·모멘텀·2차 미분은 느린 학습 개선 기법이다. 검증 데이터로 학습을 종료하는 것은 과다적합 대응이다."
   },
   {
    "id": "L11Q4",
@@ -3457,7 +3510,8 @@ button.gl-name{font-weight:inherit}
     "임의로 고른 은닉 노드 일부를 빼고 학습하므로 모델이 데이터의 잡음까지 외우기 어려워진다. 과다적합의 해결책이다."
    ],
    "correct": 3,
-   "explanation": "드롭아웃은 학습 중 일부 은닉 노드를 제외해 과다적합을 완화한다."
+   "explanation": "드롭아웃은 학습 중 일부 은닉 노드를 제외해 과다적합을 완화한다.",
+   "campusSummary": "드롭아웃은 학습 중 일부 은닉 노드를 제외해 과다적합을 완화한다. Adam은 적응적 학습률, 시뮬레이티드 어닐링은 지역 극소 회피와 관련된다."
   },
   {
    "id": "L11Q5",
@@ -3493,7 +3547,8 @@ button.gl-name{font-weight:inherit}
      "필터와 연결",
      "필터 하나가 특징맵 한 장을 만드므로 필터 개수는 2다."
     ]
-   ]
+   ],
+   "campusSummary": "6×6×3 입력의 4×4×2 출력에서 2는 생성된 특징맵의 개수이며 적용한 커널·필터 수와 같다."
   },
   {
    "id": "L11Q6",
@@ -3515,7 +3570,8 @@ button.gl-name{font-weight:inherit}
     "필터의 가중치가 어떤 특징을 추출할지를 규정하므로, 필터를 늘리면 특징의 종류가 늘어난다."
    ],
    "correct": 0,
-   "explanation": "CNN의 콘볼루션층은 부분연결과 가중치 공유를 사용한다."
+   "explanation": "CNN의 콘볼루션층은 부분연결과 가중치 공유를 사용한다.",
+   "campusSummary": "CNN은 MLP와 달리 콘볼루션층에서 부분연결과 가중치 공유를 사용한다. 영상에 적합하고 콘볼루션·풀링·완전연결층으로 구성된다."
   },
   {
    "id": "L11Q7",
@@ -3537,7 +3593,8 @@ button.gl-name{font-weight:inherit}
     "6×6×3에 f = 2, s = 2의 풀링을 적용하면 3×3×3이 된다. 한 변의 크기는 절반이 되지만 장수 3은 그대로다."
    ],
    "correct": 3,
-   "explanation": "일반적인 풀링은 공간적 크기를 줄이고 특징맵 개수는 유지한다."
+   "explanation": "일반적인 풀링은 공간적 크기를 줄이고 특징맵 개수는 유지한다.",
+   "campusSummary": "풀링은 각 특징맵에 독립적으로 적용되므로 공간 크기는 줄지만 특징맵의 수는 그대로 유지된다."
   },
   {
    "id": "L12Q1",
@@ -3559,7 +3616,8 @@ button.gl-name{font-weight:inherit}
     "입력도 출력도 시퀀스이므로 순차 데이터를 다루는 RNN에 꼭 맞는다. 입·출력 관계로는 m:n 구조에 해당한다."
    ],
    "correct": 3,
-   "explanation": "RNN은 문장·음성 같은 순차 데이터와 기계번역에 적합하다."
+   "explanation": "RNN은 문장·음성 같은 순차 데이터와 기계번역에 적합하다.",
+   "campusSummary": "RNN은 시간 순서가 있는 데이터를 처리하며 텍스트·음성·기계번역에 사용된다."
   },
   {
    "id": "L12Q2",
@@ -3581,7 +3639,8 @@ button.gl-name{font-weight:inherit}
     "소프트맥스는 은닉 셀이 아니라 출력층의 활성화 함수다. 묻는 자리가 ‘셀’임에 주의한다."
    ],
    "correct": 1,
-   "explanation": "기본 RNN 은닉 셀에는 하이퍼탄젠트가 주로 사용된다."
+   "explanation": "기본 RNN 은닉 셀에는 하이퍼탄젠트가 주로 사용된다.",
+   "campusSummary": "기본 RNN의 셀 활성화 함수에는 하이퍼탄젠트가 주로 사용된다. 소프트맥스는 주로 분류 출력층에 사용된다."
   },
   {
    "id": "L12Q3",
@@ -3603,7 +3662,8 @@ button.gl-name{font-weight:inherit}
     "목표 출력값이 함께 주어지는 지도학습이며, 학습 알고리즘은 BPTT다. 맞는 설명이다."
    ],
    "correct": 2,
-   "explanation": "순환 구조에서도 긴 시퀀스의 기울기 소멸 문제가 발생한다."
+   "explanation": "순환 구조에서도 긴 시퀀스의 기울기 소멸 문제가 발생한다.",
+   "campusSummary": "RNN은 순환 계산의 시간 길이 때문에 기울기 소멸 문제가 발생할 수 있다. 오류 역전파를 시간축으로 확장한 BPTT로 지도학습한다."
   },
   {
    "id": "L12Q4",
@@ -3625,7 +3685,8 @@ button.gl-name{font-weight:inherit}
     "o_t = σ(W_o[h_(t−1), x_t] + b_o). LSTM의 게이트가 맞다."
    ],
    "correct": 1,
-   "explanation": "update gate는 GRU의 게이트다."
+   "explanation": "update gate는 GRU의 게이트다.",
+   "campusSummary": "input·forget·output gate는 LSTM의 게이트이고 update gate는 GRU의 게이트다."
   },
   {
    "id": "L12Q5",
@@ -3647,7 +3708,8 @@ button.gl-name{font-weight:inherit}
     "LSTM은 W_f, W_i, W_c, W_o 네 묶음을 학습하는 반면 기본 RNN은 한 묶음이다. 같은 조건에서 파라미터 수가 약 4배가 된다."
    ],
    "correct": 0,
-   "explanation": "LSTM은 셀 상태와 은닉 출력 정보를 다음 시점으로 전달한다."
+   "explanation": "LSTM은 셀 상태와 은닉 출력 정보를 다음 시점으로 전달한다.",
+   "campusSummary": "LSTM은 셀 상태와 셀 출력을 이용해 정보를 순환시킨다. GRU는 셀 상태를 별도로 두지 않고 출력에 통합하며 두 게이트를 사용한다."
   },
   {
    "id": "L13Q1",
@@ -3669,7 +3731,8 @@ button.gl-name{font-weight:inherit}
     "22층으로 2014년까지는 가장 깊은 축이었으나 ResNet의 152층에는 크게 못 미친다. 깊이는 ResNet이, 파라미터 효율은 GoogLeNet이 앞선다."
    ],
    "correct": 2,
-   "explanation": "강의에서 소개한 ResNet은 152층 구조다."
+   "explanation": "강의에서 소개한 ResNet은 152층 구조다.",
+   "campusSummary": "AlexNet은 8층, GoogLeNet은 22층, ResNet은 152층이며 VGG도 버전에 따라 11~19층이다."
   },
   {
    "id": "L13Q2",
@@ -3691,7 +3754,8 @@ button.gl-name{font-weight:inherit}
     "AlexNet은 콘볼루션층 5개와 완전연결층 3개를 가진 8층 모델로, 두 모듈 어느 것도 가지고 있지 않다."
    ],
    "correct": 1,
-   "explanation": "YOLO는 탐지와 인식을 통합해 실시간 처리에 활용된다."
+   "explanation": "YOLO는 탐지와 인식을 통합해 실시간 처리에 활용된다.",
+   "campusSummary": "YOLO는 객체 탐지와 인식을 한 번에 수행해 실시간 동영상 처리에 사용할 수 있다. Show and Tell은 영상 설명 모델이다."
   },
   {
    "id": "L13Q3",
@@ -3713,7 +3777,8 @@ button.gl-name{font-weight:inherit}
     "생성기와 판별기는 GAN의 두 네트워크다. U-Net은 오토인코더 계열이고 GAN은 생성 모델 계열이라 구성 자체가 다르다."
    ],
    "correct": 3,
-   "explanation": "generator와 discriminator는 GAN의 구성요소다."
+   "explanation": "generator와 discriminator는 GAN의 구성요소다.",
+   "campusSummary": "U-Net은 contracting path·expanding path·skip connection을 사용한다. generator와 discriminator는 GAN의 두 네트워크다."
   },
   {
    "id": "L13Q4",
@@ -3735,7 +3800,8 @@ button.gl-name{font-weight:inherit}
     "영상처리를 위한 CNN(GoogLeNet)과 문장생성을 위한 RNN(LSTM)이 결합된 구조로, 한 번에 한 단어씩 설명 문장을 만든다."
    ],
    "correct": 3,
-   "explanation": "Show and Tell은 영상을 자연어 문장으로 설명한다."
+   "explanation": "Show and Tell은 영상을 자연어 문장으로 설명한다.",
+   "campusSummary": "Show and Tell은 영상과 자연어 처리 기법을 결합해 영상 설명을 생성한다. U-Net은 분할, YOLO는 객체 검출에 사용된다."
   },
   {
    "id": "L13Q5",
@@ -3757,7 +3823,8 @@ button.gl-name{font-weight:inherit}
     "한쪽을 끝까지 학습시키고 다른 쪽을 학습하는 방식이 아니다. 생성기가 조금 좋아지면 판별기도 그에 맞게 날카로워져야 다시 생성기에게 쓸모 있는 손실 신호를 줄 수 있다."
    ],
    "correct": 3,
-   "explanation": "GAN은 생성기와 판별기를 번갈아 경쟁적으로 학습한다."
+   "explanation": "GAN은 생성기와 판별기를 번갈아 경쟁적으로 학습한다.",
+   "campusSummary": "GAN의 생성기와 판별기는 가짜·진짜를 두고 번갈아 학습한다. 한쪽 학습을 완전히 끝낸 뒤 다른 쪽을 학습하는 방식이 아니다."
   },
   {
    "id": "L14Q1",
@@ -3779,7 +3846,8 @@ button.gl-name{font-weight:inherit}
     "m개의 단어가 있으면 m차원 원핫벡터로 표현한다. 데이터 표현 단계의 가장 기본적인 방법이다."
    ],
    "correct": 0,
-   "explanation": "tokenization은 전처리 단계이고 나머지는 데이터 표현 방법이다."
+   "explanation": "tokenization은 전처리 단계이고 나머지는 데이터 표현 방법이다.",
+   "campusSummary": "tokenization은 토큰으로 나누는 전처리이고, word embedding·BoW·one-hot encoding은 데이터 표현 방법이다."
   },
   {
    "id": "L14Q2",
@@ -3801,7 +3869,8 @@ button.gl-name{font-weight:inherit}
     "방향이 거꾸로다. IDF가 log(N/DF(t))이므로 등장하는 문서 수 DF가 작을수록 값이 커진다. 예제에서 문서2에만 나오는 ‘토마토’는 0.602로, 두 문서에 나오는 ‘먹고’(0.301)보다 크다."
    ],
    "correct": 0,
-   "explanation": "Word2Vec은 원핫 표현을 임베딩 벡터로 변환하는 학습을 사용한다."
+   "explanation": "Word2Vec은 원핫 표현을 임베딩 벡터로 변환하는 학습을 사용한다.",
+   "campusSummary": "워드 임베딩은 원핫벡터를 의미를 포함한 밀집 벡터로 변환한다. BoW는 의미가 아니라 출현 빈도를, TF-IDF는 문서 특화 단어에 큰 값을 반영한다."
   },
   {
    "id": "L14Q3",
@@ -3823,7 +3892,8 @@ button.gl-name{font-weight:inherit}
     "0과 1만 갖는 것은 원핫벡터다. 임베딩 벡터는 연속한 실수값을 가지므로 딥러닝 모델의 입력으로 더 적합하다."
    ],
    "correct": 0,
-   "explanation": "임베딩은 의미·문맥의 유사성을 벡터 거리로 표현한다."
+   "explanation": "임베딩은 의미·문맥의 유사성을 벡터 거리로 표현한다.",
+   "campusSummary": "워드 임베딩은 의미가 유사한 단어를 벡터 공간에서 가깝게 표현한다. Word2Vec·LSA·GloVe 등이 대표 방법이다."
   },
   {
    "id": "L14Q4",
@@ -3845,7 +3915,8 @@ button.gl-name{font-weight:inherit}
     "RNN 언어 모델 구조를 확장한 모델로, 문장을 받아 문장을 출력한다. 언어 모델을 위한 딥러닝 모델이다."
    ],
    "correct": 0,
-   "explanation": "Word2Vec의 직접적인 산출물은 단어 임베딩 벡터다. 이 문항은 단어를 표현하는 방법과 문맥을 처리하고 시퀀스를 만드는 모델의 구성 요소를 구별한다."
+   "explanation": "Word2Vec의 직접적인 산출물은 단어 임베딩 벡터다. 이 문항은 단어를 표현하는 방법과 문맥을 처리하고 시퀀스를 만드는 모델의 구성 요소를 구별한다.",
+   "campusSummary": "Seq2Seq·Attention·Transformer·BERT는 언어 모델에 해당하며, Word2Vec은 대표적인 워드 임베딩 방법이다."
   },
   {
    "id": "L14Q5",
@@ -3867,7 +3938,8 @@ button.gl-name{font-weight:inherit}
     "인코더와 디코더 모두 LSTM 셀을 사용하는 RNN으로, RNN 언어 모델과 같은 구조다. 적절한 설명이다."
    ],
    "correct": 0,
-   "explanation": "Seq2Seq의 문맥 병목 문제를 보완한 것이 Attention이다."
+   "explanation": "Seq2Seq의 문맥 병목 문제를 보완한 것이 Attention이다.",
+   "campusSummary": "Seq2Seq은 고정된 문맥 벡터로 정보를 축약해 정보 손실이 생기며, 이 문제를 해결하기 위해 Attention이 개발됐다."
   },
   {
    "id": "L15Q1",
@@ -3889,7 +3961,8 @@ button.gl-name{font-weight:inherit}
     "교재 문장 그대로 학습 목적에 포함된다. 다만 ‘순간 보상이 최대인 행동’이 아니라 누적 보상 기준의 최적 행동이다."
    ],
    "correct": 2,
-   "explanation": "상태 전이확률을 최적화하는 것이 아니라 주어진 환경에서 정책과 행동을 최적화한다."
+   "explanation": "상태 전이확률을 최적화하는 것이 아니라 주어진 환경에서 정책과 행동을 최적화한다.",
+   "campusSummary": "강화학습은 누적 보상을 최대화하기 위해 최적 정책과 행동을 찾는다. 상태 전이확률 자체를 최적화하는 것이 아니다."
   },
   {
    "id": "L15Q2",
@@ -3911,7 +3984,8 @@ button.gl-name{font-weight:inherit}
     "마르코프 성질은 현재 상태와 행동이 주어지면 다음 상태의 분포가 과거 이력에 추가로 의존하지 않는다는 뜻이다. 이 문항의 상태 기반 정책은 현재 상태에서 행동을 선택한다."
    ],
    "correct": 3,
-   "explanation": "마르코프 성질은 현재 상태와 행동이 주어지면 다음 상태의 분포가 과거 이력에 추가로 의존하지 않는다는 뜻이다. 이 문항의 상태 기반 정책은 현재 상태에서 행동을 선택한다."
+   "explanation": "마르코프 성질은 현재 상태와 행동이 주어지면 다음 상태의 분포가 과거 이력에 추가로 의존하지 않는다는 뜻이다. 이 문항의 상태 기반 정책은 현재 상태에서 행동을 선택한다.",
+   "campusSummary": "MDP는 마르코프 성질을 전제로 하며 다음 행동은 이전 선택이 아니라 현재 상태에 의해서만 결정된다."
   },
   {
    "id": "L15Q3",
@@ -3933,7 +4007,8 @@ button.gl-name{font-weight:inherit}
     "Q-함수는 행동 가치함수의 다른 이름이므로 바로 앞 선택지와 같은 이유로 답이 아니다."
    ],
    "correct": 0,
-   "explanation": "정책은 상태에서 행동을 선택하는 규칙이다."
+   "explanation": "정책은 상태에서 행동을 선택하는 규칙이다.",
+   "campusSummary": "정책은 에이전트가 행동을 선택하는 규칙이다. Q-함수는 행동 가치함수이고 수익은 할인된 보상의 합이다."
   },
   {
    "id": "L15Q4",
@@ -3955,7 +4030,8 @@ button.gl-name{font-weight:inherit}
     "할인율은 MDP에 주어지는 상수다. 가치함수는 그 할인율을 써서 만든 수익의 기대치를 돌려준다."
    ],
    "correct": 1,
-   "explanation": "두 함수 모두 정책에 따른 기대 보상(가치)을 반환한다."
+   "explanation": "두 함수 모두 정책에 따른 기대 보상(가치)을 반환한다.",
+   "campusSummary": "상태 가치함수와 행동 가치함수는 정책에 따른 기대 보상을 반환한다."
   },
   {
    "id": "L15Q5",
@@ -3977,7 +4053,8 @@ button.gl-name{font-weight:inherit}
     "DQN의 입력은 84×84×4 영상이고, 콘볼루션층 2개(나중에 하나 추가)와 완전연결층 2개로 구성된다. 순환 신경망 계열인 LSTM이 아니다."
    ],
    "correct": 3,
-   "explanation": "강의의 DQN은 CNN 기반으로 픽셀 입력을 처리한다."
+   "explanation": "강의의 DQN은 CNN 기반으로 픽셀 입력을 처리한다.",
+   "campusSummary": "DQN은 LSTM 기반이 아니라 CNN 기반 Q-신경망이다. 픽셀 입력으로 미래 보상을 추정하며 경험 재현·목표망을 사용한다."
   },
   {
    "lecture": 1,
@@ -5756,6 +5833,7 @@ function explanationPane(q) {
     <div class="feedback${attempt.right ? '' : ' wrong'}"><div class="verdict">${attempt.right ? '✓ 정답입니다' : '오답입니다'}</div><div class="correct-line">정답 · ${esc(correctText(q))}</div>${mine}<p>${esc(q.explanation)}</p></div>
     ${q.steps?.length ? `<section class="working" id="steps" aria-label="단계별 풀이">${stepContents(q)}</section>` : ''}
     ${whyChoices(q,attempt)}${q.activity ? '<p class="caption">원 실습 · '+esc(q.activity)+'</p>' : ''}
+    ${q.campusSummary ? `<details class="sol-details"><summary>학교 채점 해설 요지</summary><p>${esc(q.campusSummary)}</p></details>` : ''}
     ${relatedQuestions(q)}${relatedNote(q)}${studyTags.scopeLinks(q.id)}
     <div class="question-actions">${questionProgress(q)}<div class="actionset">${button('retry','다시 풀기') }${button('next',nextAction(q)+' <span class="arr" aria-hidden="true">→</span>','btn')}</div></div>`;
 }

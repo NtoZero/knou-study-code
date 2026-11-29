@@ -103,8 +103,40 @@ function addBook(html, course) {
   return scoped;
 }
 
+function machineLearningFeedback(html, course) {
+  const dataId = course === 'ml' ? 'study-data' : 'data-ml';
+  const element = new RegExp('(<script\\b[^>]*\\bid="' + dataId + '"[^>]*>)([\\s\\S]*?)(</script>)');
+  assert.ok(element.test(html), '머신러닝 문항 데이터');
+  return html.replace(element, (original, open, json, close) => {
+    const data = JSON.parse(json);
+    const official = data.questions.filter(q => q.source === 'official');
+    // 배포 저장소에는 HTML만 있다. 원본 저장소에서는 강의별 채점 기록과 문항 번호·정답을 맞춘다.
+    if (!fs.existsSync(master)) {
+      for (const q of official) assert.ok(q.campusSummary?.trim(), q.id + ' 학교 채점 해설 요지');
+      return original;
+    }
+    const notes = path.join(semester, names.ml, '정리하기');
+    for (const {no} of data.lessons) {
+      const file = fs.readFileSync(path.join(notes, no + '강.md'), 'utf8');
+      const section = file.split(/^## 공식 채점 해설 요지\s*$/m)[1]?.split(/^## /m)[0];
+      assert.ok(section, no + '강 학교 채점 기록');
+      const questions = official.filter(q => q.lecture === no);
+      const rows = [...section.matchAll(/^- \*\*Q(\d+) 정답 (\d+)번\*\*:\s*(\S[^\r\n]*)$/gm)];
+      assert.deepEqual(rows.map(m => Number(m[1])).sort((a,b) => a-b),
+        questions.map(q => q.no).sort((a,b) => a-b), no + '강 공식 문항 번호');
+      for (const [,num,answer,summary] of rows) {
+        const q = questions.find(item => item.no === Number(num));
+        assert.equal(q.correct + 1, Number(answer), q.id + ' 공식 채점 정답');
+        q.campusSummary = summary.trim();
+      }
+    }
+    return open + '\n' + JSON.stringify(data, null, 1).replaceAll('<', '\\u003c') + '\n' + close;
+  });
+}
+
 function build(source,course,view) {
   let html=removeVisuals(removeBlock(removeBlock(source,'assets'),'foundation'));
+  if(view!=='notes' && course!=='dl')html=machineLearningFeedback(html,course);
   if(view!=='book')html=addNotes(html,course);
   if(view!=='notes')html=addBook(html,course);
   assert.equal(html.split('</head>').length,2);
