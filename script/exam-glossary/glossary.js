@@ -81,12 +81,18 @@
     const forms=[...new Set(entries.flatMap(e=>e.names).filter(inlineName))].sort((a,b)=>normalize(b).length-normalize(a).length || b.length-a.length);
     const pattern=new RegExp([...new Set(forms.map(asPattern))].join('|'),'giu');
     function entryAt(match,lesson,subject,context) {
-      const candidates=spellings.get(normalize(match)) || [];
+      const forms=spellings.get(normalize(match)) || [];
+      // 수식의 ln과 계층 정규화의 LN처럼 대소문자로 갈리는 표기는 원문을 따른다.
+      const exact=forms.filter(e=>e.names.includes(match));
+      const candidates=exact.length?exact:forms;
       const local=candidates.filter(e=>e.course===subject);
       const inLesson=local.filter(e=>e.at.includes(lesson));
       if (match.length===1 && !inLesson.length) return null;
       // '값'은 수치 일반에도 쓰이므로, 어텐션의 V를 뜻할 때만 연결한다.
       if (match==='값' && !/(?:어텐션|쿼리|(?:^|[^A-Za-z])[QKV](?![A-Za-z])|키[를와의]|값\s*벡터|값의\s*가중합|값[을도]\s*(?:크게\s*)?섞)/u.test(context)) return null;
+      if (match==='가중치' && subject==='dl' && [12,13,14].includes(lesson)
+        && /정렬|소프트맥스|어텐션|문맥\s*벡터|위치의\s*가중치/.test(context)
+        && !/가중치\s*행렬|서로\s*다른\s*가중치|투영|학습된\s*가중치/.test(context)) return byKey.get('dl/alignment-weight');
       if (inLesson.length) return inLesson.find(e=>normalize(e.term)===normalize(match)) || inLesson[0];
       if (local.length>1 && new Set(local.map(e=>normalize(e.full))).size>1) return null;
       return local[0] || candidates[0];
