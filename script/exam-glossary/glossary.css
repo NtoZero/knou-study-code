@@ -1,0 +1,74 @@
+/* 강의 본문, 문맥 미리보기, 전 과목 용어집이 같은 용어를 가리킨다. */
+.gl-foundation,.gl-index,.gl-pop,.gl-launch {--gl-ink:#19323a;--gl-muted:#49616a;--gl-line:#cbd9d6;--gl-accent:#18574e;--gl-paper:#fffefa}
+.gl-foundation{border-block:1px solid var(--gl-line);padding:1rem 0 .75rem;margin:1rem 0 1.25rem;color:var(--gl-ink);break-inside:auto}
+.gl-foundation h3{font-size:1.12rem;line-height:1.45;margin:0 0 .38rem;letter-spacing:-.025em}
+.gl-foundation .gl-lead{margin:0 0 .75rem;font-size:1rem;line-height:1.73;word-break:keep-all;overflow-wrap:anywhere}
+.gl-foundation dl{display:block;margin:0;padding:0}
+.gl-foundation .gl-row{display:grid;grid-template-columns:minmax(9.6rem,28%) minmax(0,1fr);gap:.2rem 1.05rem;align-items:start;padding:.54rem .24rem;border:0;border-top:1px solid #dee6e2;scroll-margin-top:calc(var(--reader-mast,3.5rem) + 5rem)}
+.gl-row dt,.gl-row dd{display:block;margin:0;padding:0;border:0;text-align:left;min-width:0}
+.gl-row dt{font-weight:680;color:var(--gl-ink);line-height:1.4}
+.gl-row dt>span{display:block;color:var(--gl-muted);font-family:inherit;font-size:.80rem;font-weight:450;line-height:1.36;margin-top:.18rem;overflow-wrap:anywhere}
+.gl-row dd{font-size:.94rem;line-height:1.67;word-break:keep-all;overflow-wrap:anywhere}
+.gl-row:target,.gl-row:focus{background:#edf5f1;outline:2px solid #457568;outline-offset:2px}
+.gl-foundation .gl-more{padding:0;border:0;background:transparent;margin:.55rem 0 0}
+.gl-foundation .gl-more>summary{width:fit-content;color:var(--gl-accent);font-family:inherit;font-size:.89rem;font-weight:650;line-height:1.6;padding:.25rem 0;cursor:pointer}
+.gl-foundation .gl-more[open]>summary{margin-bottom:.3rem}
+button.gl-word{display:inline;appearance:none;margin:0;padding:0;background:transparent;border:0;border-radius:0;color:inherit;box-shadow:none;font:inherit;line-height:inherit;text-align:inherit;vertical-align:baseline;min-width:0;min-height:0;white-space:normal;cursor:help;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:#639083;text-decoration-thickness:1px;text-underline-offset:.19em}
+button.gl-word:hover,button.gl-word:focus-visible,button.gl-word[aria-expanded="true"]{background:#e3f0e9;color:#104c42;text-decoration-style:solid}
+button.gl-name{font-weight:inherit}
+.gl-launch,.gl-index,.gl-pop{font:400 16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--gl-ink);letter-spacing:normal;word-break:keep-all;overflow-wrap:anywhere;box-sizing:border-box;text-align:left}
+.gl-launch{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:25;display:inline-flex;align-items:center;gap:.46rem;min-height:44px;padding:.55rem 1rem;color:#fff;background:#214940;border:1px solid #1a453c;border-radius:1.5rem;font-size:.90rem;font-weight:720;cursor:pointer;box-shadow:0 3px 12px #173a3026}
+.gl-launch::before{content:"";width:.88rem;height:.8rem;display:block;border:1px solid currentColor;border-radius:2px;background:linear-gradient(90deg,transparent 44%,currentColor 44% 53%,transparent 53%)}
+.gl-launch:hover,.gl-launch:focus-visible{background:#103e34;color:#fff}
+.gl-pop{position:fixed;z-index:100;box-sizing:border-box;width:min(22rem,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;padding:.85rem 1rem .95rem;border:1px solid #91aaa0;border-radius:8px;background:var(--gl-paper);box-shadow:0 6px 24px #12382d2c}
+.gl-pop[hidden],.gl-index [hidden]{display:none!important}
+.gl-pop h3,.gl-index h3,.gl-index h4,.gl-index h2,.gl-pop p,.gl-index p{border:0;margin:0;padding:0;line-height:1.55;letter-spacing:normal;text-transform:none}
+.gl-pop-head,.gl-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.gl-pop .gl-term-title{font-size:1.07rem;font-weight:760}
+.gl-pop .gl-description{font-size:.94rem;line-height:1.65;margin:.52rem 0 .7rem}
+.gl-pop .gl-en,.gl-index .gl-en{color:var(--gl-muted);font-size:.88rem;line-height:1.45;word-break:normal;overflow-wrap:anywhere}
+.gl-x,.gl-close,.gl-related,.gl-back,.gl-more-results{appearance:none;background:transparent;box-shadow:none;font:inherit;border:0;min-height:0;min-width:0;margin:0;cursor:pointer}
+.gl-x,.gl-close{flex:none;padding:.32rem .55rem;color:var(--gl-muted);border:1px solid var(--gl-line);border-radius:4px;font-size:.8rem;font-weight:600;line-height:1.5}
+.gl-x:hover,.gl-close:hover,.gl-back:hover,.gl-related:hover,.gl-more-results:hover,.gl-ref:hover{background:#e7f0ea;color:#144d42}
+.gl-links{display:flex;gap:.38rem;align-items:center;flex-wrap:wrap}
+.gl-ref,.gl-related,.gl-index a.gl-ref,.gl-pop a.gl-ref{display:inline-block;width:auto;min-width:0;min-height:0;margin:0;border:1px solid #adc3b9;border-radius:4px;padding:.28rem .53rem;background:transparent;color:var(--gl-accent);font:600 .82rem/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-decoration:none}
+.gl-index{position:fixed;inset:0 0 0 auto;box-sizing:border-box;width:min(30rem,100%);max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0 0 0 auto;padding:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:4.5rem;border:0;border-left:1px solid var(--gl-line);border-radius:0;background:var(--gl-paper);box-shadow:-4px 0 28px #17382e25}
+.gl-index::backdrop{background:#132c294b}
+.gl-index .gl-head{position:sticky;z-index:2;top:0;padding:.88rem 1.1rem;background:var(--gl-paper);border-bottom:1px solid var(--gl-line)}
+.gl-index h2{font-size:1.26rem;font-weight:740}
+.gl-index .gl-browse,.gl-index .gl-detail{padding:1rem 1.1rem max(1.4rem,env(safe-area-inset-bottom))}
+.gl-filters{display:grid;grid-template-columns:1fr 1fr;gap:.6rem .7rem}
+.gl-search-label,.gl-select-label{display:grid;gap:.24rem;font-size:.78rem;color:var(--gl-muted);font-weight:650}
+.gl-search-label{grid-column:1/-1}
+.gl-index input,.gl-index select{width:100%;min-width:0;max-width:100%;min-height:42px;color:var(--gl-ink);background:white;border:1px solid #98ada6;border-radius:4px;padding:.45rem .55rem;box-shadow:none;font-family:inherit;font-size:.96rem;font-weight:400;line-height:1.4}
+.gl-index .gl-count{margin:.85rem 0 .4rem;color:var(--gl-muted);font-size:.79rem}
+.gl-index .gl-list{list-style:none;margin:0;padding:0;display:block}
+.gl-index .gl-list li{display:block;margin:0;padding:0;list-style:none;border:0}
+.gl-index .gl-result{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.75rem;row-gap:.06rem;width:100%;padding:.62rem .18rem;background:transparent;color:var(--gl-ink);border:0;border-top:1px solid var(--gl-line);border-radius:0;box-shadow:none;cursor:pointer;text-align:left;font:inherit}
+.gl-index .gl-result strong{grid-column:1;font-size:1rem;font-weight:690}
+.gl-index .gl-result .gl-en{grid-column:1/-1;grid-row:2}
+.gl-family{display:block;grid-column:1/-1;color:var(--gl-muted);font-size:.84rem;line-height:1.45}
+.gl-index .gl-result .gl-meta{grid-column:2;grid-row:1;align-self:center;max-width:9.5rem;text-align:right;color:var(--gl-muted);font-size:.72rem;line-height:1.38}
+.gl-index .gl-result:hover,.gl-index .gl-result:focus-visible{background:#eaf3ed}
+.gl-index .gl-more-results{width:100%;border:1px solid var(--gl-line);border-radius:4px;padding:.5rem;color:var(--gl-accent);font-size:.92rem}
+.gl-index .gl-back{color:var(--gl-accent);padding:.25rem 0 .45rem;margin-bottom:.45rem;font-weight:650;font-size:.85rem}
+.gl-index .gl-term-title{font-size:1.55rem;font-weight:740;line-height:1.35}
+.gl-index .gl-definition{margin-top:1rem;font-size:1.04rem;line-height:1.75}
+.gl-index .gl-group{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--gl-line)}
+.gl-index .gl-group h4{margin:0 0 .3rem;font-size:.85rem;color:var(--gl-accent);font-weight:700}
+.gl-index .gl-group p{font-size:.95rem;line-height:1.68}
+.gl-index .gl-group .gl-source{font-size:.84rem;color:var(--gl-muted)}
+.gl-index :focus-visible,.gl-launch:focus-visible,.gl-pop :focus-visible,.gl-word:focus-visible{outline:2px solid #a75a19;outline-offset:3px}
+@media(max-width:580px){
+  .gl-foundation .gl-row{grid-template-columns:1fr;gap:.25rem;padding:.6rem .12rem}
+  .gl-row dt>span{display:inline;margin-left:.5rem}
+  .gl-launch{bottom:max(.65rem,env(safe-area-inset-bottom));right:max(.65rem,env(safe-area-inset-right))}
+  .gl-index .gl-result .gl-meta{max-width:7.5rem}
+  .gl-pop .gl-ref,.gl-pop .gl-related,.gl-index .gl-ref,.gl-index .gl-related{padding:.42rem .55rem}
+}
+@media print{
+  .gl-launch,.gl-pop,.gl-index{display:none!important}
+  button.gl-word{text-decoration:none;color:inherit}
+  .gl-row,.gl-row:focus{break-inside:avoid;outline:0}
+  .gl-foundation .gl-more:not([open]){display:none}
+}
