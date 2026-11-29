@@ -15,7 +15,6 @@ export default function ExamPrepPage() {
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">시험 대비</h1>
       <section className="mt-9" aria-labelledby="workbook-heading">
         <h2 id="workbook-heading" className="text-xl font-semibold">2026학년도 2학기 기말</h2>
-        <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">개념을 강의 순서대로 읽거나, 이번에 풀 문제의 순서를 직접 고르세요.</p>
         <div className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
           <WorkbookEntry course="ml" />
           <WorkbookEntry course="dl" />
