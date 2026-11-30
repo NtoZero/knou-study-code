@@ -8,6 +8,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const site = path.resolve(here, '../..');
 const semester = path.resolve(site, '../26-2');
 const names = { ml: '머신러닝', dl: '딥러닝' };
+const questionRefs = JSON.parse(fs.readFileSync(path.join(here, 'question-references.json'), 'utf8'));
 const catalog = Object.fromEntries(Object.keys(names).map(course => [
   course, JSON.parse(fs.readFileSync(path.join(here, course + '.json'), 'utf8'))
 ]));
@@ -46,6 +47,27 @@ const figureScript = fs.readFileSync(path.join(here,'visuals.js'),'utf8');
 const payload = JSON.stringify(Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,v.entries]))).replaceAll('<','\\u003c');
 const assets = mark('assets','\n<style id="glossary-style">'+styles+'</style>\n<style id="concept-visual-style">'+figureStyle+'</style>\n<script type="application/json" id="glossary-data">'+payload+'</script>\n<script>'+script+'</script>\n<script>'+figureScript+'</script>\n');
 const byCourse = Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,new Map(v.entries.map(e=>[e.id,e]))]));
+const referenceStyle = mark('reference-style', '<style>' +
+  '.answer-references{margin:1rem 0;padding:.72rem 0;border-top:1px solid #c2ccd0;break-inside:avoid}' +
+  '.answer-references h3{margin:0 0 .25rem;font-size:.94rem;line-height:1.5}' +
+  '.answer-references ul{margin:0;padding-left:1.2rem;font-size:.92rem;line-height:1.65;overflow-wrap:anywhere}' +
+  '</style>');
+
+function answerReferences(html, subject, dataId) {
+  const dataset = html.match(new RegExp('<script\\b[^>]*\\bid="' + dataId + '"[^>]*>([\\s\\S]*?)</script>'));
+  assert.ok(dataset, subject + ' 문항 데이터');
+  const {questions} = JSON.parse(dataset[1]);
+  const refs = questionRefs[subject];
+  assert.deepEqual(Object.keys(refs).sort(), questions.map(q => q.id).sort(), subject + ' 풀이 근거 문항');
+  const sections = questions.map(q => {
+    const labels = refs[q.id];
+    assert.ok(Array.isArray(labels) && labels.length && labels.every(label => typeof label === 'string' && label.trim()), subject + ' ' + q.id);
+    const items = labels.map(label => '<li>' + text(label) + '</li>').join('');
+    return '<section id="ref-' + text(q.id) + '" class="answer-references"><h3>풀이 근거</h3><ul>' + items + '</ul></section>';
+  });
+  // 채점 전에는 표시되지 않는 템플릿을 과목별 풀이 화면에 둔다.
+  return mark('references', '<template id="answerReferences">' + sections.join('\n') + '</template>');
+}
 
 function foundations(course, n, notePrefix = null) {
   const l=catalog[course].lessons.find(item=>item.n===n);
@@ -85,7 +107,7 @@ function addNotes(html, course) {
 }
 function addBook(html, course) {
   let index=0;
-  const out=html.replace(/<template id="examSheets">[\s\S]*?<\/template>/g, template=>{
+  const out=removeBlock(html,'references').replace(/<template id="examSheets">[\s\S]*?<\/template>/g, template=>{
     const subject=course||['ml','dl'][index];
     index++;
     let count=0;
@@ -94,7 +116,7 @@ function addBook(html, course) {
       count++;return open+foundations(subject,Number(num))+illustrate(section,subject,Number(num),null);
     });
     assert.equal(count,15,subject+' workbook concepts');
-    return after;
+    return after + answerReferences(html, subject, course ? 'study-data' : 'data-' + subject);
   });
   assert.equal(index,course?1:2);
   const reasonTag='<ol class="reason-list" data-gl-lesson="${q.lecture || q.lesson}">';
@@ -140,7 +162,7 @@ function build(source,course,view) {
   if(view!=='book')html=addNotes(html,course);
   if(view!=='notes')html=addBook(html,course);
   assert.equal(html.split('</head>').length,2);
-  return html.replace('</head>',()=>assets+'</head>');
+  return removeBlock(html,'reference-style').replace('</head>',()=>assets+(view==='notes'?'':referenceStyle)+'</head>');
 }
 const master=path.join(semester,'머신러닝_딥러닝_통합학습.html');
 const targets=new Map();
