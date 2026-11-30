@@ -6800,7 +6800,7 @@ function explanation(q) {
    <section class="feedback ${right?'':'wrong'}"><div class="verdict">${right?'정답입니다':'오답입니다'}</div><p class="answer-line">${esc(answerLine(q,q.answer))}</p>${right?'':'<p class="mine">내 답　'+esc(answerLine(q,v))+'</p>'}<p>${esc(q.summary)}</p></section>
    ${q.steps.length?'<h3 class="section-title">단계별 풀이</h3><ol class="solution-steps">'+q.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>':''}
    ${rows?`<details class="explain-details" ${right?'':'open'}><summary>보기별 해설</summary><div data-illustrations><ol class="reason-list" data-gl-lesson="${q.lecture || q.lesson}">${rows}</ol>${imgTools(rows)}</div></details>`:''}
-   ${sourceBlock}${q.id==='L7Q2'?get('normalizationFeedback').innerHTML:''}${q.basis?`<p class="original-note">${esc(q.basis)}</p>`:''}
+   ${sourceBlock}${q.id==='L7Q2'?get('normalizationFeedback').innerHTML:''}
    ${get('answerReferences').content.getElementById('ref-' + q.id).outerHTML}
    ${related(q)}${relatedNote(q)}${studyTags.scopeLinks(q.id)}
    <div class="foot-actions">${button('back-notes','개념 다시 보기','textbtn')}<div class="actions">${button('retry','다시 풀기')}${button('next',next,'btn')}</div></div>`;
