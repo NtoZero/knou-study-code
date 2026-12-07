@@ -5,7 +5,7 @@ import { semesters } from "@/lib/semesters";
 
 export const metadata: Metadata = {
   title: "시험 대비 · KNOU 인터랙티브 학습",
-  description: "머신러닝·딥러닝 개념 이어 읽기, 공식 연습문제와 워크북 풀이, 과목별 기출 풀이",
+  description: "2026년 2학기 5과목 핵심 학습노트, 기출문제와 워크북 풀이",
 };
 
 export default function ExamPrepPage() {
@@ -15,6 +15,10 @@ export default function ExamPrepPage() {
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">시험 대비</h1>
       <section className="mt-9" aria-labelledby="workbook-heading">
         <h2 id="workbook-heading" className="text-xl font-semibold">2026학년도 2학기 기말</h2>
+        <p className="mt-3 text-sm">컴퓨터구조 · 생활법률 · AI를 위한 수학의 기초 · 머신러닝 · 딥러닝</p>
+        <a href="/exam-prep/final/guide.html" className="mt-3 inline-flex py-2 font-semibold text-teal-800 underline underline-offset-4 dark:text-teal-300">
+          5과목 핵심 학습노트와 문제집 열기
+        </a>
         <div className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
           <WorkbookEntry course="ml" />
           <WorkbookEntry course="dl" />
