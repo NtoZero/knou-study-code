@@ -6,3 +6,17 @@ exam-workspace *{box-sizing:border-box}exam-workspace [hidden]{display:none!impo
 .ws-table{margin:1rem 0;padding:.7rem 1rem;background:#f4f8f4;border-left:3px solid #639774}.ws-table figcaption{font-weight:700}.ws-table table{width:100%;border-collapse:collapse;margin:.45rem 0}.ws-table td,.ws-table th{padding:.35rem .2rem;border-bottom:1px solid #cad9cc;text-align:left;font-size:.9rem}.ws-table p{margin:.5rem 0;font-size:.9rem}.ws-extra{margin-top:1rem}.ws-reader{background:#fafcf9;border:1px solid #9fb9aa;border-radius:.4rem;margin:1rem 0;padding:.65rem;scroll-margin-top:4rem}.ws-reader header,.ws-reader nav{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}.ws-reader header button{margin-left:auto}.ws-reader iframe{width:100%;height:32rem;display:block;background:white;border:0;margin:.6rem 0}.ws-reader button:disabled{opacity:.45;cursor:default}exam-workspace footer{border-top:1px solid #c2d0c5;margin-top:1.7rem;padding-top:.75rem;color:#4c6558}
 @media(max-width:450px){.ws-mast [role=tab]{font-size:.87rem;padding:.26rem .48rem}.ws-fold>summary span{margin-left:1rem}.ws-reader{padding:.35rem}.ws-reader button{font-size:.86rem}}
 .ws-original{margin:.6rem 0;border:1px solid #bdcdbf;border-radius:.3rem;padding:.5rem .7rem}.ws-original summary{font-weight:650}.ws-original figure{margin:.7rem 0}.ws-original img{display:block;max-width:100%;max-height:42rem;object-fit:contain;margin:.5rem auto}.ws-original img[data-sealed]:not([src]){display:none}.ws-original figcaption{font-size:.91rem}.ws-original [role=status]{color:#755014}
+/* Keep document dialogs and glossaries inside the visible reading area. */
+dialog.ws-reader{position:fixed;inset:0;box-sizing:border-box;width:min(62rem,94vw);max-width:100%;height:min(52rem,92vh);height:min(52rem,92dvh);max-height:none;margin:auto;overflow:hidden;color:#17372e}
+dialog.ws-reader::backdrop{background:#18372ed9}
+html:has(dialog.ws-reader[open]){overflow:hidden}
+.ws-reader[open]{display:flex;flex-direction:column}
+.ws-reader header,.ws-reader nav{flex:none;padding:.25rem 0}
+.ws-reader header{flex-wrap:nowrap}.ws-reader header strong{flex:1;min-width:0;line-height:1.35;font-size:.93rem}
+.ws-reader header button{margin:0;flex-shrink:0}.ws-reader [hidden]{display:none!important}
+.ws-reader nav button,.ws-reader header button{min-height:44px;padding:.3rem .65rem}
+.ws-reader .ws-primary,.ws-reader .ws-reference{flex:1 1 0;min-height:0;min-width:0}
+.ws-reader .ws-primary,.ws-reference iframe{height:100%;margin:0}
+.ws-reference-text{overflow:auto;padding:1rem}.ws-reference-text ol{padding-left:1.4rem;list-style:decimal}
+dialog.ws-screen{width:100%;max-width:none;height:100vh;height:100dvh;margin:0;border:0;border-radius:0;padding:max(.35rem,env(safe-area-inset-top)) max(.4rem,env(safe-area-inset-right)) max(.35rem,env(safe-area-inset-bottom)) max(.4rem,env(safe-area-inset-left))}
+.ws-screen nav{justify-content:center}.ws-screen nav button{flex:1 1 auto}
