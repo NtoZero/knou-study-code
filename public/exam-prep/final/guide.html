@@ -115,7 +115,17 @@ dialog.ws-screen{width:100%;max-width:none;height:100vh;height:100dvh;margin:0;b
       this.addEventListener('toggle',event=>{
         if(event.target.matches('.ws-original[open]'))this.loadFigure(event.target);
       },{...options,capture:true});
+      const url=new URL(location.href);
+      const [course,question]=(url.searchParams.get('item') || '').split(':');
+      const entry=question && [...this.querySelectorAll('.ws-q')].find(a=>
+        a.dataset.cramLink===question && a.closest('.ws-panel').id===course);
+      if(entry){
+        url.searchParams.delete('item');
+        url.hash=entry.closest('.ws-topic').id;
+        history.replaceState(history.state,'',url);
+      }
       this.selectLocation();
+      if(entry)this.read(entry);
       if(location.hash==='#archive'){const archive=document.getElementById('archive');if(archive){archive.open=true;archive.scrollIntoView();}}
     }
     disconnectedCallback(){this.abort?.abort();this.removeReader();}
