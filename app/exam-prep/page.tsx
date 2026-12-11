@@ -19,6 +19,9 @@ export default function ExamPrepPage() {
         <a href="/exam-prep/final/guide.html" className="mt-3 inline-flex py-2 font-semibold text-teal-800 underline underline-offset-4 dark:text-teal-300">
           5과목 핵심 학습노트와 문제집 열기
         </a>
+        <a href="/exam-prep/final/cram.html" className="ml-4 inline-flex py-2 font-semibold text-teal-800 underline underline-offset-4 dark:text-teal-300">
+          벼락치기 유형별 풀이
+        </a>
         <div className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
           <WorkbookEntry course="ml" />
           <WorkbookEntry course="dl" />
