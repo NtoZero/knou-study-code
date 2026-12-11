@@ -889,7 +889,290 @@ button.gl-name{font-weight:inherit}
   });
 })();
 </script>
-<!-- /exam-glossary-assets --><!-- exam-glossary-reference-style --><style>.answer-references{margin:1rem 0;padding:.72rem 0;border-top:1px solid #c2ccd0;break-inside:avoid}.answer-references h3{margin:0 0 .25rem;font-size:.94rem;line-height:1.5}.answer-references ul{margin:0;padding-left:1.2rem;font-size:.92rem;line-height:1.65;overflow-wrap:anywhere}</style><!-- /exam-glossary-reference-style --><style id="cram-style">.cram-card{margin:1rem 0;padding:.7rem 1rem;border:1px solid #9cbaae;border-left:4px solid #277158;border-radius:.35rem;color:#17372d;background:#f4faf6;text-align:left}.cram-card summary,.cram-example summary{cursor:pointer;font-size:1rem;line-height:1.55}.cram-body{padding-top:.25rem}.cram-card p,.cram-card li{line-height:1.65;font-size:.94rem;margin:.45rem 0}.cram-card ol{list-style:decimal;padding-left:1.4rem}.cram-card .cram-meta,.cram-card .cram-ref{font-size:.83rem;color:#3a544b}.cram-card a{color:#155c49;text-decoration:underline}.cram-worked{border-top:1px solid #bbd3c8;padding-top:.5rem}.cram-example{margin:.7rem 0;padding:.45rem .7rem;border:1px solid #c3d7ca;background:#fff}.cram-example table{width:100%;border-collapse:collapse;table-layout:fixed;margin:.5rem 0}.cram-example td,.cram-example th{padding:.3rem;font-size:.87rem;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #cfdbd3;color:#18352d;background:transparent}
+<!-- /exam-glossary-assets --><!-- exam-glossary-reference-style --><style>.answer-references{margin:1rem 0;padding:.72rem 0;border-top:1px solid #c2ccd0;break-inside:avoid}.answer-references h3{margin:0 0 .25rem;font-size:.94rem;line-height:1.5}.answer-references ul{margin:0;padding-left:1.2rem;font-size:.92rem;line-height:1.65;overflow-wrap:anywhere}</style><!-- /exam-glossary-reference-style --><!-- exam-glossary-methods --><style>.method-page {
+  --method-ink: #1b3135;
+  --method-accent: #126158;
+  --method-line: #c5d1cf;
+  width: 100%;
+  max-width: 59rem;
+  min-width: 0;
+  margin: 0 auto 2rem;
+  padding: clamp(1rem, 3vw, 2.2rem);
+  border: 1px solid var(--method-line);
+  background: #fff;
+  color: var(--method-ink);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.method-page h2 { margin: .55rem 0 .65rem; font-size: clamp(1.42rem, 3vw, 2rem); line-height: 1.35; }
+.method-page h3 { margin: 0 0 .35rem; font-size: 1.07rem; }
+.method-page a, .method-question-link a { color: #125c54; text-underline-offset: .19em; }
+.method-search { display: grid; gap: .25rem; max-width: 28rem; margin-top: 1rem; font-weight: 650; }
+.method-page input:not([type="radio"]) { box-sizing: border-box; width: 100%; max-width: 28rem; min-height: 2.7rem; padding: .45rem .7rem; font: inherit; color: var(--method-ink); border: 1px solid #899c98; border-radius: .25rem; background: #fff; }
+.method-page :focus-visible, .method-question-link a:focus-visible { outline: 2px solid var(--method-accent, #126158); outline-offset: 2px; }
+.method-scope { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.method-scope a { display: inline-block; padding: .2rem 0; }
+.method-scope [aria-current] { font-weight: 750; border-bottom: 2px solid currentColor; text-decoration: none; }
+.method-meta { color: #41595b; margin: .65rem 0 .25rem; font-size: .9rem; }
+.method-directory { list-style: none; margin: 0; padding: 0; }
+.method-directory li { border-top: 1px solid var(--method-line); }
+.method-directory a { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; padding: .65rem .15rem; color: inherit; text-decoration: none; }
+.method-directory a:hover strong, .method-directory a:focus-visible strong { text-decoration: underline; color: var(--method-accent); }
+.method-directory span { color: #435d5d; font-size: .86rem; white-space: normal; }
+.method-solo { margin-top: 1.3rem; }
+.method-solo li { margin: .4rem 0; }
+.method-guide { margin: 1rem 0 1.6rem; padding: 1rem 1.1rem; background: #f0f6f3; border-inline-start: 3px solid var(--method-accent); }
+.method-guide ol { margin: .55rem 0; padding-left: 1.5rem; }
+.method-guide ol li + li { margin-top: .35rem; }
+.method-guide p, .method-detail p { margin: .3rem 0; }
+.method-example { margin-top: .75rem; border-top: 1px solid var(--method-line); padding-top: .6rem; }
+.method-reading { margin-top: .7rem; font-size: .9rem; }
+.method-reading summary { cursor: pointer; font-weight: 650; }
+.method-reading ul { padding-left: 1.25rem; margin: .3rem 0; }
+.method-practice-title { padding-bottom: .45rem; }
+.method-item { padding: 1rem 0; border-top: 1px solid var(--method-line); min-width: 0; }
+.method-item > h3 { font-weight: 650; color: var(--method-accent); font-size: .95rem; }
+.method-item .method-stem { margin: .35rem 0; font-size: 1.04rem; font-weight: 650; }
+.method-item .stem, .method-item .prompt { font-size: 1rem; }
+.method-page fieldset { min-width: 0; margin: .45rem 0; padding: 0; border: 0; }
+.method-options { display: grid; gap: .3rem; }
+.method-page label.method-option { position: relative; display: grid; grid-template-columns: auto 1.2rem minmax(0, 1fr); gap: .45rem; align-items: start; padding: .47rem .62rem; margin: 0; min-height: 2.5rem; border: 1px solid var(--method-line); border-radius: .25rem; background: #fff; cursor: pointer; color: var(--method-ink); }
+.method-option input { width: 1rem; height: 1rem; margin: .32rem 0 0; accent-color: var(--method-accent); }
+.method-page label.method-option:has(:checked) { border-color: var(--method-accent); background: #edf5f2; }
+.method-page label.method-option span { min-width: 0; }
+.method-option img, .method-item img { max-width: 100%; height: auto; }
+.method-entry { display: grid; gap: .25rem; margin: .55rem 0; }
+.method-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 5.5rem)); gap: .3rem .65rem; }
+.method-grid label { display: grid; font-size: .86rem; }
+.method-feedback { margin: .65rem 0 .35rem; color: #175849; }
+.method-feedback[data-right="false"] { color: #8b3925; }
+.method-detail > summary, .method-solo > summary { cursor: pointer; font-weight: 650; padding: .35rem 0; }
+.method-detail .reason-list li { margin: .4rem 0; }
+.method-submit { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .65rem 1rem; border-block: 1px solid var(--method-line); padding: .9rem 0; margin: .4rem 0 1rem; }
+.method-submit button { padding: .55rem 1rem; min-height: 2.7rem; border-radius: .25rem; color: white; background: var(--method-accent); border: 1px solid var(--method-accent); font: inherit; font-weight: 650; cursor: pointer; }
+.method-question-link { margin: .55rem 0; font-size: .94rem; }
+.course-header a[data-method-entry] { display: inline-flex; align-items: center; padding: .35rem .25rem; color: inherit; font-size: .9rem; font-weight: 650; text-decoration: none; }
+.course-header a[data-method-entry]:is([aria-current],:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .3em; }
+.method-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 550px) {
+  .method-page { padding: .85rem; }
+  .method-guide { padding: .75rem; }
+  .method-directory a { display: grid; gap: .1rem; }
+}
+</style><script id="method-data" type="application/json">{"ml":[{"id":"task-label","title":"입력에 정답이 붙어 있는지 확인하기","when":"분류·회귀·군집에서 학습에 주어지는 자료를 묻는다.","steps":["학습 표본 하나를 적고 관측값 x 옆에 목표 y가 제공되는지 표시한다.","y가 있으면 무엇을 예측하도록 배우는지, x만 있으면 어떤 유사성으로 나누는지 설명한다. 영상이라는 자료 형식만으로 학습 유형을 정할 수 없다."],"example":"같은 사진도 동물 이름을 붙여 주면 분류, 이름 없이 색이 비슷한 화소를 묶으면 군집화다.","questions":["L1Q1","L2Q1","L1Q5","L4Q1"]},{"id":"test-error","title":"학습·추론·평가 자료 가르기","when":"새 표본을 예측하거나 오차율을 보고해야 한다.","steps":["훈련 자료로 모형을 정한 뒤 새 입력의 예측값을 만든다. 오차를 평가할 때는 그 예측과 실제 정답을 짝짓는다.","혼동행렬에서 전체 건수 N과 맞힌 건수 D(대각선 합)를 구한다. 정확도는 D/N, 오차율은 (N−D)/N이다."],"example":"처음 보는 40건 중 대각선 합이 34이면 정답 34건, 오답 6건이다. 테스트 오차율은 6/40 = 15%다.","questions":["L1Q2","L1Q3","W01"]},{"id":"regression-target","title":"예측할 값의 단위로 회귀 판단하기","when":"가격이나 위험도의 수치를 예측하는 사례가 나온다.","steps":["입력 목록을 잠시 가리고 답안 칸에 적힐 값의 단위를 써 본다.","연속적인 크기 자체가 목표면 회귀를 고른다. 상승·하락이나 질병 유무처럼 범주를 골라야 하면 분류다."],"example":"내일의 강수량 12.5 mm를 맞히는 일과 내일 비가 올지 고르는 일은 같은 날씨 자료로도 목표가 다르다.","questions":["L1Q4","L3Q1","L3Q2"]},{"id":"linear-fit","title":"선형 예측값과 잔차 계산하기","when":"회귀계수나 예측 오차가 주어진다.","steps":["절편에 각 입력과 대응 계수의 곱을 더해 ŷ를 구한다.","실제값 y가 있으면 잔차 y−ŷ를 쓴다. 최소제곱법은 여러 잔차의 제곱합을 줄인다."],"example":"ŷ = 3 + 2x일 때 x = 4이면 예측은 11이다. 실제값이 9라면 잔차는 −2이고 제곱 오차는 4다.","questions":["L3Q3","W04"]},{"id":"logistic","title":"점수를 확률·오즈·레이블로 바꾸기","when":"이진 분류에서 점수·확률·예측 범주 중 무엇을 묻는지 정해야 한다.","steps":["선형 점수 z로부터 p = 1/(1+e⁻ᶻ)를 얻는다. 오즈는 p/(1−p)로 계산한다.","범주를 물으면 문항의 임계값과 p를 비교한다. 확률을 물으면 임계값을 적용하기 전 값을 읽는다."],"example":"양성 확률 0.8이면 오즈는 4다. 임계값이 0.7이면 양성, 0.9이면 음성으로 분류한다.","questions":["L3Q4","L3Q5","W05"]},{"id":"bayes","title":"관측을 고정하고 클래스별 확률 비교하기","when":"우도·사전확률·사후확률 중 무엇을 비교하는지 묻는다.","steps":["클래스 c마다 점수 P(x","c)P(c)를 쓴다. 같은 x의 사후확률 비교에서는 분모 P(x)가 공통이다.","평균까지의 유클리드 거리로 단순화하려면 같은 사전확률과 공통 구형 공분산 σ²I 등 문항의 가정을 확인한다."],"example":"두 클래스의 우도가 0.4와 0.6이고 사전확률이 0.8과 0.2이면 점수는 0.32와 0.12다. 첫 클래스의 사후확률이 더 크다.","questions":["L2Q2","L2Q3","L2Q4"]},{"id":"neighbors","title":"K-NN에서 가까운 이웃 K개로 투표하기","when":"새 입력을 저장한 표본과 비교하거나 K를 바꾼 결과를 읽는다.","steps":["주어진 척도로 새 입력에서 학습 표본까지의 거리를 작은 순서대로 놓는다.","평가표에서 K를 지정하면 그 행을 먼저 고른다. 앞 K개 표본의 클래스만 세어 최다 득표 클래스를 정한다."],"example":"가까운 순서가 청·적·적·청·청이면 K=1에서 청, K=3에서 적이다. 거리 계산 대상은 같고 투표 대상만 달라진다.","questions":["L2Q5","L2Q6","W02","W03"]},{"id":"centroids","title":"K-평균의 배정과 갱신 나누기","when":"군집 수, 소속, 대표 벡터 또는 중심 배열의 모양을 묻는다.","steps":["각 표본을 K개의 현재 중심 중 가장 가까운 중심 하나에 배정한다. 같은 집단에 배정된 표본끼리 좌표별 평균을 낸다.","새 평균이 다음 회차의 중심이다. d차원 자료이면 중심을 행에 담은 배열은 K×d이다."],"example":"좌표 1, 3, 8에 중심 0과 9를 두면 첫 두 점이 한 집단이다. 갱신한 중심은 2와 8이다.","questions":["L4Q2","L4Q3","L4Q4","W06"]},{"id":"merge-count","title":"병합 전후의 군집 수 세기","when":"병합적 계층 군집의 초기 상태나 덴드로그램을 읽는다.","steps":["표본 n개를 각각 한 군집으로 놓고 시작한다.","두 군집을 합칠 때마다 군집 수에서 1을 뺀다. 연결법은 합칠 쌍을 정한다."],"example":"표본 7개에서 두 번 병합한 직후의 군집 수는 7−2 = 5다.","questions":["L4Q5","W07"]},{"id":"projection","title":"선형 사영의 좌표와 결과 모양 구하기","when":"사영 벡터나 변환 뒤의 특징 배열을 묻는다.","steps":["새 축 하나의 좌표는 입력 벡터와 그 축 벡터의 내적이다. 중심화 조건이 있으면 먼저 평균을 뺀다.","축 k개에 각각 사영하면 한 표본에 k개의 좌표가 남는다. 표본 N개를 행에 두면 결과는 N×k이다."],"example":"단위축 (0.6, 0.8)에 (2, 1)을 사영한 좌표는 2×0.6+1×0.8 = 2다. 이 축 하나로 표본 6개를 바꾸면 결과는 6×1이다.","questions":["L5Q1","L5Q2","W08"]},{"id":"pca","title":"큰 고유값부터 누적 설명 비율 읽기","when":"PCA가 보존하는 정보나 남길 주성분 수를 묻는다.","steps":["큰 고유값부터 정렬한다. 큰 고유값에 대응하는 축일수록 투영 후의 분산이 크다.","상위 k개 고유값의 합을 전체 합으로 나눈다. 요구한 정보 보존 비율을 처음 만족하는 k를 찾고 ‘이상’과 ‘초과’를 구별한다."],"example":"고유값이 6, 3, 1이면 첫 축은 60%, 두 축은 90%를 보존한다. 90% 이상이면 두 축이고, 90% 초과라면 세 축이다.","questions":["L5Q3","L5Q4","W10"]},{"id":"ensemble","title":"여러 모델의 표본 추출과 결합 추적하기","when":"여러 모델을 어떻게 다르게 학습시키고 예측을 합치는지 묻는다.","steps":["모델마다 표본을 다시 뽑는지 표시한다. 복원추출에서는 같은 표본이 한 집합에 여러 번 들어갈 수 있다.","각 모델의 예측을 투표나 평균으로 합친다. 랜덤 포레스트는 트리의 분할 후보 특징도 무작위로 골라 트리 간 유사성을 줄인다."],"example":"자료 A·B·C에서 첫 트리의 표본은 A·A·C, 둘째 트리의 표본은 B·C·B일 수 있다. 분류 트리 세 개가 적·적·청이면 투표 결과는 적이다.","questions":["L6Q1","L6Q2","L6Q3","L7Q4","W11"]},{"id":"sequential-ensemble","title":"다음 학습기에 무엇을 넘기는지 따지기","when":"여러 학습기가 순차적으로 등장한다.","steps":["앞 학습기가 틀린 표본의 중요도를 높여 다음 학습기를 훈련하는지 본다. AdaBoost는 정답 레이블로 오분류를 판정한다.","단계마다 쉬운 사례를 먼저 걸러 뒤 단계가 남은 사례에 계산을 집중하는지 본다. 이것은 캐스케이드의 단서다."],"example":"오분류된 표본의 가중치를 키우면 부스팅이다. 간단한 검출기에 통과한 창만 정밀 검출기로 보내면 캐스케이드다.","questions":["L6Q4","L6Q5"]},{"id":"tree-split","title":"자식 노드의 불순도에 표본 비율 곱하기","when":"리프의 순도나 후보 분할의 지니 지수를 비교한다.","steps":["각 노드에서 클래스 비율 p를 구한다. 지니 불순도는 1−Σp²이고 한 클래스만 있으면 0이다.","분할끼리 비교할 때는 각 자식의 불순도에 그쪽 표본 비율을 곱해 합한다. 합이 작을수록 더 순수한 분할이다."],"example":"두 자식의 불순도가 0과 0.5이고 표본 수가 6개와 2개이면 분할 후 점수는 (6/8)×0+(2/8)×0.5 = 0.125다.","questions":["L7Q2","L7Q3"]},{"id":"overfit","title":"훈련·검증 곡선으로 과다적합 판별하기","when":"모델이 복잡해지거나 훈련이 길어졌을 때 일반화가 어떻게 변하는지 묻는다.","steps":["동일한 시점의 훈련 오차와 검증 오차를 짝지어 읽는다. 훈련만 계속 좋아지고 검증은 나빠지는 구간을 찾는다.","트리 깊이 제한, 드롭아웃 같은 대책이 훈련 자료의 우연한 변동에 맞추는 능력을 어떻게 제한하는지 확인한다."],"example":"깊이를 늘려 훈련 오차가 9%에서 2%로 줄고 검증 오차가 12%에서 18%로 오르면 더 깊은 트리의 일반화가 악화됐다.","questions":["L7Q1","L11Q4","W12"]},{"id":"margin","title":"결정경계에서 마진과 지지벡터 찾기","when":"SVM의 경계·마진·학습 목표에 관한 보기가 나온다.","steps":["두 클래스 사이 결정경계를 그리고 가장 가까운 학습점이 어디인지 표시한다.","경계 위치를 정하는 지지벡터와 마진 최대화 조건을 확인한다. 소프트 마진에서는 마진 위반에 대한 벌점도 고려한다."],"example":"두 클래스를 모두 옳게 나누는 경계라도 가장 가까운 점까지의 거리가 각각 1과 2라면 하드 마진 SVM은 거리가 2인 쪽을 선호한다.","questions":["L8Q1","L8Q2","L8Q3"]},{"id":"kernel","title":"커널 변환과 마진 위반 허용 구분하기","when":"입력 공간에서 직선으로 가르기 어려운 자료가 주어진다.","steps":["커널은 변환된 특징 공간의 내적을 계산한다. 그 공간의 선형 경계가 원래 공간에서는 곡선일 수 있다.","슬랙 변수는 마진 위반을 허용하는 양이다. 보기에서 특징 표현을 바꾸는지, 위반을 허용하는지를 표시한다."],"example":"동심원 자료에 거리 제곱을 새 특징으로 쓰면 반지름 임계값으로 두 원을 나눌 수 있다. 점 하나의 마진 위반량을 키우는 것과는 작용이 다르다.","questions":["L8Q4","L8Q5"]},{"id":"score-table","title":"같은 평가 지표에서 최선의 설정 찾기","when":"커널 또는 γ별 훈련·테스트 성능표가 나온다.","steps":["문항에서 지정한 평가 집합과 지표의 열을 고정한다.","정확도면 가장 큰 값, 오차면 가장 작은 값을 찾고 같은 행의 설정 이름이나 수치를 읽는다."],"example":"검증 정확도가 설정 A에서 91%, B에서 94%이면 검증 정확도를 기준으로 한 선택은 B다. 훈련 정확도 열을 읽으면 결과가 달라질 수 있다.","questions":["W13","W14"]},{"id":"activations","title":"활성함수의 출력 범위와 기울기로 판별하기","when":"한 뉴런의 반응, 음수 입력, 출력의 범위 또는 미분 가능성을 묻는다.","steps":["뉴런 안에서 가중합 z를 계산한 뒤 활성함수 f(z)를 적용하는 자리를 찾는다.","음수·0·양수를 넣어 출력 범위와 기울기를 비교한다. 은닉층의 비선형성은 여러 선형층을 하나로 합칠 수 없게 한다."],"example":"z가 −2, 0, 2이면 ReLU는 0, 0, 2를 낸다. tanh는 음수도 내고 유한한 입력에서 출력이 −1과 1 사이에 있다.","questions":["L9Q1","L9Q2","L9Q5","W15"]},{"id":"softmax","title":"여러 클래스 점수를 확률 분포로 읽기","when":"출력 유닛이 여러 개이고 각 표본에서 한 클래스만 고른다.","steps":["한 표본의 클래스 점수를 한 줄에 놓는다. 소프트맥스는 각 점수의 지수값을 그 줄의 지수값 합으로 나눈다.","모든 출력이 양수이고 합이 1인지 확인한다. 가장 큰 확률의 클래스가 예측 범주다."],"example":"지수값의 비가 1∶2∶1이면 출력은 0.25, 0.50, 0.25다. 가운데 클래스의 점수가 가장 높다.","questions":["L10Q5","W17"]},{"id":"parameters","title":"구조를 정하는 값과 학습하는 값 가르기","when":"무엇을 설계하고 무엇을 초기화·갱신하는지 묻는다.","steps":["먼저 입력·은닉·출력 유닛 수로 연결 모양을 그린다. 그 모양이 정해지면 가중치 배열의 크기도 정해진다.","학습은 가중치와 바이어스의 값을 고친다. 같은 층의 은닉 뉴런이 똑같이 움직이지 않도록 가중치의 초기 대칭을 깨 준다."],"example":"입력 3개와 은닉 유닛 2개를 완전연결하면 연결 가중치는 6개다. 한 번 갱신해도 은닉 유닛 수는 2개다.","questions":["L9Q3","L10Q2","L10Q4"]},{"id":"connectivity","title":"출력 한 칸에서 입력으로 연결선 따라가기","when":"완전연결층과 합성곱층에서 어느 입력이 한 출력에 영향을 주는지 묻는다.","steps":["출력 하나를 고르고 그 출력에 직접 들어오는 입력의 범위를 표시한다.","완전연결층에서는 앞 층의 모든 유닛에서 연결된다. 합성곱층에서는 같은 필터를 서로 다른 위치의 국소 영역에 반복 적용한다."],"example":"한 줄에 입력 5개가 있을 때 길이 3인 필터의 첫 출력은 앞 3개를 본다. 완전연결 출력은 입력 5개 전부를 볼 수 있다.","questions":["L9Q4","L11Q6"]},{"id":"gradient","title":"기울기의 방향과 학습이 멈춘 원인 찾기","when":"손실이 감소하지 않거나 앞쪽 층의 학습이 느리다.","steps":["갱신식 w새 = w−ηg에서 기울기 g와 반대로 움직이는지 확인한다.","한 지점의 손실 곡면에서 기울기가 작은 현상과, 여러 층을 거치면서 작은 미분값이 곱해지는 현상을 구별한다. 과다적합을 막는 조기 종료와도 목적이 다르다."],"example":"η=0.1, g=−2면 w는 0.2 증가한다. 반면 역전파 경로에서 0.1이 다섯 번 곱해지면 앞 층으로 전해지는 계수는 0.00001이다.","questions":["L10Q1","L11Q1","L11Q2","L11Q3"]},{"id":"batch","title":"한 번 갱신할 때 사용하는 표본 수 세기","when":"학습 모드나 한 에포크의 가중치 갱신 횟수를 묻는다.","steps":["가중치를 한 번 바꾸기 전에 처리하는 표본 수 B를 찾는다. 하나면 온라인, 일부면 미니배치, 전체면 배치 방식이다.","한 에포크는 전체 표본 N개를 한 번 보는 과정이다. 마지막 작은 배치도 사용하면 갱신은 ⌈N/B⌉번이다."],"example":"표본 22개를 5개씩 학습하고 마지막 2개도 사용하면 배치는 5개다. 두 에포크의 갱신은 10번이다.","questions":["L10Q3","W16"]},{"id":"conv-size","title":"공간 크기를 계산한 뒤 출력 채널 정하기","when":"합성곱이나 풀링 뒤의 높이·너비·채널을 묻는다.","steps":["한 축의 입력 I, 커널 K, 양쪽 각각의 패딩 P, 보폭 S를 적는다. 일반적인 팽창률 1에서는 출력이 ⌊(I+2P−K)/S⌋+1이다.","높이와 너비를 각각 계산한 뒤 채널을 적는다. 합성곱은 필터 하나당 출력 채널 하나, 일반적인 공간 풀링은 입력 채널 수를 유지한다."],"example":"7×9×2에 3×3 필터 5개, 보폭 2, 패딩 0이면 출력은 3×4×5다. 공간 크기만 계산하면 마지막 5를 놓친다.","questions":["L11Q5","L11Q7","W18","W19"]},{"id":"rnn","title":"시간축을 펼쳐 같은 셀의 입력·상태 찾기","when":"순서가 있는 표본이나 이전 출력을 되먹이는 모델이 나온다.","steps":["한 시점의 계산에 현재 입력 xₜ와 이전 은닉상태 hₜ₋₁가 함께 들어가는지 본다. 기본 RNN 셀은 흔히 tanh를 쓴다.","동일한 가중치를 시간축에서 반복 사용한다. 긴 경로에서는 역전파 기울기가 작아지거나 커질 수 있다."],"example":"월별 수요 세 개를 차례로 읽으면 셋째 달의 상태는 셋째 입력과 둘째 달까지 누적한 상태에 의존한다.","questions":["L12Q1","L12Q2","L12Q3","W20"]},{"id":"lstm","title":"LSTM 셀 상태에서 유지·쓰기·읽기 찾기","when":"셀 상태와 은닉상태, 또는 게이트의 종류를 묻는다.","steps":["이전 셀 상태를 보존하는 망각 게이트, 새 후보를 더하는 입력 게이트, 은닉 출력을 조절하는 출력 게이트를 구별한다.","다음 시점으로 넘기는 셀 상태 c와 은닉상태 h를 각각 표시한다. GRU의 업데이트·리셋 게이트와 명칭을 비교한다."],"example":"망각 게이트가 1이고 입력 게이트가 0이면 이전 셀 상태가 보존된다. 이때 외부로 내보내는 값은 출력 게이트가 따로 조절한다.","questions":["L12Q4","L12Q5"]},{"id":"vision-output","title":"모델 이름을 출력의 모양과 짝짓기","when":"영상 모델과 응용 분야가 올바르게 연결됐는지 묻는다.","steps":["답이 영상 한 장의 클래스인지, 물체마다 좌표인지, 화소별 범주인지, 문장인지 구분한다.","그 출력을 만드는 구조를 대조한다. U-Net의 인코더·디코더와 건너뛰는 연결은 화소 위치를 살리는 데 쓰인다."],"example":"고양이가 있는 곳을 사각형으로 반환하면 검출, 고양이 화소 전체에 색을 칠하면 분할, 사진을 문장으로 쓰면 캡셔닝이다.","questions":["L13Q2","L13Q3","L13Q4"]},{"id":"word-vector","title":"토큰 분리·벡터 표현·다음 단어 예측 가르기","when":"단어를 처리하는 단계나 표현의 성질을 묻는다.","steps":["문장을 토큰으로 나누는 전처리와 각 토큰을 수치 벡터로 바꾸는 표현을 구분한다.","원핫은 위치로 단어를 식별한다. 임베딩은 학습한 좌표로 유사성을 나타낸다. 문맥에 따라 다음 토큰의 확률을 내는 언어 모델은 출력의 목적이 다르다."],"example":"고양이와 강아지의 원핫은 서로 다른 칸만 1이다. 학습된 임베딩에서는 두 단어가 비슷한 문맥에 등장했다면 가까운 좌표를 가질 수 있다.","questions":["L14Q1","L14Q2","L14Q3","L14Q4"]},{"id":"policy","title":"상태에서 행동·보상으로 한 단계 그리기","when":"정책, 상태 전이, 보상 가운데 무엇을 정하는지 묻는다.","steps":["현재 상태 s에서 정책 π가 행동 a를 선택하고 환경이 보상 r과 다음 상태 s′를 내는 순서를 그린다.","마르코프 가정에서는 s와 a를 주면 다음 상태의 분포를 정하는 데 이전 이력 전체가 필요하지 않다. 학습의 목적은 장기 보상을 높이는 정책이다."],"example":"같은 칸에서도 오른쪽으로 갈지 위로 갈지는 정책이 정한다. 오른쪽을 골랐는데 미끄러질 확률은 환경의 전이 특성이다.","questions":["L15Q1","L15Q2","L15Q3"]},{"id":"value","title":"가치함수의 입력과 누적 보상 읽기","when":"V, Q, Q-학습 또는 DQN이 무엇을 추정하는지 묻는다.","steps":["V에는 상태를, Q에는 상태와 행동을 넣는다. 반환하는 값은 지금부터 얻을 할인 누적 보상의 기댓값이다.","Q-학습은 다음 상태의 행동가치를 이용해 현재 추정을 바꾼다. DQN에서는 신경망이 Q를 근사한다."],"example":"보상 2를 지금, 4를 한 시점 뒤에 받고 끝난다면 할인율 0.5에서 이 경로의 누적 보상은 2+0.5×4 = 4다.","questions":["L15Q4","L15Q5"]}],"dl":[{"id":"activation","title":"뉴런 안에서 비선형 변환의 자리 찾기","when":"은닉층의 출력이나 활성함수의 모양을 묻는다.","steps":["가중합 z = Σwᵢxᵢ+b와 출력 f(z)를 구별한다. 여러 선형 변환만 겹치면 전체도 선형 변환(바이어스가 있으면 아핀 변환)이다.","작은 음수와 양수를 넣어 반응과 기울기를 살핀다. ReLU의 꺾이는 지점과 매끄러운 활성함수의 차이를 확인한다."],"example":"가중합이 −0.5라면 ReLU의 출력은 0이다. 같은 음수에 tanh를 적용하면 음수 출력이 남는다.","questions":["L1Q1","L1Q2","L2Q1"]},{"id":"softmax","title":"출력 점수 한 줄을 클래스 확률로 읽기","when":"마지막 층의 유닛 수, 활성함수, 출력 확률이 함께 나온다.","steps":["표본 하나의 로짓 벡터를 놓고 클래스 수만큼 출력이 있는지 확인한다. Dense층의 바이어스 설정은 활성함수와 따로 읽는다.","소프트맥스는 각 점수의 지수값을 전체 지수값 합으로 나눈다. 선형 점수와 비선형 정규화 뒤의 확률을 구별한다."],"example":"두 클래스의 로짓이 같으면 지수값도 같아 출력은 (0.5, 0.5)다. 한 로짓만 올리면 두 확률이 함께 변한다.","questions":["L2Q5","L3Q4"]},{"id":"chain","title":"손실에서 가중치까지 미분 경로 연결하기","when":"체인 룰 식이나 자동미분에서 기록해야 할 연산을 묻는다.","steps":["가중치가 중간값을 거쳐 손실로 이어지는 순전파 경로를 그린다. 역방향에서는 각 화살표의 국소 미분을 곱하고 갈라진 경로의 기여는 더한다.","자동미분은 순전파 연산을 기록한 뒤 지정한 출력과 변수에 대해 이 계산을 수행한다. 마지막에 학습률을 적용하는 갱신과 분리한다."],"example":"z=3w, L=z²이면 dL/dw=(2z)×3이다. w=2에서 z=6이므로 기울기는 36이다.","questions":["L2Q2","L2Q3","L3Q3"]},{"id":"optimizer","title":"갱신식에서 현재 기울기와 과거 통계 구분하기","when":"경사 하강법, 모멘텀, 적응적 학습률을 비교한다.","steps":["기본 이동량 −ηg에서 학습률 η와 현재 기울기 g를 찾는다. 비볼록 손실에서는 이 국소 정보만으로 전역 최솟값을 보장할 수 없다.","이전 이동 방향을 반영하면 모멘텀, 기울기 제곱의 누적이나 이동평균으로 보폭을 조절하면 적응적 방법이다. Adagrad와 RMSProp은 과거 값을 합치는 방법이 다르다."],"example":"기울기 부호가 매번 뒤집히는 축에서는 이전 이동을 섞을 때 진동이 줄 수 있다. 꾸준히 같은 방향인 축에서는 이동이 누적된다.","questions":["L4Q1","L5Q1","L2Q4"]},{"id":"initialize","title":"초기 가중치의 분포와 층 크기 대응시키기","when":"Dense 코드나 초기화 함수 이름에서 가중치의 분포를 읽는다.","steps":["어떤 배열을 초기화하는지 확인한 뒤 분포 종류와 인자를 읽는다. 정규분포의 표준편차와 균등분포의 구간 끝점은 다른 정보다.","Glorot 초기화에서는 입력 연결 수 fan-in과 출력 연결 수 fan-out을 함께 사용한다. 설정이 명시된 난수 초기화와 구별한다."],"example":"입력 8개·출력 4개인 Dense층에 Glorot 균등분포를 쓰면 구간 끝의 절댓값은 √(6/(8+4)) ≈ 0.707이다.","questions":["L4Q4","W4-4"]},{"id":"generalize","title":"검증 오차가 벌어질 때 대책 고르기","when":"훈련 곡선과 검증 곡선이 갈라지거나 일반화 기법을 비교한다.","steps":["같은 에포크에서 두 손실을 비교한다. 훈련 손실은 내려가는데 검증 손실이 계속 오르면 과적합을 의심한다.","가중치 규제는 큰 가중치에 비용을 주고, 드롭아웃은 훈련 때 일부 유닛을 일시적으로 끈다. 데이터 증강은 레이블이 유지되는 훈련 사례를 만든다."],"example":"훈련 손실이 0.4에서 0.2로 줄 때 검증 손실은 0.5에서 0.8로 올랐다면, 훈련을 더 오래 하는 것만으로 검증 성능이 좋아진다고 볼 수 없다.","questions":["L5Q2","L5Q3","L5Q4","L8Q3"]},{"id":"conv-size","title":"필터 창을 밀어 출력 위치와 값 구하기","when":"합성곱의 패딩·보폭·필터 또는 출력 행렬이 주어진다.","steps":["패딩 후 한 축에서 창이 완전히 들어가는 시작점을 센다. 팽창률 1, 양쪽 패딩 P이면 한 축의 출력은 ⌊(I+2P−K)/S⌋+1이다.","출력값을 물으면 각 창과 필터의 대응 원소를 곱해 더한다. 같은 필터를 모든 위치에 사용하며 패딩은 필터 자체의 가중치 수를 바꾸지 않는다."],"example":"입력 [1, 3, 2, 4, 0], 필터 [2, 1], 보폭 2, 패딩·바이어스 0이면 두 창 [1, 3]과 [2, 4]에서 출력 5와 8을 얻는다.","questions":["L6Q1","L6Q2","L6Q4","L6Q5","W5-5"]},{"id":"pool","title":"같은 채널 안에서 창마다 대표값 뽑기","when":"최대 풀링·평균 풀링·전역 평균 풀링을 구분하거나 결과 행렬을 채운다.","steps":["한 채널만 펼쳐 창 크기와 보폭대로 칸을 나눈다. 창마다 최댓값 또는 산술평균 하나를 출력의 같은 위치에 기록한다.","다른 채널에서도 독립적으로 반복한다. 전역 평균 풀링이면 창 하나가 한 채널의 공간 전체를 덮는다."],"example":"한 채널의 2×2 영역에서 윗줄이 1과 5, 아랫줄이 3과 7이면 최댓값은 7, 평균은 4다. 이런 채널이 세 개이면 전역 평균은 채널마다 하나씩 세 값을 낸다.","questions":["L6Q3","L9Q4","W5-S5"]},{"id":"cnn-model","title":"초기 CNN을 입력·층·활성함수로 구별하기","when":"LeNet-5나 AlexNet에 등장한 구성인지 확인해야 한다.","steps":["모델마다 입력·목적과 특징 추출층의 구성을 두 칸에 나눠 적는다. LeNet-5는 손글씨용 합성곱망이며 C3는 앞층의 특징 맵 일부를 조합한다.","원래 모델이 사용한 활성함수와 규제를 확인한다. 고전 LeNet의 tanh 계열, AlexNet의 ReLU와 드롭아웃처럼 등장 시기가 다른 기법을 구별한다."],"example":"‘합성곱이 있다’는 단서만으로는 두 모델을 가를 수 없다. 손글씨용 구조인지, 큰 컬러 영상에서 ReLU를 쓴 모델인지 두 번째 단서를 찾는다.","questions":["L7Q1","L7Q3","W6-1","L8Q1"]},{"id":"vgg","title":"VGG 층 표기에서 필터·깊이·수용 영역 읽기","when":"VGG의 숫자나 작은 필터를 여러 번 쌓는 효과를 묻는다.","steps":["모델 이름의 숫자는 가중치가 있는 층 수, 합성곱층 표기의 숫자는 커널 크기와 출력 채널 수인지 문맥으로 가른다.","보폭 1에서 3×3 층 하나를 더하면 수용 영역의 한 변이 2 늘어난다. 층 사이 활성함수가 추가되며 같은 중간 채널 수의 큰 필터 한 층과 파라미터 수도 비교할 수 있다."],"example":"3×3 합성곱 두 층의 중앙 출력은 원래 입력의 5×5 영역을 본다. 채널 수 C가 같고 바이어스를 빼면 가중치 수는 18C²와 25C²다.","questions":["L8Q2","L8Q4","L8Q5","W6-3"]},{"id":"inception","title":"병렬 분기의 필터 크기와 채널 수 추적하기","when":"인셉션의 병렬 필터 또는 1×1 합성곱이 등장한다.","steps":["한 위치에서 각 분기가 보는 공간 범위를 표시한다. 서로 다른 커널은 서로 다른 크기의 특징을 포착한다.","1×1 합성곱은 각 위치의 채널들을 섞어 출력 채널 수를 바꾼다. 비싼 큰 커널 앞의 채널을 줄이면 연산량이 준다."],"example":"공간 크기가 같은 두 분기가 각각 채널 8개와 12개를 내면, 채널 방향으로 이어 붙인 결과는 20채널이다.","questions":["L9Q1","L9Q2"]},{"id":"gradient-path","title":"깊은 층에서 학습 신호가 돌아오는 길 찾기","when":"깊은 신경망에서 기울기 소실을 완화하는 장치를 묻는다.","steps":["손실에서 앞층까지 화살표를 거슬러간다. 작은 미분값이 반복해서 곱해지면 신호가 약해진다.","활성함수를 바꾸는 방법, 중간층에 보조 손실을 붙이는 방법, 항등 숏컷으로 직접 경로를 만드는 방법이 각각 어느 구간에 작용하는지 짚는다."],"example":"잔차 블록 y=x+F(x)에서 dy/dx=1+F′(x)다. F를 거치는 경로 외에 그대로 전달되는 경로가 식에 드러난다.","questions":["L4Q3","L9Q3","L9Q5"]},{"id":"reconstruct","title":"오토인코더의 입력·잠재 표현·복원 목표 놓기","when":"인코더와 디코더의 역할 또는 학습 목표를 묻는다.","steps":["입력 x → 잠재 표현 z → 복원값 x̂의 세 칸을 그린다. 인코더는 z를 만들고 디코더는 z에서 복원값을 만든다.","손실이 어떤 목표와 복원값을 비교하는지 쓴다. 잡음 제거형이라면 입력에는 잡음이 있고 목표에는 깨끗한 원본이 온다."],"example":"깨끗한 수치 0.8에 잡음을 더한 0.6을 입력했고 복원값이 0.7이면, 잡음 제거형의 제곱 복원 오차는 (0.8−0.7)² = 0.01이다.","questions":["L10Q1","L10Q2","L10Q3","W7-3"]},{"id":"gan","title":"GAN의 두 모델에 입력과 출력을 붙이기","when":"생성자·판별자·잡음·진짜 표본의 관계를 묻는다.","steps":["잡음 z에서 시작해 생성자가 가짜 표본 G(z)를 내는 화살표를 그린다.","진짜 표본 x와 가짜 표본 G(z)가 모두 판별자의 입력이 된다. 생성자가 개선하려는 것은 가짜 표본에 대한 판별자의 반응이다."],"example":"손글씨 GAN에서 임의의 수 벡터가 이미지로 바뀌는 쪽은 생성자, 이미지 한 장을 받아 진짜일 가능성을 내는 쪽은 판별자다.","questions":["L10Q4","L10Q5"]},{"id":"rnn","title":"현재 입력과 어제 상태로 다음 상태 만들기","when":"기본 RNN이 순서를 기억하는 방식이나 긴 시퀀스의 한계를 묻는다.","steps":["현재 입력 xₜ와 직전 은닉상태 hₜ₋₁에 같은 셀을 적용해 hₜ를 만든다. 시간축에서 가중치는 공유된다.","초기 입력이 멀리 떨어진 출력까지 영향을 주려면 여러 시점의 변환을 거쳐야 한다. 역전파 경로의 길이가 장기 의존성 학습에 영향을 준다."],"example":"세 단어를 읽으면 마지막 상태에는 앞 단어가 이전 상태를 통해 간접적으로 반영된다. 첫 단어에서 마지막까지 바로 연결된 별도 가중치가 생기지는 않는다.","questions":["L11Q1","L11Q2","L11Q3"]},{"id":"lstm","title":"게이트가 제어하는 정보 경로 구별하기","when":"LSTM·GRU의 게이트 이름이나 망각 게이트의 기능이 나온다.","steps":["LSTM에서는 이전 셀 상태를 얼마나 남길지, 후보를 얼마나 쓸지, 상태를 얼마나 출력할지를 차례로 표시한다.","각각 망각·입력·출력 게이트를 대응시킨다. GRU에서 업데이트·리셋 게이트를 쓰는 구조와 비교한다."],"example":"이전 셀 값이 8이고 망각 게이트가 0.25이면 이전 값에서 2가 남는다. 새 후보에서 더해지는 양은 입력 게이트가 조절한다.","questions":["L11Q4","L11Q5","W8-2"]},{"id":"alignment","title":"번역 시점마다 원문에 주는 가중치 읽기","when":"인코더·디코더 그림, 단어 정렬표, 입력 길이별 번역 성능을 읽는다.","steps":["고정 벡터만 전달하는 구조인지, 매 출력 시점 t마다 여러 원문 위치에 가중치 αₜᵢ를 주는지 찾는다. 문맥은 cₜ=Σᵢαₜᵢhᵢ이다.","표에서는 한 출력 시점의 행 또는 열을 따라 원문 위치를 비교한다. 성능곡선은 같은 입력 길이끼리 비교하고, 측정 범위와 실제 추론 가능한 길이를 구별한다."],"example":"원문 표현이 2와 6이고 한 번역 시점의 가중치가 0.75와 0.25이면 문맥값은 3이다. 다음 시점은 다른 가중치를 쓸 수 있다.","questions":["L12Q1","L12Q2","L12Q3","L12Q4","L12Q5"]},{"id":"causal-mask","title":"현재 토큰에서 볼 수 있는 위치 표시하기","when":"디코더의 마스킹, 인과 셀프 어텐션 또는 해당 코드가 나온다.","steps":["행을 현재 질의 위치 t, 열을 참고할 위치 j로 놓는다. 인과 마스크는 j>t인 미래 위치를 가린다.","점수 정규화 전에 금지 위치를 막아 가중치가 0이 되게 한다. 코드에서는 질의·키·값의 출처와 인과 마스크 인자를 함께 확인한다."],"example":"A B C D의 셋째 위치는 A·B·C를 볼 수 있고 D는 가려진다. 맨 첫 위치는 자기 위치만 볼 수 있다.","questions":["L13Q2","L13Q4","L14Q5","W9-4"]},{"id":"parallel-attention","title":"시퀀스의 계산이 앞 시점에 의존하는지 추적하기","when":"RNN과 트랜스포머의 병렬 계산 또는 먼 위치 사이 연결을 비교한다.","steps":["기본 RNN은 hₜ를 계산하려면 hₜ₋₁가 필요하다. 셀프 어텐션은 주어진 입력의 여러 위치가 직접 점수를 주고받는다.","입력이 이미 주어진 학습·인코딩에서의 병렬성과 다음 토큰을 하나씩 만들어야 하는 자기회귀 생성 과정을 구별한다."],"example":"문장 네 단어가 이미 주어졌다면 네 위치의 질의를 행렬로 모아 계산할 수 있다. 아직 생성하지 않은 다섯째 단어가 자동으로 입력에 주어지지는 않는다.","questions":["L13Q1","L13Q5"]},{"id":"cross-attention","title":"인코더와 디코더 사이 Q·K·V의 출처 추적하기","when":"번역 코드의 context나 디코더 층 내부의 정보 흐름을 묻는다.","steps":["원문을 인코더에, 지금까지의 번역 토큰을 디코더에 놓는다. 교차 어텐션의 Q는 디코더에서, K와 V는 인코더 출력에서 온다.","디코더 블록 안에서 마스크 셀프 어텐션, 교차 어텐션, 위치별 피드포워드를 찾는다. 블록을 여러 번 쌓으면 내부 구성도 층마다 반복된다."],"example":"입력 원문이 네 토큰이고 번역 쪽이 두 토큰이라면 교차 어텐션 점수표는 질의 2행과 원문 4열로 생각할 수 있다.","questions":["L13Q3","L14Q3","L14Q4","W9-3"]},{"id":"add-norm","title":"잔차 덧셈을 기준으로 정규화 위치 찾기","when":"Add & Norm이나 Pre-LN, Post-LN의 순서를 묻는다.","steps":["블록 입력 x에서 두 갈래를 그리고 항등 경로와 서브층 F를 지나는 경로가 어디서 더해지는지 표시한다.","Pre-LN은 x+F(LN(x)), Post-LN은 LN(x+F(x))로 적는다. Pre-LN의 직접 경로가 깊은 모델의 학습 안정성과 어떻게 연결되는지 본다."],"example":"정규화한 입력으로 F를 계산하고 원래 x에 결과를 더하는 그림이라면 LN은 F 앞에 있다. 이 순서를 알면 이름을 외우지 않고도 찾을 수 있다.","questions":["L14Q1","L14Q2"]},{"id":"language-model","title":"언어 모델이 보는 문맥과 예측 대상 맞추기","when":"GPT·BERT의 구조나 GPT 세대의 어텐션 특성을 묻는다.","steps":["빈칸의 양쪽 문맥을 보는지, 앞 토큰으로 다음 토큰을 예측하는지 확인해 인코더형과 자기회귀 디코더형을 구별한다.","세대를 묻는 보기에는 별도의 구조 단서를 대조한다. 교재가 설명하는 GPT-3는 층에 따라 밀집 어텐션과 국소 희소 어텐션을 사용한다."],"example":"‘나는 [빈칸] 먹었다’에서 양쪽을 모두 이용하는 학습과 ‘나는 사과를’ 뒤를 생성하는 학습은 주어지는 문맥이 다르다.","questions":["L15Q1","L15Q2","L15Q3"]},{"id":"human-feedback","title":"모델의 가중치를 바꾸는 시점 구별하기","when":"사용자 예시·프롬프트·사람의 선호가 결과에 미치는 영향을 묻는다.","steps":["지금 하는 작업이 학습 단계인지 추론 단계인지 먼저 표시한다. 사람의 선호를 반영하는 RLHF는 모델의 행동을 학습으로 조정한다.","프롬프트에 예시를 넣는 방법은 이미 학습된 모델에 문맥을 제공한다. 예시의 수와 내용이 응답에 미치는 영향과 가중치 갱신을 구별한다."],"example":"선호 비교로 보상 모델을 학습해 정책을 개선하면 학습이다. 번역 예시 두 쌍을 프롬프트에 넣고 바로 답을 받으면 문맥을 이용한 추론이다.","questions":["L15Q4","L15Q5"]}]}</script><script>// 유형 풀이의 진도와 채점 결과는 각 과목의 기존 문항 저장소를 사용한다.
+window.createMethodPractice = function createMethodPractice(host) {
+  const {course, workspace, byId, esc} = host;
+  const groups = JSON.parse(document.getElementById('method-data').textContent)[course];
+  const groupsById = new Map(groups.map(g => [g.id,g]));
+  const forQuestion = new Map(groups.flatMap(g => g.questions.map(id => [id,g])));
+  const notesBase = document.getElementById('coreNotesLink').getAttribute('href');
+  const normalized = s => s.normalize('NFKC').toLocaleLowerCase('ko').replace(/[\s·._-]/g,'');
+  const searchText = new Map(groups.map(g => [g.id,normalized([g.title,g.when,...g.steps,g.example,...g.questions.map(id => {
+    const q = byId.get(id);
+    return label(q) + ' ' + host.short(q);
+  })].join(' '))]));
+  const anchor = target => window.StudyRoute ? window.StudyRoute.anchor(target) : '#' + target;
+  const hashTarget = () => window.StudyRoute ? window.StudyRoute.target() : location.hash.slice(1);
+  const link = (target, label, attrs='') => '<a href="' + anchor(target) + '"' + attrs + '>' + esc(label) + '</a>';
+  function lesson(q) {return q.lecture || q.lesson;}
+  const inScope = (id, all) => course === 'ml' || all || lesson(byId.get(id)) >= 4;
+  const members = (g, all) => g.questions.filter(id => inScope(id,all));
+  const directory = all => all ? 'patterns-all' : 'patterns';
+  const groupRoute = (g, all) => 'pattern-' + g.id + (all ? '-all' : '');
+  const isRoute = target => target === 'patterns' || target === 'patterns-all' || target.startsWith('pattern-');
+  const cache = new Map();
+
+  function locationInfo() {
+    const target = hashTarget();
+    const all = course === 'dl' && target.endsWith('-all');
+    const slug = target.replace(/^pattern-/,'').replace(/-all$/,'');
+    const group = groupsById.get(slug);
+    return {all, group:group && members(group,all).length >= 2 ? group : null};
+  }
+  function label(q) {
+    const source = q.source === 'official' ? '공식 연습 ' + (q.no || q.n) + '번' : (q.reference || '워크북 실습 ' + q.no + '번');
+    return lesson(q) + '강 · ' + source;
+  }
+  function entry(q) {
+    const g = forQuestion.get(q.id);
+    if (!g) return '';
+    const all = !inScope(q.id,false) || members(g,false).length < 2;
+    return '<p class="method-question-link">' + link(groupRoute(g,all),g.title + ' · ' + members(g,all).length + '문항 함께 풀기') + '</p>';
+  }
+  function stateFor(key) {
+    if (!cache.has(key)) {
+      let saved;
+      try {saved = JSON.parse(sessionStorage.getItem('knou.methods.' + course + '.' + key));} catch {}
+      cache.set(key,{graded:saved?.graded === true, inputs:{...saved?.inputs}});
+    }
+    return cache.get(key);
+  }
+  function saveState(key, state) {
+    cache.set(key,state);
+    try {sessionStorage.setItem('knou.methods.' + course + '.' + key,JSON.stringify(state));} catch {}
+  }
+  function index(all) {
+    const included = new Set();
+    const items = [];
+    for (const g of groups) {
+      const ids = members(g,all);
+      if (ids.length < 2) continue;
+      ids.forEach(id => included.add(id));
+      const lessons = [...new Set(ids.map(id => lesson(byId.get(id))))].sort((a,b) => a-b);
+      items.push('<li data-method-match="' + g.id + '"><a href="' + anchor(groupRoute(g,all)) + '"><strong>' + esc(g.title) +
+        '</strong><span>' + lessons.join('·') + '강　' + ids.length + '문항</span></a></li>');
+    }
+    const single = [...byId.values()].filter(q => inScope(q.id,all) && !included.has(q.id));
+    const scope = course === 'dl' ? '<nav class="method-scope" aria-label="유형 풀이 범위">' +
+      link(directory(false),'기말 4~15강',all ? '' : ' aria-current="true"') +
+      link(directory(true),'기초 1~3강 포함',all ? ' aria-current="true"' : '') + '</nav>' : '';
+    return '<section class="method-page"><h2 id="viewTitle" tabindex="-1">유형별 묶음 풀이</h2>' +
+      '<p>같은 방법으로 풀 수 있는 문제를 한 화면에서 풉니다. 풀이법과 예제를 읽고 묶음을 한 번에 채점하세요.</p>' + scope +
+      '<label class="method-search">풀이 유형 찾기 <input type="search" data-method-search placeholder="풀이법이나 강의 번호" autocomplete="off"></label>' +
+      '<p class="method-meta" data-method-count aria-live="polite">' + items.length + '개 유형 · ' + included.size + '문항</p>' +
+      '<ul class="method-directory">' + items.join('') + '</ul>' +
+      (single.length ? '<details class="method-solo"><summary>개별 연습 · ' + single.length + '문항</summary><ul>' +
+        single.map(q => {
+          const prompt = host.short(q);
+          return '<li>' + link('question-' + q.id,label(q) + ' · ' + (prompt.length > 75 ? prompt.slice(0,75) + '…' : prompt)) + '</li>';
+        }).join('') + '</ul></details>' : '') + '</section>';
+  }
+  function fields(q,v,locked) {
+    const off = locked ? ' disabled' : '';
+    const id = q.id;
+    if (q.choices?.length) return '<fieldset class="method-options" aria-labelledby="method-question-' + id + ' method-stem-' + id + '"><legend class="method-sr">보기 선택</legend>' +
+      q.choices.map((c,i) => '<label class="method-option choice" data-option="' + (i+1) + '"><input type="radio" name="method-' + id + '" value="' + i + '"' +
+        (v === i ? ' checked' : '') + off + '><span>' + (i+1) + '</span><span>' + host.choice(c) + '</span></label>').join('') + '</fieldset>';
+    if (q.form === 'grid') return '<fieldset class="method-grid"><legend>출력 행렬 2×2</legend>' +
+      ['1행 1열','1행 2열','2행 1열','2행 2열'].map((name,i) => '<label>' + name + '<input type="text" inputmode="numeric" data-method-cell="' + i + '" maxlength="4" value="' + esc(v?.[i] ?? '') + '"' + off + '></label>').join('') + '</fieldset>';
+    const hint = q.form === 'shape' ? '축의 크기를 × 또는 쉼표로 구분' : q.form === 'number' ? '숫자 입력' : '용어나 코드 입력';
+    return '<label class="method-entry">내 답' + (q.unit ? ' (' + esc(q.unit) + ')' : '') + '<input type="text" data-method-answer' +
+      (q.form === 'number' ? ' inputmode="decimal"' : '') + ' maxlength="160" autocomplete="off" spellcheck="false" placeholder="' + hint + '" value="' + esc(v ?? '') + '"' + off + '></label>';
+  }
+  function feedback(q,v) {
+    const right = host.correct(q,v);
+    const details = q.choices?.length ? '<ol class="reason-list" data-gl-lesson="' + lesson(q) + '">' +
+      q.reasons.map((s,i) => '<li><b>' + (i+1) + '번' + (i === (q.correct ?? q.answer) ? ' · 정답' : '') + '</b><p>' + esc(s) + '</p></li>').join('') + '</ol>' :
+      q.steps?.length ? '<ol>' + q.steps.map(s => '<li>' + (Array.isArray(s) ? '<b>' + esc(s[0]) + '</b> ' + esc(s[1]) : esc(s)) + '</li>').join('') + '</ol>' : '';
+    const refs = document.getElementById('answerReferences').content.getElementById('ref-' + q.id).outerHTML;
+    return '<div class="method-feedback" data-right="' + right + '"><strong>' + (right ? '정답' : '오답') + '</strong>　내 답 ' + esc(host.answer(q,v)) +
+      (right ? '' : '　·　정답 ' + esc(host.key(q))) + '</div><details class="method-detail"><summary>' +
+      (q.choices?.length ? '선지별 해설과 근거' : '문항 풀이와 근거') + '</summary><p>' + esc(q.summary || q.explanation) + '</p>' +
+      details + refs + link('answer-' + q.id,'이 문항의 전체 해설') + '</details>';
+  }
+  function reading(ids) {
+    const refs = document.getElementById('answerReferences').content;
+    const labels = new Set(ids.flatMap(id => [...refs.getElementById('ref-' + id).querySelectorAll('li')].map(li => li.textContent))
+      .filter(s => s.startsWith('교재') || s.includes('강의록')));
+    const lessons = [...new Set(ids.map(id => lesson(byId.get(id))))].sort((a,b) => a-b);
+    const notes = lessons.map(n => '<a href="' + esc(notesBase + (notesBase.startsWith('#') ? '/' : '#') + 'lesson-' + n) + '">' + n + '강 핵심 노트</a>');
+    return '<details class="method-reading"><summary>공통 개념의 교재·강의 근거</summary><ul>' +
+      [...labels].map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' + notes.join(' · ') + '</details>';
+  }
+  function worksheet(g,all) {
+    const ids = members(g,all);
+    const key = groupRoute(g,all);
+    const state = stateFor(key);
+    const graded = state.graded && ids.every(id => host.valid(byId.get(id),host.saved(id)));
+    const guide = '<aside class="method-guide" aria-label="공통 풀이법"><h3>공통 풀이법</h3><p>' + esc(g.when) + '</p><ol>' +
+      g.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol><div class="method-example"><strong>다른 예로 적용하기</strong><p>' + esc(g.example) + '</p></div>' + reading(ids) + '</aside>';
+    const questions = ids.map(id => {
+      const q = byId.get(id);
+      const v = graded ? host.saved(id) : state.inputs[id];
+      return '<article class="method-item" data-method-id="' + id + '"><h3 id="method-question-' + id + '">' + esc(label(q)) + '</h3><div data-illustrations>' +
+        '<div id="method-stem-' + id + '">' + host.prompt(q) + '</div>' + fields(q,v,graded) + host.media(q) + '</div>' + (graded ? feedback(q,v) : '') + '</article>';
+    }).join('');
+    const n = graded ? ids.filter(id => host.correct(byId.get(id),host.saved(id))).length : ids.filter(id => host.valid(byId.get(id),state.inputs[id])).length;
+    const status = graded ? ids.length + '문항 중 ' + n + '문항 정답' : '응답 ' + n + ' / ' + ids.length;
+    return '<section class="method-page">' + link(directory(all),'← 풀이 유형 목록') + '<h2 id="viewTitle" tabindex="-1">' + esc(g.title) +
+      '</h2>' + guide + '<form id="method-form"><h3 class="method-practice-title">묶음 연습 · ' + ids.length + '문항</h3>' + questions +
+      '<div class="method-submit"><strong data-method-status role="status">' + status + '</strong>' +
+      (graded ? '<button type="button" data-method-retry>묶음 다시 풀기</button>' : '<button type="submit">묶음 채점하기</button>') +
+      '</div></form>' + link(directory(all),'다른 유형 풀기') + '</section>';
+  }
+  workspace.addEventListener('input',event => {
+    const field = event.target;
+    if (field.matches('[data-method-search]')) {
+      const query = normalized(field.value);
+      const rows = [...workspace.querySelectorAll('[data-method-match]')];
+      rows.forEach(li => {li.hidden = !searchText.get(li.dataset.methodMatch).includes(query);});
+      const shown = rows.filter(li => !li.hidden).length;
+      const count = workspace.querySelector('[data-method-count]');
+      if (!count.dataset.initial) count.dataset.initial = count.textContent;
+      count.textContent = query ? (shown ? shown + '개 유형' : '해당하는 유형이 없습니다.') : count.dataset.initial;
+      return;
+    }
+    const article = field.closest('[data-method-id]');
+    if (!article || !field.matches('input')) return;
+    const {group,all} = locationInfo();
+    if (!group) return;
+    const key = groupRoute(group,all), state = stateFor(key), id = article.dataset.methodId;
+    const q = byId.get(id);
+    state.inputs[id] = field.type === 'radio' ? Number(field.value) : q.form === 'grid' ?
+      [...article.querySelectorAll('[data-method-cell]')].map(el => el.value) : field.value;
+    saveState(key,state);
+    const ids = members(group,all);
+    workspace.querySelector('[data-method-status]').textContent = '응답 ' + ids.filter(k => host.valid(byId.get(k),state.inputs[k])).length + ' / ' + ids.length;
+  });
+  workspace.addEventListener('submit',event => {
+    if (event.target.id !== 'method-form') return;
+    event.preventDefault();
+    const {group,all} = locationInfo();
+    if (!group) return;
+    const key = groupRoute(group,all), state = stateFor(key), ids = members(group,all);
+    if (state.graded && ids.every(id => host.valid(byId.get(id),host.saved(id)))) return;
+    for (const id of ids) {
+      if (!host.valid(byId.get(id),state.inputs[id])) {
+        workspace.querySelector('[data-method-status]').textContent = label(byId.get(id)) + '의 답을 확인하세요.';
+        workspace.querySelector('[data-method-id="' + id + '"] input').focus();
+        return;
+      }
+    }
+    for (const id of ids) host.record(byId.get(id),state.inputs[id]);
+    saveState(key,{graded:true,inputs:{}});
+    host.refresh();
+    const status = workspace.querySelector('[data-method-status]');
+    status.tabIndex = -1; status.focus();
+  });
+  workspace.addEventListener('click',event => {
+    if (!event.target.closest('[data-method-retry]')) return;
+    const {group,all} = locationInfo();
+    if (!group) return;
+    saveState(groupRoute(group,all),{graded:false,inputs:{}});
+    host.refresh();
+    workspace.querySelector('[data-method-id] input')?.focus();
+  });
+  function page() {
+    const {group,all} = locationInfo();
+    return group ? worksheet(group,all) : index(all);
+  }
+  function focus() {
+    workspace.querySelector('#viewTitle')?.focus({preventScroll:true});
+    const bar = document.querySelector('.course-header');
+    const inset = bar && getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0;
+    window.scrollBy({top:workspace.getBoundingClientRect().top - inset - 10,behavior:'instant'});
+  }
+  // 통합 HTML에서 과목을 전환하면 브라우저가 직전 과목의 스크롤 위치를 복원할 수 있다.
+  window.addEventListener('pageshow',event => {
+    if (!event.persisted && isRoute(hashTarget())) requestAnimationFrame(() => {
+      if (workspace.querySelector('.method-page') && isRoute(hashTarget())) focus();
+    });
+  },{once:true});
+  function sync(active) {
+    const a = document.querySelector('[data-method-entry]');
+    if (a) {
+      if (active) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    }
+    if (!active && isRoute(hashTarget())) {
+      if (window.StudyRoute) window.StudyRoute.replaceTarget('');
+      else history.replaceState(history.state,'',location.pathname + location.search);
+    }
+  }
+  return {page,entry,sync,isRoute,focus,indexLink:() => link('patterns','같은 풀이법으로 여러 문항 함께 풀기')};
+};
+</script><!-- /exam-glossary-methods --><style id="cram-style">.cram-card{margin:1rem 0;padding:.7rem 1rem;border:1px solid #9cbaae;border-left:4px solid #277158;border-radius:.35rem;color:#17372d;background:#f4faf6;text-align:left}.cram-card summary,.cram-example summary{cursor:pointer;font-size:1rem;line-height:1.55}.cram-body{padding-top:.25rem}.cram-card p,.cram-card li{line-height:1.65;font-size:.94rem;margin:.45rem 0}.cram-card ol{list-style:decimal;padding-left:1.4rem}.cram-card .cram-meta,.cram-card .cram-ref{font-size:.83rem;color:#3a544b}.cram-card a{color:#155c49;text-decoration:underline}.cram-worked{border-top:1px solid #bbd3c8;padding-top:.5rem}.cram-example{margin:.7rem 0;padding:.45rem .7rem;border:1px solid #c3d7ca;background:#fff}.cram-example table{width:100%;border-collapse:collapse;table-layout:fixed;margin:.5rem 0}.cram-example td,.cram-example th{padding:.3rem;font-size:.87rem;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #cfdbd3;color:#18352d;background:transparent}
 #exercise:has(#answer:not([hidden])) #prompt>.cram-card{display:none}
 </style><script id="cram-data" type="application/json">{"summary":"final/cram.html","courses":{"ml":{"rules":{"1":{"title":"학습과 평가 자료 가르기","refs":[{"label":"머신러닝 교재 1장 · 장별 PDF 3-23쪽"}],"steps":["입력·레이블·출력을 쓴 뒤 어느 자료로 모델을 정하고 어느 자료로 성능을 재는지 표시한다.","혼동행렬은 실제 클래스와 예측 클래스 축부터 읽는다. 대각선의 합을 전체로 나누면 정확도다."],"counts":{"공식 연습":4},"years":[]},"2":{"title":"베이즈 분류의 비교식","refs":[{"label":"머신러닝 교재 4장 · 장별 PDF 4-16쪽"}],"steps":["구하는 값이 P(클래스∣관측)인지 P(관측∣클래스)인지 쓴다. 클래스별 우도에 사전확률을 곱해 비교한다.","같은 관측에서 분모는 공통이다. 평균까지의 거리만 비교할 수 있는지는 공분산과 사전확률 조건을 따로 확인한다."],"counts":{"공식 연습":3},"years":[]},"3":{"title":"거리 순위와 이웃 투표","refs":[{"label":"머신러닝 교재 4장 · 장별 PDF 16-23쪽"}],"steps":["질의점에서 각 학습점까지 같은 척도로 거리를 계산해 정렬한다. 앞에서 K개만 남긴 뒤 클래스별 표를 센다.","거리 계산에 참여하는 점의 수와 최종 투표에 참여하는 점의 수는 다르다."],"example":"knn","counts":{"공식 연습":2,"워크북":2},"years":[]},"4":{"title":"회귀와 분류의 출력","refs":[{"label":"머신러닝 교재 5장 · 장별 PDF 3-12쪽"}],"steps":["예측 대상이 연속값인지 범주인지 먼저 고른다. 선형 예측식의 가중합과 로지스틱 함수 뒤의 확률을 분리한다.","확률은 연속값이지만 임계값으로 범주를 고르는 로지스틱 분류와 수치 자체를 예측하는 회귀는 쓰임이 다르다."],"counts":{"공식 연습":6,"워크북":2},"years":[]},"5":{"title":"군집 소속과 중심 갱신","refs":[{"label":"머신러닝 교재 6장 · 장별 PDF 3-14쪽"}],"steps":["레이블이 없는 점을 어떤 기준으로 묶는지 확인한다. K-평균에서는 현재 중심에 배정한 뒤 각 집단의 평균으로 중심을 다시 구한다.","배정 전 중심과 갱신 후 중심을 같은 단계에서 섞지 않는다. 계층적 군집은 집단을 합치거나 나누는 순서를 따라간다."],"counts":{"공식 연습":6,"워크북":2},"years":[]},"6":{"title":"차원 축소의 축과 개수","refs":[{"label":"머신러닝 교재 7장 · 장별 PDF 3-23쪽"}],"steps":["레이블을 쓰는지부터 본다. PCA는 분산이 큰 축을 순서대로 남기며, LDA는 클래스 간 분리를 고려한다.","누적 설명 비율은 고유값을 큰 순서로 더한 비율이다. 변환된 배열의 표본 수와 남긴 특징 수를 구분한다."],"counts":{"공식 연습":5,"워크북":3},"years":[]},"7":{"title":"앙상블의 표본과 결합 방법","refs":[{"label":"머신러닝 교재 8장 · 장별 PDF 3-18쪽"},{"label":"머신러닝 교재 9장 · 장별 PDF 12-18쪽"}],"steps":["학습 표본을 어떻게 뽑는지, 여러 모델을 독립적으로 만드는지 순차적으로 만드는지, 결과를 어떻게 합치는지 표시한다.","배깅의 복원추출, 부스팅의 순차적 보완, 랜덤 포레스트의 무작위 특징 선택을 같은 절차로 읽지 않는다."],"counts":{"공식 연습":6,"워크북":1},"years":[]},"8":{"title":"트리의 분할과 리프 예측","refs":[{"label":"머신러닝 교재 9장 · 장별 PDF 3-12쪽"}],"steps":["분기 전 불순도와 분기 뒤 자식별 불순도를 비교한다. 자식 불순도에는 그쪽으로 간 표본 비율을 곱한다.","분할 기준을 묻는지 리프의 예측값을 묻는지 구분한다. 리프의 출력은 분류와 회귀에서 다르다."],"counts":{"공식 연습":2},"years":[]},"9":{"title":"과적합과 모델 복잡도","refs":[{"label":"머신러닝 교재 9장 · 장별 PDF 7-15쪽"},{"label":"머신러닝 교재 12장 · 장별 PDF 3-16쪽"}],"steps":["훈련 오차와 검증·테스트 오차를 나란히 본다. 깊이나 모델 용량을 늘릴 때 두 오차가 갈라지는 지점을 찾는다.","훈련 오차의 감소만으로 일반화 향상을 판단하지 않는다. 규제와 깊이 제한이 무엇을 억제하는지 본다."],"counts":{"공식 연습":2,"워크북":1},"years":[]},"10":{"title":"SVM의 마진과 커널","refs":[{"label":"머신러닝 교재 10장 · 장별 PDF 3-17쪽"}],"steps":["경계에 가장 가까운 점을 표시해 마진을 본다. 비선형 경계는 입력 공간의 생김새와 특징 공간에서의 분리를 나누어 본다.","커널 종류나 γ 비교표는 같은 평가 집합의 성능끼리 읽는다. 훈련 성능이 가장 높은 칸을 무조건 고르지 않는다."],"counts":{"공식 연습":5,"워크북":2},"years":[]},"11":{"title":"뉴런의 가중합과 활성함수","refs":[{"label":"머신러닝 교재 11장 · 장별 PDF 3-20쪽"},{"label":"머신러닝 교재 12장 · 장별 PDF 3-12쪽"}],"steps":["입력마다 가중치를 곱해 더하고 바이어스를 더한 다음 활성함수를 적용한다. 은닉층과 출력층의 목적을 구분한다.","ReLU는 음수를 0으로 만들고 소프트맥스는 여러 클래스의 점수를 합이 1인 값으로 바꾼다."],"counts":{"공식 연습":6,"워크북":2},"years":[]},"12":{"title":"역전파와 학습 단위","refs":[{"label":"머신러닝 교재 11장 · 장별 PDF 12-24쪽"},{"label":"머신러닝 교재 12장 · 장별 PDF 5-15쪽"}],"steps":["순전파로 예측과 손실을 구한 뒤, 출력에서 입력 쪽으로 국소 미분을 연결한다. 갱신은 기울기의 반대 방향이다.","한 에폭은 전체 훈련 자료 한 바퀴다. 미니배치마다 한 번 갱신하면 에폭당 횟수는 자료 수와 배치 크기에서 구한다."],"counts":{"공식 연습":7,"워크북":1},"years":[]},"13":{"title":"합성곱·풀링의 출력 크기","refs":[{"label":"머신러닝 교재 12장 · 장별 PDF 14-28쪽"}],"steps":["공간의 한 축씩 ⌊(입력+2×패딩−필터)/보폭⌋+1을 계산한다. 가로와 세로 다음에 출력 채널을 적는다.","합성곱의 출력 채널 수는 필터 수다. 공간 풀링은 각 채널 안에서 진행한다."],"example":"conv","counts":{"공식 연습":3,"워크북":2},"years":[]},"14":{"title":"순환망에서 전달되는 상태","refs":[{"label":"머신러닝 교재 12장 · 장별 PDF 24-34쪽"},{"label":"머신러닝 12강 강의록 · PDF 4-25쪽"}],"steps":["시간 t의 입력과 직전 은닉상태를 분리해 그리고, 출력이 매 시점 필요한지 마지막에만 필요한지 확인한다.","LSTM의 셀 상태와 은닉 출력은 역할이 다르다. 시계열 예측의 연속값 출력과 분류 확률 출력을 구분한다."],"counts":{"공식 연습":5,"워크북":1},"years":[]},"15":{"title":"영상 과제와 생성 모델","refs":[{"label":"머신러닝 교재 13장 · 장별 PDF 3-24쪽"},{"label":"머신러닝 13강 강의록 · PDF 4-39쪽"}],"steps":["클래스, 위치 상자, 픽셀별 범주, 새 영상 중 무엇을 내는지 확인한다. 생성 문제는 생성자와 판별자의 역할을 나눈다.","물체의 위치를 찾는 검출과 픽셀마다 영역을 정하는 분할을 섞지 않는다."],"counts":{"공식 연습":5},"years":[]},"16":{"title":"단어 표현과 문맥","refs":[{"label":"머신러닝 교재 13장 · 장별 PDF 17-35쪽"},{"label":"머신러닝 14강 강의록 · PDF 6-43쪽"}],"steps":["단어를 독립적인 번호로 표시하는지, 분포를 반영한 벡터로 표시하는지 구분한다. 입력 문맥과 예측 대상을 화살표로 잇는다.","주변 단어로 중심을 맞히는 방향과 중심에서 주변을 맞히는 방향을 뒤집지 않는다."],"counts":{"공식 연습":4},"years":[]},"17":{"title":"강화학습의 정책·보상·가치","refs":[{"label":"머신러닝 교재 14장 · 장별 PDF 3-24쪽"}],"steps":["상태에서 행동을 고르고 보상과 다음 상태를 받는 한 단계를 그린다. 정책은 행동 선택, 가치는 미래 보상을 포함한 평가다.","당장 받은 보상과 장기 누적 보상을 구분한다. Q는 상태뿐 아니라 행동도 지정한다."],"counts":{"공식 연습":5},"years":[]},"seq":{"title":"인코더와 디코더 사이의 정보 전달","refs":[{"label":"머신러닝 14강 강의록 · PDF 30-35쪽"}],"steps":["입력 문장을 읽는 부분과 출력 단어를 차례로 만드는 부분을 구분하고 문맥 정보가 어디에서 오는지 표시한다.","고정 길이 표현만 쓰는 기본 구조와 출력 시점마다 입력 위치에 가중치를 주는 구조를 구분한다."],"counts":{"공식 연습":1},"years":[]},"evaluate":{"title":"분류 오차율 계산","refs":[{"label":"머신러닝 교재 1장 · 장별 PDF 17-18쪽"},{"label":"머신러닝 1강 강의록 · PDF 22-25쪽"}],"steps":["실제 클래스와 예측 클래스가 다른 칸의 표본 수를 더하고 전체 평가 표본 수로 나눈다.","정확도는 맞힌 비율이다. 오차율을 백분율로 요구하면 틀린 비율에 100을 곱하고 마지막에 반올림한다."],"counts":{"워크북":1},"years":[]}},"rows":{"L1Q1":{"pattern":"1","kind":"공식 연습","scope":"시험 범위","label":"1강 1번","focus":"학습 데이터에 x만 있는지 정답 y도 있는지 표시한다."},"L1Q2":{"pattern":"1","kind":"공식 연습","scope":"시험 범위","label":"1강 2번","focus":"학습이 끝난 시점으로 돌아가 새 입력에 적용할 전처리와 모델을 적는다."},"L1Q3":{"pattern":"1","kind":"공식 연습","scope":"시험 범위","label":"1강 3번","focus":"실제로 얻을 수 있는 평가 자료와 이론상 모든 미래 자료를 구분한다."},"L1Q4":{"pattern":"4","kind":"공식 연습","scope":"시험 범위","label":"1강 4번","focus":"내일의 주가를 숫자로 예측할지 상승·하락 범주로 예측할지 지문에서 먼저 정한다."},"L1Q5":{"pattern":"5","kind":"공식 연습","scope":"시험 범위","label":"1강 5번","focus":"화소마다 정답 영역이 주어졌는지 찾는다. 비슷한 화소만 묶으라는 설정이면 군집 문제다."},"L2Q1":{"pattern":"1","kind":"공식 연습","scope":"시험 범위","label":"2강 1번","focus":"목표 클래스가 학습 자료에 주어지는지 확인한다."},"L2Q2":{"pattern":"2","kind":"공식 연습","scope":"시험 범위","label":"2강 2번","focus":"클래스별로 관측이 나올 확률을 배운 뒤 무엇을 비교할지 쓴다."},"L2Q3":{"pattern":"2","kind":"공식 연습","scope":"시험 범위","label":"2강 3번","focus":"구하려는 조건부확률을 왼쪽에 쓰고 사전확률을 곱할 위치를 표시한다."},"L2Q4":{"pattern":"2","kind":"공식 연습","scope":"시험 범위","label":"2강 4번","focus":"사전확률과 공분산 조건을 모두 확인한 다음 평균까지의 거리만 비교해도 되는지 판단한다."},"L2Q5":{"pattern":"3","kind":"공식 연습","scope":"시험 범위","label":"2강 5번","focus":"전체 학습점과 거리를 재는 단계와 가까운 점만 투표하는 단계를 나눈다."},"L2Q6":{"pattern":"3","kind":"공식 연습","scope":"시험 범위","label":"2강 6번","focus":"새 입력이 들어오는 시점에 거리를 누구와 계산할지 표시한다."},"L3Q1":{"pattern":"4","kind":"공식 연습","scope":"시험 범위","label":"3강 1번","focus":"예측 결과를 실수로 적는 사례를 찾는다."},"L3Q2":{"pattern":"4","kind":"공식 연습","scope":"시험 범위","label":"3강 2번","focus":"질병 유무와 연속적인 위험 점수는 다른 목표다. 문항에서 가정한 출력을 확인한다."},"L3Q3":{"pattern":"4","kind":"공식 연습","scope":"시험 범위","label":"3강 3번","focus":"관측값과 예측값의 차이를 제곱해 더하는 목적을 찾는다."},"L3Q4":{"pattern":"4","kind":"공식 연습","scope":"시험 범위","label":"3강 4번","focus":"선형 점수를 0과 1 사이로 보내는 변환이 있는지 본다."},"L3Q5":{"pattern":"4","kind":"공식 연습","scope":"시험 범위","label":"3강 5번","focus":"p를 한 입력에서의 클래스 확률로 놓고 오즈 p/(1−p)와 구분한다."},"L4Q1":{"pattern":"5","kind":"공식 연습","scope":"시험 범위","label":"4강 1번","focus":"군집의 정답표가 주어진 상태에서 학습하는지부터 살핀다."},"L4Q2":{"pattern":"5","kind":"공식 연습","scope":"시험 범위","label":"4강 2번","focus":"배정 단계에는 기존 중심을, 갱신 단계에는 그 집단에 배정된 표본을 사용한다."},"L4Q3":{"pattern":"5","kind":"공식 연습","scope":"시험 범위","label":"4강 3번","negative":true,"focus":"군집 수 K와 반복하면서 값이 바뀌는 중심을 구분한다."},"L4Q4":{"pattern":"5","kind":"공식 연습","scope":"시험 범위","label":"4강 4번","focus":"멈출 때까지 교대로 수행하는 두 동작을 순서대로 적는다."},"L4Q5":{"pattern":"5","kind":"공식 연습","scope":"시험 범위","label":"4강 5번","focus":"처음에 표본마다 한 군집인지 전부 한 군집인지부터 그려 본다."},"L5Q1":{"pattern":"6","kind":"공식 연습","scope":"시험 범위","label":"5강 1번","focus":"입력 x에 고정된 행렬을 곱해 새 좌표를 만드는 형태인지 본다."},"L5Q2":{"pattern":"6","kind":"공식 연습","scope":"시험 범위","label":"5강 2번","focus":"두 성분을 각각 투영축의 성분과 곱한 뒤 더한다. 축의 정규화 계수를 남겨 둔다."},"L5Q3":{"pattern":"6","kind":"공식 연습","scope":"시험 범위","label":"5강 3번","negative":true,"focus":"투영된 점들이 가장 넓게 퍼지는 축을 찾는다."},"L5Q4":{"pattern":"6","kind":"공식 연습","scope":"시험 범위","label":"5강 4번","focus":"변환축을 계산할 때 클래스 레이블이 실제로 식에 들어가는지 살핀다."},"L5Q5":{"pattern":"6","kind":"공식 연습","scope":"시험 범위","label":"5강 5번","focus":"데이터 시각화용 좌표를 얻는 것과 새 입력의 클래스를 예측하는 것을 구별한다."},"L6Q1":{"pattern":"7","kind":"공식 연습","scope":"시험 범위","label":"6강 1번","focus":"여러 모델의 예측을 결합하는 단계가 있는지 찾는다."},"L6Q2":{"pattern":"7","kind":"공식 연습","scope":"시험 범위","label":"6강 2번","focus":"복원추출한 한 묶음에 같은 표본이 두 번 들어갈 수 있는지 생각한다."},"L6Q3":{"pattern":"7","kind":"공식 연습","scope":"시험 범위","label":"6강 3번","focus":"재표집은 학습 자료를 만드는 일, 투표는 예측을 합치는 일이다."},"L6Q4":{"pattern":"7","kind":"공식 연습","scope":"시험 범위","label":"6강 4번","negative":true,"focus":"잘못 분류한 표본을 알아내려면 무엇과 비교해야 하는지 본다."},"L6Q5":{"pattern":"7","kind":"공식 연습","scope":"시험 범위","label":"6강 5번","focus":"단순한 판단에서 남은 사례만 다음 학습기로 넘기는 순서를 그린다."},"L7Q1":{"pattern":"9","kind":"공식 연습","scope":"시험 범위","label":"7강 1번","focus":"트리 깊이를 키울 때 학습 자료와 새 자료에서 오차가 함께 줄어드는지 본다."},"L7Q2":{"pattern":"8","kind":"공식 연습","scope":"시험 범위","label":"7강 2번","focus":"같은 클래스만 있는 노드의 비율을 지니식 1−Σp²에 넣는다."},"L7Q3":{"pattern":"8","kind":"공식 연습","scope":"시험 범위","label":"7강 3번","focus":"후보 분할마다 두 자식의 불순도에 각 자식의 표본 비율을 곱해 합한다."},"L7Q4":{"pattern":"7","kind":"공식 연습","scope":"시험 범위","label":"7강 4번","negative":true,"focus":"한 트리의 예측과 여러 무작위 트리의 예측을 합친 경우를 나눈다."},"L8Q1":{"pattern":"10","kind":"공식 연습","scope":"시험 범위","label":"8강 1번","focus":"결정경계 양쪽에서 가장 가까운 학습점까지의 여유 폭을 표시한다."},"L8Q2":{"pattern":"10","kind":"공식 연습","scope":"시험 범위","label":"8강 2번","focus":"경계에서 멀리 떨어진 점과 경계를 지탱하는 가까운 점을 가른다."},"L8Q3":{"pattern":"10","kind":"공식 연습","scope":"시험 범위","label":"8강 3번","focus":"보기의 용어가 마진·제약·커널을 다루는지 신경망의 학습을 다루는지 나눈다."},"L8Q4":{"pattern":"10","kind":"공식 연습","scope":"시험 범위","label":"8강 4번","focus":"원래 공간의 곡선 경계와 특징 공간의 선형 경계를 구분한다."},"L8Q5":{"pattern":"10","kind":"공식 연습","scope":"시험 범위","label":"8강 5번","negative":true,"focus":"마진 위반의 크기를 재는 변수와 내적을 대신 계산하는 커널을 따로 본다."},"L9Q1":{"pattern":"11","kind":"공식 연습","scope":"시험 범위","label":"9강 1번","negative":true,"focus":"뉴런의 출력값을 만드는 함수와 학습의 좋고 나쁨을 재는 함수를 분리한다."},"L9Q2":{"pattern":"11","kind":"공식 연습","scope":"시험 범위","label":"9강 2번","focus":"입력이 큰 음수와 큰 양수일 때 함수 그래프가 각각 어디로 가까워지는지 본다."},"L9Q3":{"pattern":"11","kind":"공식 연습","scope":"시험 범위","label":"9강 3번","focus":"연결선마다 학습으로 바뀌는 수와 고정된 입력값을 나눈다."},"L9Q4":{"pattern":"11","kind":"공식 연습","scope":"시험 범위","label":"9강 4번","focus":"입력과 출력 사이에 별도의 은닉층이 있는 구조인지 그려 본다."},"L9Q5":{"pattern":"11","kind":"공식 연습","scope":"시험 범위","label":"9강 5번","negative":true,"focus":"선형 변환 두 개를 합성한 결과와 미분값이 대부분 0인 계단함수를 따로 검토한다."},"L10Q1":{"pattern":"12","kind":"공식 연습","scope":"시험 범위","label":"10강 1번","negative":true,"focus":"현재 점을 기준으로 기울기가 가리키는 방향과 가중치를 움직일 방향에 반대 화살표를 그린다."},"L10Q2":{"pattern":"12","kind":"공식 연습","scope":"시험 범위","label":"10강 2번","negative":true,"focus":"설계 단계에서 정하는 은닉 유닛 수와 훈련 중 갱신하는 가중치를 구별한다."},"L10Q3":{"pattern":"12","kind":"공식 연습","scope":"시험 범위","label":"10강 3번","focus":"전체 자료를 한 번 순회하는 동안 어느 단위에서 한 번 갱신하는지 본다."},"L10Q4":{"pattern":"12","kind":"공식 연습","scope":"시험 범위","label":"10강 4번","negative":true,"focus":"같은 층의 뉴런들을 모두 동일한 값으로 시작할 때 서로 다른 특징을 배울 수 있는지 본다."},"L10Q5":{"pattern":"11","kind":"공식 연습","scope":"시험 범위","label":"10강 5번","focus":"클래스별 점수를 따로 만드는 것과 확률 합을 1로 만드는 마지막 변환을 구분한다."},"L11Q1":{"pattern":"12","kind":"공식 연습","scope":"시험 범위","label":"11강 1번","focus":"주변에서는 더 낮은 점이 없어도 다른 골짜기에 더 낮은 점이 있는 경우를 그린다."},"L11Q2":{"pattern":"12","kind":"공식 연습","scope":"시험 범위","label":"11강 2번","focus":"출력에서 앞층까지 역으로 작은 미분들을 곱할 때 크기가 어떻게 되는지 본다."},"L11Q3":{"pattern":"12","kind":"공식 연습","scope":"시험 범위","label":"11강 3번","negative":true,"focus":"문제가 느린 최적화를 묻는지 과적합 방지를 묻는지 먼저 표시한다."},"L11Q4":{"pattern":"9","kind":"공식 연습","scope":"시험 범위","label":"11강 4번","focus":"훈련할 때 일부 은닉 출력을 비활성화하는 절차가 있는지 본다."},"L11Q5":{"pattern":"13","kind":"공식 연습","scope":"시험 범위","label":"11강 5번","focus":"두 필터로 입력 전체를 각각 훑은 뒤 몇 장의 결과가 겹쳐지는지 센다."},"L11Q6":{"pattern":"13","kind":"공식 연습","scope":"시험 범위","label":"11강 6번","negative":true,"focus":"한 필터가 위치를 옮겨도 같은 계수를 쓰는지 확인한다."},"L11Q7":{"pattern":"13","kind":"공식 연습","scope":"시험 범위","label":"11강 7번","negative":true,"focus":"풀링 창은 각 특징 맵 안에서 이동한다. 줄어드는 축에만 표시한다."},"L12Q1":{"pattern":"14","kind":"공식 연습","scope":"시험 범위","label":"12강 1번","focus":"문장·음성에서 앞뒤 순서를 바꾸면 의미가 달라지는지 생각한다."},"L12Q2":{"pattern":"14","kind":"공식 연습","scope":"시험 범위","label":"12강 2번","focus":"기본 순환 셀에서 현재 은닉 상태를 만드는 비선형 변환을 찾는다."},"L12Q3":{"pattern":"14","kind":"공식 연습","scope":"시험 범위","label":"12강 3번","negative":true,"focus":"긴 시간축을 따라 반복해서 미분을 곱할 때 초반 신호가 남는지 본다."},"L12Q4":{"pattern":"14","kind":"공식 연습","scope":"시험 범위","label":"12강 4번","focus":"게이트 이름을 LSTM과 GRU의 두 열에 나누어 적는다."},"L12Q5":{"pattern":"14","kind":"공식 연습","scope":"시험 범위","label":"12강 5번","focus":"다음 시점으로 넘어가는 셀 내부 기억과 외부 출력을 별개로 표시한다."},"L13Q1":{"pattern":"15","kind":"공식 연습","scope":"시험 범위","label":"13강 1번","focus":"강의에서 예시로 든 ResNet의 깊이를 묻는지 모든 ResNet의 공통 성질을 묻는지 구별한다."},"L13Q2":{"pattern":"15","kind":"공식 연습","scope":"시험 범위","label":"13강 2번","focus":"상자 위치와 범주를 한 번에 예측하는 검출 문제인지 확인한다."},"L13Q3":{"pattern":"15","kind":"공식 연습","scope":"시험 범위","label":"13강 3번","negative":true,"focus":"표본을 생성하는 쪽과 진위를 판단하는 쪽의 이름을 나눈다."},"L13Q4":{"pattern":"15","kind":"공식 연습","scope":"시험 범위","label":"13강 4번","focus":"입력은 영상이고 출력은 설명 문장인 과제로 화살표를 그린다."},"L13Q5":{"pattern":"15","kind":"공식 연습","scope":"시험 범위","label":"13강 5번","negative":true,"focus":"현재 갱신하는 쪽이 판별자를 속이려는지, 진위를 맞히려는지 본다."},"L14Q1":{"pattern":"16","kind":"공식 연습","scope":"시험 범위","label":"14강 1번","negative":true,"focus":"토큰을 나누는 전처리와 이미 나뉜 단어를 수치로 나타내는 표현을 구분한다."},"L14Q2":{"pattern":"16","kind":"공식 연습","scope":"시험 범위","label":"14강 2번","focus":"어휘 크기만큼 긴 입력과 학습 뒤 얻는 조밀한 벡터의 차원을 나눈다."},"L14Q3":{"pattern":"16","kind":"공식 연습","scope":"시험 범위","label":"14강 3번","focus":"단어의 의미가 비슷할 때 벡터 공간에서 무엇이 가까워지는지 본다."},"L14Q4":{"pattern":"16","kind":"공식 연습","scope":"시험 범위","label":"14강 4번","negative":true,"focus":"Word2Vec 학습의 산출물과 그 산출물로 수행할 후속 과제를 분리한다."},"L14Q5":{"pattern":"seq","kind":"공식 연습","scope":"시험 범위","label":"14강 5번","negative":true,"focus":"긴 원문 하나를 벡터 하나에 담을 때와 번역 시점별로 입력 위치를 다시 참조할 때를 비교한다."},"L15Q1":{"pattern":"17","kind":"공식 연습","scope":"시험 범위","label":"15강 1번","negative":true,"focus":"환경이 정하는 상태 전이와 에이전트가 개선하는 행동 선택을 나눈다."},"L15Q2":{"pattern":"17","kind":"공식 연습","scope":"시험 범위","label":"15강 2번","negative":true,"focus":"현재 상태와 행동을 이미 안다면 과거 이력이 추가로 필요한지 묻는다."},"L15Q3":{"pattern":"17","kind":"공식 연습","scope":"시험 범위","label":"15강 3번","focus":"상태에서 행동을 고르는 규칙과 그 선택의 예상 보상을 구분한다."},"L15Q4":{"pattern":"17","kind":"공식 연습","scope":"시험 범위","label":"15강 4번","focus":"누적 보상의 기댓값을 구할 때 상태만 고정했는지 행동까지 고정했는지 본다."},"L15Q5":{"pattern":"17","kind":"공식 연습","scope":"시험 범위","label":"15강 5번","negative":true,"focus":"DQN의 화면 입력과 행동별 가치 출력을 분리하고 중간 특징을 뽑는 망을 찾는다."},"W01":{"pattern":"evaluate","kind":"워크북","scope":"시험 범위","label":"워크북 실습 1","focus":"혼동행렬 대각선을 합산한 뒤 전체에서 빼야 오분류 수가 나온다."},"W02":{"pattern":"3","kind":"워크북","scope":"시험 범위","label":"워크북 실습 2","focus":"표에서 테스트 분류율이 최대인 행을 먼저 찾고 그 행의 K를 읽는다."},"W03":{"pattern":"3","kind":"워크북","scope":"시험 범위","label":"워크북 실습 3","focus":"거리를 비교한 얼굴 수와 마지막 예측에 표를 준 얼굴 수를 별도로 센다."},"W04":{"pattern":"4","kind":"워크북","scope":"시험 범위","label":"워크북 실습 4","focus":"키와 몸무게를 각각의 계수와 곱하고 마지막에 절편을 더한다."},"W05":{"pattern":"4","kind":"워크북","scope":"시험 범위","label":"워크북 실습 5","focus":"선형 점수의 부호를 먼저 본다. 임계값 0.5는 시그모이드 입력 0에 해당한다."},"W06":{"pattern":"5","kind":"워크북","scope":"시험 범위","label":"워크북 실습 6","focus":"군집 수는 중심 배열의 행 수, 표본의 특징 수는 열 수다."},"W07":{"pattern":"5","kind":"워크북","scope":"시험 범위","label":"워크북 실습 7","focus":"표본마다 한 행인지, 각 특징마다 한 행인지 원래 입력의 모양부터 본다."},"W08":{"pattern":"6","kind":"워크북","scope":"시험 범위","label":"워크북 실습 8","focus":"주성분 두 개로 줄어든 뒤 표본 수가 바뀌었는지 확인한다."},"W09":{"pattern":"6","kind":"워크북","scope":"시험 범위","label":"워크북 실습 9","focus":"클래스 세 개의 사이를 구분하는 축 개수에는 클래스 수가 주는 상한이 있다."},"W10":{"pattern":"6","kind":"워크북","scope":"시험 범위","label":"워크북 실습 10","focus":"정보 손실이 5% 미만이면 누적 설명 비율이 95%를 처음 넘는 지점을 찾는다."},"W11":{"pattern":"7","kind":"워크북","scope":"시험 범위","label":"워크북 실습 11","focus":"각 트리마다 복원추출을 켜는 설정인지 본다."},"W12":{"pattern":"9","kind":"워크북","scope":"시험 범위","label":"워크북 실습 12","focus":"깊이의 증가와 함께 훈련 예측 곡선이 잡음을 따라 흔들리는지 살핀다."},"W13":{"pattern":"10","kind":"워크북","scope":"시험 범위","label":"워크북 실습 13","focus":"같은 테스트 지표 열에서 세 커널을 비교한다."},"W14":{"pattern":"10","kind":"워크북","scope":"시험 범위","label":"워크북 실습 14","focus":"γ만 바뀌었는지 확인하고 테스트에서 가장 좋은 행을 고른다."},"W15":{"pattern":"11","kind":"워크북","scope":"시험 범위","label":"워크북 실습 15","focus":"음수와 양수에 각각 한 값을 넣어 제시된 은닉 활성함수의 출력을 확인한다."},"W16":{"pattern":"12","kind":"워크북","scope":"시험 범위","label":"워크북 실습 16","focus":"표본 수를 배치 크기로 나눠 한 에폭의 가중치 갱신 횟수를 구한다."},"W17":{"pattern":"11","kind":"워크북","scope":"시험 범위","label":"워크북 실습 17","focus":"클래스 확률 열 개의 합이 1이 되게 하는 출력 변환을 고른다."},"W18":{"pattern":"13","kind":"워크북","scope":"시험 범위","label":"워크북 실습 18","focus":"공간 두 축과 출력 채널 수를 따로 구해 높이×너비×채널로 배열한다."},"W19":{"pattern":"13","kind":"워크북","scope":"시험 범위","label":"워크북 실습 19","focus":"보폭 2인 공간 축소 후에도 32개 채널이 각각 남는지 확인한다."},"W20":{"pattern":"14","kind":"워크북","scope":"시험 범위","label":"워크북 실습 20","focus":"일곱 달은 입력의 시간축이고 100은 은닉 크기다. 게이트 없는 셀을 고른다."}}},"dl":{"rules":{"1":{"title":"뉴런의 입력·층·출력","refs":[{"label":"딥러닝 교재 1장 · 장별 PDF 3-19쪽"},{"label":"딥러닝 교재 2장 · 장별 PDF 3-10쪽"},{"label":"딥러닝 교재 2장 · 장별 PDF 21-24쪽"}],"steps":["입력과 가중치의 곱을 더한 뒤 바이어스와 활성함수를 차례로 적용한다. 출력이 한 수인지 여러 클래스 확률인지 확인한다.","층의 연결 구조와 활성함수의 기능을 구분한다. 소프트맥스는 출력 전체가 함께 정규화된다."],"counts":{"공식 연습":6},"years":[]},"2":{"title":"역전파와 기울기 흐름","refs":[{"label":"딥러닝 교재 2장 · 장별 PDF 7-18쪽"},{"label":"딥러닝 교재 4장 · 장별 PDF 11-17쪽"}],"steps":["손실에서 해당 가중치까지 계산 경로를 역으로 추적하고 경로별 국소 미분을 곱한다. 여러 경로의 기여는 더한다.","순전파 값과 그 값에 대한 미분은 다른 양이다. 작은 미분을 여러 번 곱할 때 앞층 기울기가 어떻게 되는지 본다."],"counts":{"공식 연습":3},"years":[]},"3":{"title":"텐서와 실행 모드","refs":[{"label":"딥러닝 교재 3장 · 장별 PDF 3-19쪽"}],"steps":["축별 크기를 기록한 뒤 원소별 연산인지 행렬 연산인지 확인한다. 코드의 즉시 실행과 그래프 실행을 구분한다.","TensorFlow 2.x의 기본 동작과 tf.function을 적용한 동작을 반대로 읽지 않는다."],"counts":{"공식 연습":2},"years":[]},"4":{"title":"경사 하강과 가중치 초기화","refs":[{"label":"딥러닝 교재 4장 · 장별 PDF 3-20쪽"}],"steps":["미니배치로 기울기를 구하고 현재 가중치에서 학습률×기울기를 뺀다. 초기화 문제는 입력·출력 연결 수를 따로 센다.","기울기로 가중치를 갱신하는 규칙과 첫 가중치의 분산을 정하는 규칙을 구별한다."],"counts":{"공식 연습":3,"워크북":1},"years":[]},"5":{"title":"최적화·규제·일반화","refs":[{"label":"딥러닝 교재 4장 · 장별 PDF 3-26쪽"}],"steps":["이전 갱신 방향을 누적하는지, 좌표별 크기를 조정하는지, 또는 학습 중 일부 연결의 출력을 끄는지 찾는다.","최적화는 손실을 줄이는 갱신 과정이고 규제는 과적합을 줄이기 위한 제약이다. 드롭아웃의 학습 시점과 추론 시점을 구분한다."],"counts":{"공식 연습":5},"years":[]},"6":{"title":"필터 이동과 출력 크기","refs":[{"label":"딥러닝 교재 5장 · 장별 PDF 3-16쪽"}],"steps":["패딩을 양쪽에 붙인 한 축에서 필터가 완전히 들어가는 시작점을 보폭만큼 이동해 센다. 식은 ⌊(N+2P−K)/S⌋+1이다.","2차원 출력이면 가로·세로를 각각 계산한다. 채널 수는 공간 위치 수와 다른 축이다."],"example":"conv","counts":{"공식 연습":4,"워크북":1},"years":[]},"7":{"title":"풀링과 공간 요약","refs":[{"label":"딥러닝 교재 5장 · 장별 PDF 13-20쪽"},{"label":"딥러닝 교재 6장 · 장별 PDF 19-30쪽"}],"steps":["입력 위에 창을 놓고 최대·평균 중 요구한 연산을 각 창 안에서만 수행한다. 이동한 순서대로 출력 배열에 쓴다.","전역 평균 풀링은 채널당 하나를 남긴다. 국소 최대 풀링에서는 창끼리 겹치는지도 확인한다."],"example":"pool","counts":{"공식 연습":2,"워크북":1},"years":[]},"8":{"title":"LeNet과 손글씨 입력","refs":[{"label":"딥러닝 교재 5장 · 장별 PDF 16-28쪽"},{"label":"딥러닝 교재 6장 · 장별 PDF 3-8쪽"}],"steps":["입력 전처리와 학습되는 층을 구분한 뒤 합성곱·다운샘플링·분류층을 순서대로 놓는다.","필터 크기, 특징 맵 개수, 각 맵의 공간 크기는 서로 다른 수다."],"counts":{"공식 연습":3,"워크북":1},"years":[]},"9":{"title":"AlexNet과 VGG 구조","refs":[{"label":"딥러닝 교재 6장 · 장별 PDF 3-20쪽"}],"steps":["모델을 구분할 때 층의 깊이만 외우지 말고 필터 크기, 활성함수, 작은 필터를 연속해 쌓는 구성을 확인한다.","작은 필터를 이어 놓으면 수용영역이 넓어진다. 필터 한 개의 크기와 전체 수용영역을 구분한다."],"counts":{"공식 연습":4,"워크북":1},"years":[]},"10":{"title":"인셉션 분기와 잔차 연결","refs":[{"label":"딥러닝 교재 6장 · 장별 PDF 17-32쪽"}],"steps":["한 입력이 갈라져 서로 다른 연산을 거친 뒤 채널 방향으로 합쳐지는지, 우회 경로를 원소별로 더하는지 그린다.","연결(concatenate)과 덧셈(add)은 출력 모양이 다르다. 잔차 덧셈에는 두 경로의 모양이 맞아야 한다."],"counts":{"공식 연습":4},"years":[]},"11":{"title":"오토인코더와 입력 복원","refs":[{"label":"딥러닝 교재 7장 · 장별 PDF 3-10쪽"}],"steps":["입력 → 잠재표현 → 복원값을 그리고 학습 목표가 원래 입력인지 확인한다.","인코더는 특징을 압축하고 디코더는 복원한다. 복원오차와 분류 정답에 대한 손실을 구분한다."],"counts":{"공식 연습":3,"워크북":1},"years":[]},"12":{"title":"GAN의 두 학습 목표","refs":[{"label":"딥러닝 교재 7장 · 장별 PDF 10-18쪽"}],"steps":["잡음에서 표본을 만드는 생성자와 진짜·가짜를 판단하는 판별자를 그린다. 지금 어느 쪽의 파라미터를 갱신하는지 확인한다.","생성자의 출력은 표본이고 판별자의 출력은 진위 판단이다. 두 모델의 목표를 바꾼 선지를 지운다."],"counts":{"공식 연습":2},"years":[]},"13":{"title":"RNN·LSTM·GRU의 상태","refs":[{"label":"딥러닝 교재 8장 · 장별 PDF 3-29쪽"}],"steps":["시간축으로 노드를 펴고 어느 값이 다음 시점으로 전달되는지 확인한다. 게이트가 이전 정보를 남기는지 새 정보를 쓰는지 본다.","LSTM의 별도 셀 상태와 GRU의 상태 갱신을 구분한다. 시간 단계가 늘어도 같은 셀의 가중치는 공유된다."],"counts":{"공식 연습":5,"워크북":1},"years":[]},"14":{"title":"번역 어텐션과 문맥벡터","refs":[{"label":"딥러닝 교재 8장 · 장별 PDF 20-34쪽"},{"label":"딥러닝 교재 9장 · 장별 PDF 3-11쪽"}],"steps":["현재 번역 시점의 질의와 입력 각 위치를 비교해 점수를 만들고, 정규화한 가중치로 입력 표현을 합친다.","하나의 고정 벡터만 쓰는 구조와 달리 출력 시점마다 문맥벡터와 가중치가 달라질 수 있다."],"example":"attn","counts":{"공식 연습":5},"years":[]},"15":{"title":"셀프 어텐션과 마스킹","refs":[{"label":"딥러닝 교재 9장 · 장별 PDF 3-19쪽"}],"steps":["Q와 K로 위치 간 점수를 만든다. 필요한 마스크를 적용하고 정규화한 뒤 V의 가중합을 구한다.","셀프 어텐션은 Q·K·V의 출처가 같은 시퀀스다. 디코더의 미래 토큰 차단과 교차 어텐션을 혼동하지 않는다."],"example":"attn","counts":{"공식 연습":5,"워크북":1},"years":[]},"16":{"title":"트랜스포머의 두 경로","refs":[{"label":"딥러닝 교재 9장 · 장별 PDF 9-29쪽"}],"steps":["원문을 인코더에, 이전까지 생성한 번역 토큰을 디코더에 놓는다. 어느 단계가 원문 출력을 참조하는지 표시한다.","교차 어텐션에서는 질의가 디코더에서, 키와 값이 인코더에서 온다. 위치 정보는 토큰 순서를 표현한다."],"counts":{"공식 연습":3,"워크북":1},"years":[]},"17":{"title":"언어 모델의 사전학습 목표","refs":[{"label":"딥러닝 교재 10장 · 장별 PDF 3-26쪽"}],"steps":["입력 문맥의 어느 부분을 볼 수 있고 다음 토큰 또는 가려진 토큰 중 무엇을 예측하는지 확인한다.","다음 토큰을 순차 생성하는 GPT 계열과 가려진 토큰의 양쪽 문맥을 이용하는 BERT의 학습 목표를 바꾸지 않는다."],"counts":{"공식 연습":5,"워크북":1},"years":[]},"flatten":{"title":"특징 맵의 평탄화","refs":[{"label":"딥러닝 교재 5장 · 장별 PDF 19-21쪽"}],"steps":["한 표본의 높이·너비·채널 수를 곱해 한 줄의 길이를 구한다. 각 값을 그대로 옮겼는지 확인한다.","배치 축은 표본을 구분하므로 곱에서 제외한다. 평균이나 최댓값을 내면 원소 수가 줄어든다."],"counts":{"공식 연습":1},"years":[]},"rbf":{"title":"방사형 기저 함수의 중심과 거리","refs":[{"label":"딥러닝 7강 강의록 · PDF 19-28쪽"}],"steps":["입력과 기준 중심 사이의 거리를 먼저 구하고 거리만 같으면 같은 반응을 내는지 본다.","가우스형 RBF는 중심에 가까울수록 반응이 크다. 중심의 어느 방향에 있는지는 이 반응을 바꾸지 않는다."],"counts":{"공식 연습":1},"years":[]},"encode":{"title":"클래스 번호와 원핫 벡터","refs":[{"label":"딥러닝 7강 강의록 · PDF 25-27쪽"}],"steps":["범주 하나에 정수 하나를 붙인 예와, 범주 수만큼 칸을 만든 뒤 한 칸만 1로 놓은 예를 나란히 적는다.","클래스 번호 차이로 두 범주의 유사도를 판단할 수 있는지 따져 본다."],"counts":{"공식 연습":1},"years":[]},"batchnorm":{"title":"배치 정규화의 통계와 학습 변수","refs":[{"label":"딥러닝 교재 4장 · 장별 PDF 30-33쪽"}],"steps":["미니배치 평균을 빼고 표준편차로 나눈 다음 스케일과 이동을 적용하는 순서를 적는다.","배치에서 계산하는 통계와 역전파로 갱신하는 계수를 분리한다."],"counts":{"공식 연습":1},"years":[]},"tape":{"title":"자동미분의 기록과 계산","refs":[{"label":"딥러닝 교재 3장 · 장별 PDF 11-16쪽"}],"steps":["순전파에 필요한 연산을 기록한 뒤 어느 출력의 어느 변수에 대한 기울기인지 지정한다.","연산 이력을 기록하는 객체와 그 기록을 이용해 기울기를 반환하는 메서드를 분리한다."],"counts":{"공식 연습":1},"years":[]},"augment":{"title":"훈련 영상의 변형과 레이블","refs":[{"label":"머신러닝 교재 12장 · 장별 PDF 9-11쪽"},{"label":"머신러닝 11강 강의록 · PDF 17-18쪽"}],"steps":["영상을 이동하거나 회전시킨 뒤에도 원래 범주가 유지되는지 확인한다. 그래야 같은 레이블로 훈련에 추가할 수 있다.","변형된 표본을 어느 데이터 집합에 넣는지 본다. 같은 원본의 변형이 평가에도 섞이면 일반화 성능을 판단하기 어렵다."],"counts":{"공식 연습":1},"years":[]},"normalize":{"title":"잔차 연결과 층 정규화의 순서","refs":[{"label":"딥러닝 교재 9장 · 장별 PDF 11-13쪽"},{"label":"딥러닝 교재 9장 · 장별 PDF 18-20쪽"}],"steps":["블록 입력 x와 서브층 출력을 더하는 위치를 표시한다. 정규화가 서브층 앞인지 잔차 덧셈 뒤인지 화살표로 그린다.","Add는 이전 표현과 기울기의 전달 경로를 만들고, Norm은 특징의 스케일을 조절한다."],"counts":{"공식 연습":2},"years":[]}},"rows":{"L1Q1":{"pattern":"1","kind":"공식 연습","scope":"기초 복습","label":"1강 1번","focus":"뉴런에서 가중합이 계산되는 단계와 비선형 출력이 만들어지는 단계를 그린다."},"L1Q2":{"pattern":"1","kind":"공식 연습","scope":"기초 복습","label":"1강 2번","focus":"계단·시그모이드·ReLU의 그래프를 그려 연속인 곳과 미분 가능한 곳을 따로 본다."},"L1Q3":{"pattern":"1","kind":"공식 연습","scope":"기초 복습","label":"1강 3번","focus":"가중합에 바이어스를 더해 예측한 뒤, 정답과 예측의 차이에 학습률과 각 입력을 곱한다. 바이어스는 입력 1로 갱신한다."},"L2Q1":{"pattern":"1","kind":"공식 연습","scope":"기초 복습","label":"2강 1번","focus":"입력과 출력 사이에서 여러 층을 쌓아 만드는 결정경계를 떠올린다."},"L2Q2":{"pattern":"2","kind":"공식 연습","scope":"기초 복습","label":"2강 2번","focus":"출력의 오차가 어느 연결을 지나 앞층으로 전달되는지 거꾸로 따라간다."},"L2Q3":{"pattern":"2","kind":"공식 연습","scope":"기초 복습","label":"2강 3번","focus":"현재 가중치의 변화가 손실에 미치는 영향을 연쇄법칙으로 연결한다."},"L2Q4":{"pattern":"5","kind":"공식 연습","scope":"기초 복습","label":"2강 4번","focus":"누적한 기울기 정보가 실제 갱신 크기를 어떻게 바꾸는지 살핀다."},"L2Q5":{"pattern":"1","kind":"공식 연습","scope":"기초 복습","label":"2강 5번","negative":true,"focus":"각 클래스 점수를 지수로 바꿔 더한 값을 공통 분모로 두는지 본다."},"L3Q1":{"pattern":"3","kind":"공식 연습","scope":"기초 복습","label":"3강 1번","focus":"변수의 값 자체를 바꾸는 호출과 계산 결과인 새 텐서를 만드는 호출을 구분한다."},"L3Q2":{"pattern":"3","kind":"공식 연습","scope":"기초 복습","label":"3강 2번","focus":"기본 실행 모드와 데코레이터를 붙인 함수의 실행 방식을 따로 적는다."},"L3Q3":{"pattern":"tape","kind":"공식 연습","scope":"기초 복습","label":"3강 3번","focus":"자동미분에서 연산을 기록하는 구간과 기록으로 미분을 얻는 호출을 나눈다."},"L3Q4":{"pattern":"1","kind":"공식 연습","scope":"기초 복습","label":"3강 4번","negative":true,"focus":"Dense 호출에 use_bias가 명시됐는지와 기본값이 무엇인지 확인한다."},"L4Q1":{"pattern":"4","kind":"공식 연습","scope":"시험 범위","label":"4강 1번","focus":"비볼록 손실의 국소 기울기만 보고 전역 최솟값을 보장할 수 있는지 본다."},"L4Q2":{"pattern":"4","kind":"공식 연습","scope":"시험 범위","label":"4강 2번","focus":"한 에폭의 배치 수를 먼저 구하고 그다음 에폭 수를 곱한다."},"L4Q3":{"pattern":"2","kind":"공식 연습","scope":"시험 범위","label":"4강 3번","focus":"시그모이드의 포화 구간과 ReLU의 양수 구간에서 기울기의 크기를 비교한다."},"L4Q4":{"pattern":"4","kind":"공식 연습","scope":"시험 범위","label":"4강 4번","focus":"He 초기화에서 입력 연결 수를 찾고, 분산과 표준편차 사이의 제곱근을 확인한다."},"L5Q1":{"pattern":"5","kind":"공식 연습","scope":"시험 범위","label":"5강 1번","focus":"경사 제곱의 전체 누적합과 오래된 항의 영향이 작아지는 이동평균을 구별한다."},"L5Q2":{"pattern":"5","kind":"공식 연습","scope":"시험 범위","label":"5강 2번","focus":"훈련 곡선이 아니라 검증 손실 곡선이 가장 낮아지는 시점을 표시한다."},"L5Q3":{"pattern":"5","kind":"공식 연습","scope":"시험 범위","label":"5강 3번","focus":"제곱 규제항을 미분했을 때 원래 가중치에 비례하는 항이 남는지 확인한다."},"L5Q4":{"pattern":"5","kind":"공식 연습","scope":"시험 범위","label":"5강 4번","focus":"훈련 반복마다 잠시 빼는 뉴런과 구조에서 영구히 제거하는 뉴런을 구분한다."},"L5Q5":{"pattern":"batchnorm","kind":"공식 연습","scope":"시험 범위","label":"5강 5번","focus":"표본에서 재는 평균·분산과 학습되는 스케일·이동 계수를 나눈다."},"L6Q1":{"pattern":"6","kind":"공식 연습","scope":"시험 범위","label":"6강 1번","focus":"필터가 보는 작은 영역과 모든 위치에서 재사용하는 같은 계수를 함께 표시한다."},"L6Q2":{"pattern":"6","kind":"공식 연습","scope":"시험 범위","label":"6강 2번","negative":true,"focus":"패딩이 바꾸는 출력 공간 크기와 그대로인 필터 가중치 수를 분리한다."},"L6Q3":{"pattern":"7","kind":"공식 연습","scope":"시험 범위","label":"6강 3번","negative":true,"focus":"한 채널의 창에 다른 채널의 값을 섞는지 확인한다."},"L6Q4":{"pattern":"6","kind":"공식 연습","scope":"시험 범위","label":"6강 4번","focus":"각 위치에서 입력과 필터를 대응시켜 곱하고 합한다. 다음 출력에는 창을 이동해 다시 계산한다."},"L6Q5":{"pattern":"6","kind":"공식 연습","scope":"시험 범위","label":"6강 5번","focus":"필터를 놓기 전에 양쪽 패딩부터 더한 뒤 시작 위치를 센다."},"L6Q6":{"pattern":"flatten","kind":"공식 연습","scope":"시험 범위","label":"6강 6번","focus":"Flatten 전후 전체 원소 수를 비교한다. 값을 평균내는 단계가 있는지도 본다."},"L7Q1":{"pattern":"8","kind":"공식 연습","scope":"시험 범위","label":"7강 1번","focus":"원 논문의 손글씨 입력에 어떤 공간적 특징을 학습하는지 본다."},"L7Q2":{"pattern":"8","kind":"공식 연습","scope":"시험 범위","label":"7강 2번","focus":"픽셀값을 작은 범위로 바꾸면 활성함수가 포화되는 영역이 얼마나 줄어드는지 생각한다."},"L7Q3":{"pattern":"8","kind":"공식 연습","scope":"시험 범위","label":"7강 3번","focus":"C3의 한 출력 맵이 이전 층의 어느 입력 맵들과 연결되는지 확인한다."},"L7Q4":{"pattern":"rbf","kind":"공식 연습","scope":"시험 범위","label":"7강 4번","negative":true,"focus":"RBF의 은닉 출력에서 입력과 중심 사이의 거리를 구하는 절차를 일반 MLP의 가중합과 구분한다."},"L7Q5":{"pattern":"encode","kind":"공식 연습","scope":"시험 범위","label":"7강 5번","focus":"숫자 하나로 범주를 저장하는 방식과 클래스 길이의 벡터로 저장하는 방식을 나눈다."},"L8Q1":{"pattern":"9","kind":"공식 연습","scope":"시험 범위","label":"8강 1번","negative":true,"focus":"원래 AlexNet 발표 당시의 정규화와 이후 등장한 배치 정규화를 나눈다."},"L8Q2":{"pattern":"9","kind":"공식 연습","scope":"시험 범위","label":"8강 2번","focus":"반복해 쌓는 작은 필터의 크기와 넓어지는 수용영역을 구분한다."},"L8Q3":{"pattern":"augment","kind":"공식 연습","scope":"시험 범위","label":"8강 3번","focus":"영상을 변형할 때 정답 레이블이 유지되는지부터 확인한다."},"L8Q4":{"pattern":"9","kind":"공식 연습","scope":"시험 범위","label":"8강 4번","focus":"모델 이름의 층 수에는 가중치가 있는 합성곱층과 완전연결층을 합산한다."},"L8Q5":{"pattern":"9","kind":"공식 연습","scope":"시험 범위","label":"8강 5번","focus":"작은 필터 두 개를 차례로 거친 출력이 처음 입력의 몇 위치를 보는지 그려 본다."},"L9Q1":{"pattern":"10","kind":"공식 연습","scope":"시험 범위","label":"9강 1번","focus":"큰 필터를 적용하기 전에 1×1 합성곱으로 채널을 줄이면 곱셈항이 얼마나 줄어드는지 본다."},"L9Q2":{"pattern":"10","kind":"공식 연습","scope":"시험 범위","label":"9강 2번","focus":"병렬 분기의 필터 크기와 그 결과를 합칠 축을 각각 표시한다."},"L9Q3":{"pattern":"10","kind":"공식 연습","scope":"시험 범위","label":"9강 3번","focus":"중간 층에 보조 분류기를 붙이면 어느 층까지 손실 신호가 짧게 전달되는지 본다."},"L9Q4":{"pattern":"7","kind":"공식 연습","scope":"시험 범위","label":"9강 4번","focus":"한 채널의 높이와 너비 전체를 평균한 뒤 남는 숫자 개수를 센다."},"L9Q5":{"pattern":"10","kind":"공식 연습","scope":"시험 범위","label":"9강 5번","focus":"우회 경로의 x와 변환 경로 F(x)가 마지막에 더해지는지 확인한다."},"L10Q1":{"pattern":"11","kind":"공식 연습","scope":"시험 범위","label":"10강 1번","focus":"입력 x에서 잠재 표현 z로 가는 쪽과 그 반대쪽을 분리한다."},"L10Q2":{"pattern":"11","kind":"공식 연습","scope":"시험 범위","label":"10강 2번","focus":"잡음을 어디에 넣고 학습 목표에는 깨끗한 입력을 쓰는지 표시한다."},"L10Q3":{"pattern":"11","kind":"공식 연습","scope":"시험 범위","label":"10강 3번","focus":"원본과 복원값의 차이를 줄이는 목표와 분류 레이블의 오차를 구별한다."},"L10Q4":{"pattern":"12","kind":"공식 연습","scope":"시험 범위","label":"10강 4번","focus":"판별자가 받아 보는 실제 데이터와 생성된 샘플을 두 칸에 적는다."},"L10Q5":{"pattern":"12","kind":"공식 연습","scope":"시험 범위","label":"10강 5번","focus":"같은 생성기에 서로 다른 잠재 입력을 넣어 표본이 달라질 수 있는지 본다."},"L11Q1":{"pattern":"13","kind":"공식 연습","scope":"시험 범위","label":"11강 1번","focus":"현재 입력 외에 어느 이전 상태가 다음 계산에 들어가는지 그린다."},"L11Q2":{"pattern":"13","kind":"공식 연습","scope":"시험 범위","label":"11강 2번","focus":"초반 입력의 신호가 마지막 시점까지 몇 단계를 거치는지 따라간다."},"L11Q3":{"pattern":"13","kind":"공식 연습","scope":"시험 범위","label":"11강 3번","focus":"hₜ의 식에서 현재 입력과 직전 은닉 상태를 분리한다."},"L11Q4":{"pattern":"13","kind":"공식 연습","scope":"시험 범위","label":"11강 4번","negative":true,"focus":"상태값의 이름과 그 값을 조절하는 게이트의 이름을 다른 줄에 적는다."},"L11Q5":{"pattern":"13","kind":"공식 연습","scope":"시험 범위","label":"11강 5번","focus":"이전 셀 상태에 직접 곱해지는 게이트를 찾아 0과 1일 때의 결과를 비교한다."},"L12Q1":{"pattern":"14","kind":"공식 연습","scope":"시험 범위","label":"12강 1번","focus":"번역 시점마다 서로 다른 원문 위치에 가중치를 줄 수 있는지 본다."},"L12Q2":{"pattern":"14","kind":"공식 연습","scope":"시험 범위","label":"12강 2번","focus":"인코더와 디코더 각각에서 토큰을 어떤 순서로 읽거나 내는지 그린다."},"L12Q3":{"pattern":"14","kind":"공식 연습","scope":"시험 범위","label":"12강 3번","focus":"원문 위치별 가중치에 대응 위치의 상태 벡터를 곱해 더한다."},"L12Q4":{"pattern":"14","kind":"공식 연습","scope":"시험 범위","label":"12강 4번","negative":true,"focus":"어텐션 표의 행은 출력 시점, 열은 입력 위치인지 확인하고 두 길이가 같아야 하는지 본다."},"L12Q5":{"pattern":"14","kind":"공식 연습","scope":"시험 범위","label":"12강 5번","negative":true,"focus":"학습에 쓴 최대 길이와 그래프에 실제로 표시된 평가 길이를 따로 적는다."},"L13Q1":{"pattern":"15","kind":"공식 연습","scope":"시험 범위","label":"13강 1번","negative":true,"focus":"멀리 떨어진 단어 둘을 참조하는 데 걸리는 경로 길이를 RNN과 비교한다."},"L13Q2":{"pattern":"15","kind":"공식 연습","scope":"시험 범위","label":"13강 2번","negative":true,"focus":"현재 예측에서 볼 수 있는 과거 토큰과 가려야 할 미래 토큰을 가른다."},"L13Q3":{"pattern":"16","kind":"공식 연습","scope":"시험 범위","label":"13강 3번","focus":"질의의 출처와 키·값의 출처를 두 줄에 적어 같은 시퀀스인지 확인한다."},"L13Q4":{"pattern":"15","kind":"공식 연습","scope":"시험 범위","label":"13강 4번","focus":"코드에서 Q·K·V가 같은 입력인지와 인과 마스크 설정을 따로 읽는다."},"L13Q5":{"pattern":"15","kind":"공식 연습","scope":"시험 범위","label":"13강 5번","negative":true,"focus":"병렬로 계산할 수 있는 위치 수와 순차 처리 병목을 구분한다."},"L14Q1":{"pattern":"normalize","kind":"공식 연습","scope":"시험 범위","label":"14강 1번","focus":"Add와 Norm을 나누어 어떤 연산이 지름길 연결을 만드는지 본다."},"L14Q2":{"pattern":"normalize","kind":"공식 연습","scope":"시험 범위","label":"14강 2번","focus":"정규화가 서브층 앞인지 뒤인지 그림에서 먼저 표시한다."},"L14Q3":{"pattern":"16","kind":"공식 연습","scope":"시험 범위","label":"14강 3번","focus":"원문의 맥락 표현을 만드는 부분과 그것을 이용해 번역을 생성하는 부분을 나눈다."},"L14Q4":{"pattern":"16","kind":"공식 연습","scope":"시험 범위","label":"14강 4번","negative":true,"focus":"디코더 블록 하나에 있는 피드포워드 층을 여러 블록 전체의 개수로 오인하지 않는다."},"L14Q5":{"pattern":"15","kind":"공식 연습","scope":"시험 범위","label":"14강 5번","focus":"미래 정답이 새어 들어갈 수 있는 경로가 디코더의 어느 어텐션인지 본다."},"L15Q1":{"pattern":"17","kind":"공식 연습","scope":"시험 범위","label":"15강 1번","focus":"초기 GPT의 사전학습 목표와 과제별 미세조정 순서를 적는다."},"L15Q2":{"pattern":"17","kind":"공식 연습","scope":"시험 범위","label":"15강 2번","focus":"가린 위치를 복원할 때 왼쪽과 오른쪽 문맥을 모두 쓸 수 있는 구조인지 본다."},"L15Q3":{"pattern":"17","kind":"공식 연습","scope":"시험 범위","label":"15강 3번","focus":"한 층에서 참조하는 위치 범위와 조밀·희소 어텐션의 차이를 구분한다."},"L15Q4":{"pattern":"17","kind":"공식 연습","scope":"시험 범위","label":"15강 4번","focus":"사람의 선호 평가가 보상과 정책 학습 중 어느 단계에 들어가는지 본다."},"L15Q5":{"pattern":"17","kind":"공식 연습","scope":"시험 범위","label":"15강 5번","negative":true,"focus":"프롬프트 속 예시를 바꾸는 일과 모델의 파라미터를 갱신하는 일을 구별한다."},"W4-4":{"pattern":"4","kind":"워크북","scope":"시험 범위","label":"워크북 4장 객관식 4번 · 48쪽","focus":"입력·출력 연결 수를 같이 쓰는 초기화와 입력 수에 초점을 둔 초기화를 비교한다."},"W5-5":{"pattern":"6","kind":"워크북","scope":"시험 범위","label":"워크북 5장 객관식 5번 · 55쪽","focus":"양쪽에 패딩을 두 칸씩 붙인 뒤 한 축의 합성곱 시작 위치를 센다."},"W6-1":{"pattern":"8","kind":"워크북","scope":"시험 범위","label":"워크북 6장 객관식 1번 · 61쪽","negative":true,"focus":"LeNet-5 원형의 활성함수와 뒤 시기의 모델에서 사용하는 함수를 분리한다."},"W6-3":{"pattern":"9","kind":"워크북","scope":"시험 범위","label":"워크북 6장 객관식 3번 · 62쪽","focus":"3×3이라는 공간 크기와 512개라는 출력 맵 수를 구분한다."},"W7-3":{"pattern":"11","kind":"워크북","scope":"시험 범위","label":"워크북 7장 객관식 3번 · 68쪽","focus":"z를 입력받아 x̂를 출력하는 화살표가 어느 쪽 모듈인지 본다."},"W8-2":{"pattern":"13","kind":"워크북","scope":"시험 범위","label":"워크북 8장 객관식 2번 · 73쪽","focus":"셀 상태가 별도로 있는지와 게이트 개수·이름을 모델별로 표에 적는다."},"W9-4":{"pattern":"15","kind":"워크북","scope":"시험 범위","label":"워크북 9장 객관식 4번 · 80~81쪽","focus":"Q·K·V의 입력 출처와 use_causal_mask 값을 독립적으로 확인한다."},"W9-3":{"pattern":"16","kind":"워크북","scope":"시험 범위","label":"워크북 9장 객관식 3번 · 80쪽","focus":"context가 디코더 출력인지 원문 토큰인지 대입 직전 줄로 거슬러 간다."},"W10-4":{"pattern":"17","kind":"워크북","scope":"시험 범위","label":"워크북 10장 객관식 4번 · 88쪽","negative":true,"focus":"교재에 인용된 실험 그래프의 관찰과 모든 크기·과제에 대한 보장을 나눈다."},"W5-S5":{"pattern":"7","kind":"워크북","scope":"시험 범위","label":"워크북 5장 주관식 5번 · 56~57쪽","focus":"2×2 창 네 개에서 각각 최대 한 개를 뽑아 원래 배치 순서로 쓴다."}}}},"examples":{"knn":{"title":"가까운 순서와 투표 수","columns":["순위","거리","클래스"],"rows":[["1","1","A"],["2","2","B"],["3","3","B"],["판정","K=1 → A","K=3 → B"]],"caption":"거리를 비교한 데이터는 같아도 몇 표를 집계하는지에 따라 결과가 달라진다."},"conv":{"title":"입력 한 변 5, 필터 3, 보폭 2","columns":["단계","창이 덮는 위치","결과"],"rows":[["첫 창","1·2·3","출력 1칸"],["한 번 이동","3·4·5","출력 1칸 추가"],["한 번 더 이동","5·6·7","범위 밖"],["두 축에 적용","가로 2 × 세로 2","특징 맵당 4칸"]],"caption":"패딩이 없을 때 한 변의 결과는 ⌊(5−3)/2⌋+1=2다."},"pool":{"title":"한 채널에서 2×2 최대 풀링","columns":["왼쪽 창","오른쪽 창","출력의 한 행"],"rows":[["1, 4 / 2, 3","5, 0 / 1, 2","4, 5"],["0, 2 / 3, 1","1, 7 / 2, 4","3, 7"]],"caption":"보폭 2 예다. 각 칸에서 최댓값 하나만 남기고, 창의 좌우·위아래 위치는 유지한다."},"attn":{"title":"어텐션 가중합 한 번 계산하기","columns":["원문 위치","가중치","값 벡터"],"rows":[["첫 위치","0.25","(4, 0)"],["둘째 위치","0.75","(0, 4)"],["문맥벡터","가중치 합 = 1","(1, 3)"]],"caption":"번역의 다음 시점에는 가중치가 달라질 수 있다. 가장 큰 비중의 벡터 하나만 고르는 방식과 구별한다."}}}</script><script id="cram-ui">(() => {
   const catalog = JSON.parse(document.getElementById('cram-data').textContent);
@@ -952,7 +1235,7 @@ button.gl-name{font-weight:inherit}
     <a href="#ml/book/course-title" class="brand" id="homeLink" aria-label="머신러닝 첫 화면과 시험범위로 이동"><b>KNOU</b><span class="brand-ko">컴퓨터과학과 학습노트</span></a>
     <nav class="subject-switch" aria-label="과목 전환" data-course="ml" data-view="book"><a href="#ml/book" data-course="ml" aria-current="page">머신러닝</a><a href="#dl/book" data-course="dl">딥러닝</a></nav><nav class="mainnav course-tools" aria-label="학습 메뉴">
       <button type="button" data-view="learn">학습하기</button>
-      <button type="button" data-view="order">풀이 순서</button>
+      <a data-method-entry href="#ml/book/patterns">유형별 묶음 풀이</a><button type="button" data-view="order">풀이 순서</button>
       <a class="core-notes-link" id="coreNotesLink" href="#ml/notes">핵심 학습노트</a>
       <button type="button" data-view="wrong">오답 노트 <span class="counter" id="wrongBadge">0</span></button>
     <a data-open-tags href="#ml/book/tag-browser" hidden>태그 찾기</a><a class="reading-entry" href="#ml/notes/read">개념 이어 읽기</a><a class="exam-home" hidden>시험 대비 홈</a></nav>
@@ -1142,7 +1425,7 @@ button.gl-name{font-weight:inherit}
 </template>
 <template id="frame-dl-book" data-subject="딥러닝" data-start="lesson-4" data-title="딥러닝 · 2026년 2학기 기말 학습노트"><a class="skip" href="#dl/book/workspace">학습 내용으로 건너뛰기</a>
 <header class="top course-header" data-subject="dl"><div class="wrap top-inner course-bar"><a class="brand" href="#dl/book/top" id="home"><b>KNOU</b><span>컴퓨터과학과 학습노트</span></a><nav class="subject-switch" aria-label="과목 전환" data-course="dl" data-view="book"><a href="#ml/book" data-course="ml">머신러닝</a><a href="#dl/book" data-course="dl" aria-current="page">딥러닝</a></nav><nav aria-label="학습 메뉴" id="topNav" class="course-tools"><button type="button" data-view="learn">학습하기</button>
-      <button type="button" data-view="order">풀이 순서</button><a class="core-notes-link" id="coreNotesLink" href="#dl/notes">핵심 학습노트</a><button type="button" data-view="wrong">오답 노트 <span id="wrongCount">0</span></button><a data-open-tags href="#dl/book/tag-browser" hidden>태그 찾기</a><a class="reading-entry" href="#dl/notes/read">개념 이어 읽기</a><a class="exam-home" hidden>시험 대비 홈</a></nav></div></header>
+      <a data-method-entry href="#dl/book/patterns">유형별 묶음 풀이</a><button type="button" data-view="order">풀이 순서</button><a class="core-notes-link" id="coreNotesLink" href="#dl/notes">핵심 학습노트</a><button type="button" data-view="wrong">오답 노트 <span id="wrongCount">0</span></button><a data-open-tags href="#dl/book/tag-browser" hidden>태그 찾기</a><a class="reading-entry" href="#dl/notes/read">개념 이어 읽기</a><a class="exam-home" hidden>시험 대비 홈</a></nav></div></header>
 <div class="tag-shell"><details class="tag-browser" id="tag-browser" hidden><summary>태그로 찾기 <small>개념·문제·해설</small></summary>
 <div class="tag-body"><p class="tag-help"><span class="scope-flag" lang="en">deprecated</span>는 현행 교재와 강의록에서 이름이나 결과만 소개하고 세부 절차를 설명하지 않는 항목입니다. 이 태그를 고르면 해당 항목과 연결된 문제·해설도 함께 보입니다.</p>
 <div class="tag-fields"><label>주제<select data-facet="topic"><option value="">모든 주제</option></select></label>
@@ -5665,6 +5948,16 @@ function storageNotice() {
   get('storageNotice').hidden = false;
   get('saveNote').textContent = '현재 창에서 풀이 기록을 유지합니다.';
 }
+function entryError(q,val) {
+  if (q.form === 'number' && !Number.isFinite(scalar(val,q.unit))) return '계산 결과를 숫자 하나로 입력하세요.';
+  if (q.form === 'shape' && !dimensions(val)) return '각 축의 크기를 × 또는 쉼표로 구분해 입력하세요.';
+  return '';
+}
+function recordAnswer(q,val) {
+  applyAnswer(q,val);
+  storeValue(answerPrefix+q.id,val);
+  drafts.delete(q.id);
+}
 function applyAnswer(q, value) {
   if (validEntry(q,value)) attempts[q.id] = {value, right:isCorrect(q,value)};
 }
@@ -5960,6 +6253,10 @@ function stimulus(q) {
   }
   return html;
 }
+function problemBody(q,heading) {
+  const material = stimulus(q);
+  return q.image?.beforeQuestion ? material + heading : heading + material;
+}
 function questionHeading(q) {
   return questionIntro(q) +
     `<h2 class="quiztitle" id="viewTitle" tabindex="-1">${esc(q.prompt)}</h2>`;
@@ -5991,10 +6288,8 @@ function questionProgress(q) {
 }
 function solvePane(q) {
   const draft = drafts.get(q.id);
-  const material = stimulus(q);
-  const heading = questionHeading(q);
-  const question = q.image?.beforeQuestion ? material + heading : heading + material;
-  return `${question}${window.examCramCard('ml',q.id,false)}<form id="quizForm">${entryFields(q)}
+  const question = problemBody(q,questionHeading(q));
+  return `${question}${patternPractice.entry(q) || window.examCramCard('ml',q.id,false)}<form id="quizForm">${entryFields(q)}
     <div class="question-actions">${questionProgress(q)}<div class="actionset">${button('back-concept','개념 다시 보기','flat')}<button type="submit" id="grade" class="btn" ${validEntry(q,draft) ? '' : 'disabled'}>채점하고 해설 보기</button></div></div></form>`;
 }
 function stepContents(q) {
@@ -6040,7 +6335,7 @@ function explanationPane(q) {
     ${whyChoices(q,attempt)}${q.activity ? '<p class="caption">원 실습 · '+esc(q.activity)+'</p>' : ''}
     ${q.campusSummary ? `<details class="sol-details"><summary>학교 채점 해설 요지</summary><p>${esc(q.campusSummary)}</p></details>` : ''}
     ${get('answerReferences').content.getElementById('ref-' + q.id).outerHTML}
-    ${window.examCramCard('ml',q.id,true)}${relatedQuestions(q)}${relatedNote(q)}${studyTags.scopeLinks(q.id)}
+    ${patternPractice.entry(q) || window.examCramCard('ml',q.id,true)}${relatedQuestions(q)}${relatedNote(q)}${studyTags.scopeLinks(q.id)}
     <div class="question-actions">${questionProgress(q)}<div class="actionset">${button('retry','다시 풀기') }${button('next',nextAction(q)+' <span class="arr" aria-hidden="true">→</span>','btn')}</div></div>`;
 }
 function quizPane(q) {
@@ -6130,7 +6425,9 @@ function render(focus=false) {
       if (cursor.stage==='explain'&&!visibleAttempt(q.id)) cursor.stage='solve';
     }
   }
-  if (cursor.view==='order') workspace.innerHTML=practiceOrder.setup();
+  patternPractice.sync(cursor.view==='patterns');
+  if (cursor.view==='patterns') workspace.innerHTML=patternPractice.page();
+  else if (cursor.view==='order') workspace.innerHTML='<div class="method-question-link">'+patternPractice.indexLink()+'</div>'+practiceOrder.setup();
   else if (cursor.view==='run') workspace.innerHTML=orderedPane();
   else workspace.innerHTML=cursor.view==='learn'?lessonLayout():cursor.view==='guide'?guidePane():wrongPane();
   if (cursor.view === 'guide') fillGuide();
@@ -6293,9 +6590,7 @@ workspace.addEventListener('submit', e => {
   if (!q) return;
   const val = drafts.get(q.id);
   if (!validEntry(q,val)) return;
-  let message = '';
-  if (q.form === 'number' && !Number.isFinite(scalar(val,q.unit))) message = '계산 결과를 숫자 하나로 입력하세요.';
-  if (q.form === 'shape' && !dimensions(val)) message = '각 축의 크기를 × 또는 쉼표로 구분해 입력하세요.';
+  const message = entryError(q,val);
   if (message) {
     const error = get('entryError');
     error.textContent = message;
@@ -6304,17 +6599,22 @@ workspace.addEventListener('submit', e => {
     get('entry').focus();
     return;
   }
-  applyAnswer(q,val);
+  recordAnswer(q,val);
   if (cursor.view==='run') practiceOrder.mark(q,val);
-  // 서로 다른 창에서 푼 문제들이 마지막에 연 창의 진도로 덮이지 않게 문항별로 저장한다.
-  storeValue(answerPrefix+q.id,val);
-  drafts.delete(q.id);
   cursor.stage = 'explain';
   stepIndex = 0;
   update();
 });
 
 
+
+const patternPractice = window.createMethodPractice({
+  course:'ml',workspace,byId,esc,choice:esc,short:q=>q.prompt,
+  prompt:q=>problemBody(q,questionIntro(q)+'<h4 class="method-stem">'+esc(q.prompt)+'</h4>'),media:()=>'',
+  valid:(q,v)=>validEntry(q,v) && !entryError(q,v),correct:isCorrect,saved:id=>attempts[id]?.value,
+  record:recordAnswer,answer:(q,v)=>q.form==='choice'?(v+1)+'번':String(v),key:q=>q.form==='choice'?(q.correct+1)+'번':correctText(q),
+  refresh:()=>render()
+});
 
 const orderPrefix = key+'.order.v1.';
 const practiceOrder = createPracticeOrder({
@@ -6386,6 +6686,10 @@ function openLinkedPractice() {
   const match=/^practice-([1-9]|1[0-5])$/.exec(StudyRoute.target());
   const direct=/^question-([A-Za-z0-9-]+)$/.exec(StudyRoute.target());
   const requested=window.StudyRoute?window.StudyRoute.target():location.hash.slice(1);
+  if (patternPractice.isRoute(requested)) {cursor.view='patterns';render();patternPractice.focus();return true;}
+  if (!requested && cursor.view==='patterns' && (!window.StudyRoute || window.StudyRoute.isActive())) {
+    cursor.view='order';render(true);return true;
+  }
   const tagged=/^tagset-([A-Za-z0-9_-]+)$/.exec(requested);
   const graded=/^answer-([A-Za-z0-9-]+)$/.exec(requested);
   const media=studyTags.requestMedia(requested);
@@ -6663,6 +6967,13 @@ function validValue(q,v) {
 function isCorrect(q,v) {
   return q.form==='grid' ? v.every((n,i)=>normalizeNumber(n)===q.answer[i]) : v===q.answer;
 }
+function recordAnswer(q,raw) {
+  const value=q.form==='grid'?raw.map(normalizeNumber):raw;
+  answers.set(q.id,value);
+  write('a.'+q.id,{value});
+  drafts.delete(q.id);
+  return value;
+}
 function loadAnswer(q) {
   const saved=read('a.'+q.id);
   if (saved && validValue(q,saved.value)) answers.set(q.id,saved.value);
@@ -6806,7 +7117,7 @@ function header(q) {
 }
 function solving(q) {
   const material=stem(q), entry=fields(q);
-  return header(q)+`<form id="answerForm"><div data-illustrations><div class="stem" id="problemText">${material}</div>${window.examCramCard('dl',q.id,false)}${entry}${imgTools(material+entry)}</div>
+  return header(q)+`<form id="answerForm"><div data-illustrations><div class="stem" id="problemText">${material}</div>${patternPractice.entry(q) || window.examCramCard('dl',q.id,false)}${entry}${imgTools(material+entry)}</div>
     <div class="foot-actions"><span class="counter">${cursor.view==='run'?practiceOrder.progress():(items().findIndex(x=>x.id===q.id)+1)+' / '+items().length+'문제'}</span><div class="actions">${button('back-notes','개념 다시 보기','textbtn')}<button type="submit" id="grade" class="btn" ${validValue(q,drafts.get(q.id))?'':'disabled'}>채점하고 해설 보기</button></div></div></form>`;
 }
 function related(q) {
@@ -6830,7 +7141,7 @@ function explanation(q) {
    ${rows?`<details class="explain-details" ${right?'':'open'}><summary>보기별 해설</summary><div data-illustrations><ol class="reason-list" data-gl-lesson="${q.lecture || q.lesson}">${rows}</ol>${imgTools(rows)}</div></details>`:''}
    ${sourceBlock}${q.id==='L7Q2'?get('normalizationFeedback').innerHTML:''}
    ${get('answerReferences').content.getElementById('ref-' + q.id).outerHTML}
-   ${window.examCramCard('dl',q.id,true)}${related(q)}${relatedNote(q)}${studyTags.scopeLinks(q.id)}
+   ${patternPractice.entry(q) || window.examCramCard('dl',q.id,true)}${related(q)}${relatedNote(q)}${studyTags.scopeLinks(q.id)}
    <div class="foot-actions">${button('back-notes','개념 다시 보기','textbtn')}<div class="actions">${button('retry','다시 풀기')}${button('next',next,'btn')}</div></div>`;
 }
 function guideResults() {
@@ -6856,9 +7167,11 @@ function render(focus=false) {
     }
   }
   ensureSelection();updateNav();renderStats();
-  workspace.parentElement.classList.toggle('order-wide',cursor.view==='order'||cursor.view==='run');
+  workspace.parentElement.classList.toggle('order-wide',['order','run','patterns'].includes(cursor.view));
   const l=byLesson.get(cursor.n);
-  if (cursor.view==='order') workspace.innerHTML=practiceOrder.setup();
+  patternPractice.sync(cursor.view==='patterns');
+  if (cursor.view==='patterns') workspace.innerHTML=patternPractice.page();
+  else if (cursor.view==='order') workspace.innerHTML='<div class="method-question-link">'+patternPractice.indexLink()+'</div>'+practiceOrder.setup();
   else if (cursor.view==='run') workspace.innerHTML=orderedPane(l);
   else workspace.innerHTML=cursor.view==='index'?guide():cursor.view==='wrong'?wrong():crumbs(l)+stages()+(cursor.stage==='concept'?concept(l):filters()+(cursor.stage==='solve'?solving(current()):explanation(current())));
   hydrate(workspace);updateLab();write('place',cursor);
@@ -6896,7 +7209,8 @@ function showViewer(trigger) {
     return `<option value="${i}">${i+1}. ${tag} · ${esc(art[img.dataset.art].alt.slice(0,35))}</option>`;
   }).join('');
   get('diagramPicker').hidden=viewerItems.length===1;
-  get('figureTitle').textContent=current()?current().lesson+'강 · '+qName(current())+' 자료':'문제 자료 확대';
+  const owner=byId.get(trigger.closest('[data-method-id]')?.dataset.methodId)||current();
+  get('figureTitle').textContent=owner?owner.lesson+'강 · '+qName(owner)+' 자료':'문제 자료 확대';
   showArt();get('figureDialog').showModal();
 }
 function buildPaper() {
@@ -6950,8 +7264,8 @@ workspace.addEventListener('submit',ev=>{
   if(ev.target.id!=='answerForm')return;
   ev.preventDefault();
   const q=current(),v=drafts.get(q.id);if(!validValue(q,v))return;
-  const val=q.form==='grid'?v.map(normalizeNumber):v;
-  answers.set(q.id,val);if (cursor.view==='run') practiceOrder.mark(q,val);drafts.delete(q.id);write('a.'+q.id,{value:val});
+  const val=recordAnswer(q,v);
+  if (cursor.view==='run') practiceOrder.mark(q,val);
   cursor.stage='explain';render(true);
   get('gradingStatus').textContent=qName(q)+' 채점 결과 · '+(isCorrect(q,val)?'정답입니다.':'오답입니다. 정답은 '+answerLine(q,q.answer)+'입니다.');
 });
@@ -6968,6 +7282,14 @@ window.addEventListener('storage',e=>{
 
 
 const orderNamespace='order.v1.';
+const patternPractice = window.createMethodPractice({
+  course:'dl',workspace,byId,esc,choice:c=>c.replace(/<p>/g,'<span class="option-lines">').replace(/<\/p>/g,'</span>'),
+  short:q=>htmlText(stem(q)),prompt:q=>'<div class="stem">'+stem(q)+'</div>',media:q=>imgTools(stem(q)+q.choices.join('')),
+  valid:validValue,correct:isCorrect,saved:id=>answers.get(id),record:recordAnswer,
+  answer:(q,v)=>q.form==='grid'?gridPlain(v):(v+1)+'번',key:q=>q.form==='grid'?gridPlain(q.answer):(q.answer+1)+'번',
+  refresh:()=>render()
+});
+
 const practiceOrder=createPracticeOrder({
   lectures:lessons.map(l=>[l.n,l.short]),lesson:q=>q.lesson,label:qName,prompt:recapText,
   examStart:4,bookYear:2023,
@@ -7033,6 +7355,10 @@ function openLinkedPractice() {
   const match=/^practice-([1-9]|1[0-5])$/.exec(StudyRoute.target());
   const direct=/^question-([A-Za-z0-9-]+)$/.exec(StudyRoute.target());
   const requested=window.StudyRoute?window.StudyRoute.target():location.hash.slice(1);
+  if (patternPractice.isRoute(requested)) {cursor.view='patterns';render();patternPractice.focus();return true;}
+  if (!requested && cursor.view==='patterns' && (!window.StudyRoute || window.StudyRoute.isActive())) {
+    cursor.view='order';render(true);return true;
+  }
   const tagged=/^tagset-([A-Za-z0-9_-]+)$/.exec(requested);
   const graded=/^answer-([A-Za-z0-9-]+)$/.exec(requested);
   const media=studyTags.requestMedia(requested);

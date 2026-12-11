@@ -9,6 +9,9 @@ const site = path.resolve(here, '../..');
 const semester = path.resolve(site, '../26-2');
 const names = { ml: '머신러닝', dl: '딥러닝' };
 const questionRefs = JSON.parse(fs.readFileSync(path.join(here, 'question-references.json'), 'utf8'));
+const methods = JSON.parse(fs.readFileSync(path.join(here, 'method-patterns.json'), 'utf8'));
+const methodStyle = fs.readFileSync(path.join(here, 'method-practice.css'), 'utf8');
+const methodScript = fs.readFileSync(path.join(here, 'method-practice.js'), 'utf8');
 const catalog = Object.fromEntries(Object.keys(names).map(course => [
   course, JSON.parse(fs.readFileSync(path.join(here, course + '.json'), 'utf8'))
 ]));
@@ -37,6 +40,25 @@ for (const {lessons, entries} of Object.values(catalog)) {
 const begin = name => '<!-- exam-glossary-'+name+' -->';
 const end = name => '<!-- /exam-glossary-'+name+' -->';
 const mark = (name,html) => begin(name) + html + end(name);
+function methodAssets(course) {
+  const books = course ? {[course]:methods[course]} : methods;
+  for (const [key,groups] of Object.entries(books)) {
+    const groupIds = new Set(), assigned = new Set();
+    for (const group of groups) {
+      assert.match(group.id,/^[a-z]+(?:-[a-z]+)*$/);
+      assert.ok(!groupIds.has(group.id) && !group.id.endsWith('-all'));
+      groupIds.add(group.id);
+      assert.ok(group.questions.length >= 2 && group.steps.length >= 2);
+      assert.ok([group.title,group.when,group.example,...group.steps].every(s => typeof s === 'string' && s.trim()),group.id);
+      for (const id of group.questions) {
+        assert.ok(Object.hasOwn(questionRefs[key],id) && !assigned.has(id),key+' '+id);
+        assigned.add(id);
+      }
+    }
+  }
+  return mark('methods','<style>' + methodStyle + '</style><script id="method-data" type="application/json">' +
+    JSON.stringify(books).replaceAll('<','\\u003c') + '</script><script>' + methodScript + '</script>');
+}
 function removeBlock(source,name) {
   return source.replace(new RegExp(begin(name)+'[\\s\\S]*?'+end(name),'g'),'');
 }
@@ -162,7 +184,9 @@ function build(source,course,view) {
   if(view!=='book')html=addNotes(html,course);
   if(view!=='notes')html=addBook(html,course);
   assert.equal(html.split('</head>').length,2);
-  return removeBlock(html,'reference-style').replace('</head>',()=>assets+(view==='notes'?'':referenceStyle)+'</head>');
+  const before = html.includes('<style id="cram-style">') ? '<style id="cram-style">' : '</head>';
+  const extra = view === 'notes' ? '' : referenceStyle + methodAssets(course);
+  return removeBlock(removeBlock(html,'reference-style'),'methods').replace(before,()=>assets+extra+before);
 }
 const master=path.join(semester,'머신러닝_딥러닝_통합학습.html');
 const targets=new Map();
@@ -179,7 +203,9 @@ if (fs.existsSync(master)) {
       stage(path.join(semester,subject,'정리하기',subject+'_'+suffix+'.html'),course,view);
   }
   const joined=stage(master,null,'combined');
-  targets.set(publicFile,{before:fs.readFileSync(publicFile,'utf8'),after:joined});
+  const published=joined.replace('id="cram-data" type="application/json">{"summary":"벼락치기/총정리.html"',
+    'id="cram-data" type="application/json">{"summary":"final/cram.html"');
+  targets.set(publicFile,{before:fs.readFileSync(publicFile,'utf8'),after:published});
 } else {
   stage(publicFile,null,'combined');
 }

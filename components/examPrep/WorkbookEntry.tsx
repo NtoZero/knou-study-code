@@ -17,7 +17,8 @@ export default function WorkbookEntry({ course, onCoursePage = false }: { course
       <nav aria-label={`${info.title} 학습 방식`} className="mt-2 flex flex-wrap items-center gap-x-5 text-sm">
         <a className={`${linkClass} font-bold text-teal-800 dark:text-teal-300`} href={`${url}/notes/read`}>개념 이어 읽기</a>
         <a className={linkClass} href={`${url}/notes`}>강의별 노트</a>
-        <a className={linkClass} href={`${url}/book/order`}>문제 풀기</a>
+        <a className={linkClass} href={`${url}/book/patterns`}>유형별 묶음 풀이</a>
+        <a className={linkClass} href={`${url}/book/order`}>풀이 순서 선택</a>
       </nav>
     </article>
   );
